@@ -17,6 +17,7 @@
 """
 
 import datetime
+import io
 import json
 import mimetypes
 import os
@@ -25,6 +26,7 @@ import sys
 import threading
 import time
 import urllib.parse
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # ---------------------------------------------------------------- 路径 ----------------------------------------------------------------
@@ -578,6 +580,10 @@ def handle_pictures_list(query=None):
 _MAX_IMAGE_BYTES = 8 * 1024 * 1024
 _MAX_IMPORT_BYTES = 20 * 1024 * 1024
 _MAX_IMPORT_DRAFTS = 2000
+_MAX_ZIP_BYTES = 300 * 1024 * 1024      # zip 上传上限（本地服务，宽一些）
+_MAX_ZIP_FILES = 200                     # 一个 zip 里最多处理多少个文件
+_MAX_ZIP_ENTRY_BYTES = 40 * 1024 * 1024  # 单个条目上限
+_ZIP_TIME_BUDGET = 240                   # 单次 zip 导入的总时间预算（秒）
 _IMG_NAME_RE = re.compile(
     r"^[\w\u4e00-\u9fff][\w\u4e00-\u9fff .\-]*\.(?:png|jpe?g|gif|bmp|webp|svg)$", re.IGNORECASE)
 _DIR_NAME_RE = re.compile(r"^[\w\u4e00-\u9fff .\-]{0,40}$")
@@ -964,24 +970,7 @@ def handle_import_file_raw(name: str, raw: bytes, subject: str, engine: str = "a
 
     saved_images = []
     if images:
-        target_dir = os.path.join(PICTURES_DIR, subject)
-        os.makedirs(target_dir, exist_ok=True)
-        mapping = {}
-        stamp = time.strftime("%Y%m%d%H%M%S")
-        for k, img in enumerate(images, 1):
-            ext = os.path.splitext(img["name"])[1].lower()
-            if ext not in (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"):
-                ext = ".png"
-            new_name = f"imp_{stamp}_{k}{ext}"
-            with open(os.path.join(target_dir, new_name), "wb") as fh:
-                fh.write(img["bytes"])
-            mapping[img["name"]] = new_name
-            saved_images.append(f"{subject}/{new_name}")
-        for d in drafts:
-            t = d.get("text") or ""
-            for old, new in mapping.items():
-                t = t.replace(f"[{subject}/{old}]", f"[{subject}/{new}]")
-            d["text"] = t
+        saved_images = _save_import_images(subject, images, drafts)
 
     drafts = drafts[:_MAX_IMPORT_DRAFTS]
     by_type = {}
@@ -991,6 +980,168 @@ def handle_import_file_raw(name: str, raw: bytes, subject: str, engine: str = "a
             "stats": {"total": len(drafts), "byType": by_type},
             "warnings": warnings, "images": saved_images, "subject": subject,
             "engine": used, "usage": usage, "model": model}
+
+
+def _save_import_images(subject, images, drafts):
+    """把文档内嵌图片存到 pictures/<科目>/，并改写草稿里的图片引用；返回已存路径列表"""
+    target_dir = os.path.join(PICTURES_DIR, subject)
+    os.makedirs(target_dir, exist_ok=True)
+    mapping, saved = {}, []
+    stamp = time.strftime("%Y%m%d%H%M%S")
+    for k, img in enumerate(images, 1):
+        ext = os.path.splitext(img["name"])[1].lower()
+        if ext not in (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"):
+            ext = ".png"
+        new_name = f"imp_{stamp}_{k}_{os.getpid() % 1000}{ext}"
+        with open(os.path.join(target_dir, new_name), "wb") as fh:
+            fh.write(img["bytes"])
+        mapping[img["name"]] = new_name
+        saved.append(f"{subject}/{new_name}")
+    for d in drafts:
+        t = d.get("text") or ""
+        for old, new in mapping.items():
+            t = t.replace(f"[{subject}/{old}]", f"[{subject}/{new}]")
+        d["text"] = t
+    return saved
+
+
+def handle_import_zip_raw(name: str, raw: bytes, subject: str, engine: str = "ai",
+                          fill_missing: bool = False):
+    """POST /api/import/zip —— 直接上传 zip，服务端解包后逐个解析。
+
+    只处理支持的类型（.docx/.doc/.xlsx/.csv/.tsv/.md/.txt），嵌套 zip 会递归（最多 2 层）；
+    图片、PDF 等直接跳过。有总时限，超时会把剩下的文件列出来而不是卡死。
+    """
+    import ai_parse
+    import file_import
+
+    subject = (subject or "").strip()
+    if not subject:
+        raise ValueError("请先选择要导入的科目")
+    if not raw:
+        raise ValueError("文件内容为空")
+    if len(raw) > _MAX_ZIP_BYTES:
+        raise ValueError(f"压缩包超过 {_MAX_ZIP_BYTES // 1024 // 1024}MB 限制")
+    if not zipfile.is_zipfile(io.BytesIO(raw)):
+        raise ValueError("这个文件不是 zip 压缩包")
+
+    entries = list(_iter_zip_entries(raw, max_files=_MAX_ZIP_FILES))
+    if not entries:
+        raise ValueError(f"压缩包里没有可导入的文件（支持 {', '.join(file_import.SUPPORTED_EXT)}）")
+
+    use_ai = (engine or "ai").lower() != "rule"
+    if use_ai and not ai_parse.load_config().get("apiKey"):
+        raise ValueError("还没有配置 API Key —— 请先填入你自己的 DeepSeek 密钥，"
+                         "或把解析方式改成「规则解析」")
+
+    deadline = time.time() + _ZIP_TIME_BUDGET
+    drafts, files, warnings, usage = [], [], [], {"prompt_tokens": 0, "completion_tokens": 0}
+    images_all = []
+    skipped = []
+    for entry_name, data in entries:
+        if time.time() > deadline:
+            skipped.append(entry_name)
+            continue
+        item = {"name": entry_name, "count": 0, "engine": "rule", "error": ""}
+        try:
+            if use_ai:
+                ex = file_import.extract(entry_name, data, subject)
+                res = ai_parse.parse_text_ai(ex["text"], subject, fill_missing=fill_missing)
+                got = res["drafts"]
+                for k in usage:
+                    usage[k] += int((res.get("usage") or {}).get(k) or 0)
+                item["engine"] = "ai"
+                item["warnings"] = res["warnings"]
+                images_all.extend(ex.get("images") or [])
+            else:
+                res = file_import.parse_file(entry_name, data, subject)
+                got = res["drafts"]
+                item["warnings"] = res["warnings"]
+                images_all.extend(res.get("images") or [])
+        except Exception as e:  # noqa: BLE001
+            item["error"] = str(e)[:200]
+            files.append(item)
+            continue
+        for d in got:
+            d["source"] = f"{entry_name}"
+        drafts.extend(got)
+        item["count"] = len(got)
+        files.append(item)
+
+    if images_all:
+        _save_import_images(subject, images_all, drafts)
+
+    # 同一个包里有重复文件（内容一模一样、只改了名字）时，先按题干去重，避免预览刷屏；
+    # 真正入库时 /api/import/file/apply 还会与题库再比对一次。
+    seen, uniq, dup = set(), [], 0
+    for d in drafts:
+        key = re.sub(r"\s+", "", d.get("text") or "")[:120]
+        if key in seen:
+            dup += 1
+            continue
+        seen.add(key)
+        uniq.append(d)
+    if dup:
+        warnings.append(f"压缩包内有 {dup} 道重复题（题干相同），预览里已合并")
+    drafts = uniq
+    if len(drafts) > _MAX_IMPORT_DRAFTS:
+        warnings.append(f"题目太多，只保留前 {_MAX_IMPORT_DRAFTS} 道（共 {len(drafts)} 道），"
+                        "可以分批导入")
+    drafts = drafts[:_MAX_IMPORT_DRAFTS]
+    by_type = {}
+    for d in drafts:
+        by_type[d["type"]] = by_type.get(d["type"], 0) + 1
+    ok_files = [f for f in files if f["count"] > 0]
+    if skipped:
+        warnings.append(f"时间不够，跳过了 {len(skipped)} 个文件（可再传一次，或分开导入）："
+                        + "、".join(skipped[:5]))
+    if not drafts:
+        errs = [f"{f['name']}：{f['error']}" for f in files if f["error"]]
+        raise ValueError("压缩包里没解析出题目" + ("；" + "；".join(errs[:3]) if errs else ""))
+    return {"ok": True, "count": len(drafts), "drafts": drafts, "files": files,
+            "stats": {"total": len(drafts), "byType": by_type},
+            "fileCount": len(ok_files), "skipped": skipped,
+            "warnings": warnings, "subject": subject,
+            "engine": "ai" if use_ai else "rule", "usage": usage}
+
+
+def _iter_zip_entries(raw: bytes, max_files: int = 200, depth: int = 0):
+    """遍历 zip 里的可导入文件（递归嵌套 zip，最多 2 层）"""
+    import file_import
+
+    try:
+        z = zipfile.ZipFile(io.BytesIO(raw))
+    except zipfile.BadZipFile:
+        return
+    count = 0
+    for info in z.infolist():
+        if count >= max_files:
+            break
+        if info.is_dir():
+            continue
+        base = os.path.basename(info.filename)
+        if not base or base.startswith(".") or base.startswith("~$") or "__MACOSX" in info.filename:
+            continue
+        ext = os.path.splitext(base)[1].lower()
+        if ext == ".zip" and depth < 2:
+            try:
+                inner = z.read(info)
+            except Exception:  # noqa: BLE001
+                continue
+            for sub in _iter_zip_entries(inner, max_files - count, depth + 1):
+                yield sub
+                count += 1
+            continue
+        if ext not in file_import.SUPPORTED_EXT:
+            continue
+        if info.file_size > _MAX_ZIP_ENTRY_BYTES:
+            continue
+        try:
+            data = z.read(info)
+        except Exception:  # noqa: BLE001
+            continue
+        yield info.filename, data
+        count += 1
 
 
 def handle_import_file_apply(body):
@@ -1549,6 +1700,18 @@ class ApiHandler(BaseHTTPRequestHandler):
                         raise ValueError(f"文件为空或超过 {_MAX_IMPORT_BYTES // 1024 // 1024}MB")
                     raw = self.rfile.read(length)
                     self._send_json(handle_import_file_raw(name, raw, subject, engine, fill))
+                    return
+                if path == "/api/import/zip":
+                    subject = (query.get("subject") or [""])[0]
+                    engine = (query.get("engine") or ["ai"])[0]
+                    fill = (query.get("fill") or ["0"])[0] in ("1", "true", "yes")
+                    length = int(self.headers.get("Content-Length") or 0)
+                    if length <= 0 or length > _MAX_ZIP_BYTES:
+                        raise ValueError(f"压缩包为空或超过 {_MAX_ZIP_BYTES // 1024 // 1024}MB")
+                    raw = self.rfile.read(length)
+                    self._send_json(handle_import_zip_raw(name="upload.zip", raw=raw,
+                                                          subject=subject, engine=engine,
+                                                          fill_missing=fill))
                     return
                 body = self._read_body()
                 if path == "/api/questions":

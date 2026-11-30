@@ -1693,9 +1693,9 @@ async function openImportModal(ov, currentSubject) {
         </div>
         <div id="im-pane-file" style="display:none">
           <input class="answer-input" type="file" id="im-file"
-                 accept=".docx,.doc,.xlsx,.csv,.tsv,.md,.markdown,.txt">
+                 accept=".docx,.doc,.xlsx,.csv,.tsv,.md,.markdown,.txt,.zip">
           <div class="small muted" style="margin-top:6px">
-            支持 Word(.docx/.doc) / Excel(.xlsx) / CSV / TSV / Markdown / TXT，最大 20MB。
+            支持 Word(.docx/.doc) / Excel(.xlsx) / CSV / TSV / Markdown / TXT / **ZIP 压缩包**（最大 300MB）。
             Word 里的表格按「题型/题干/选项/答案」列识别，内嵌图片会自动提取。
           </div>
         </div>
@@ -1829,8 +1829,26 @@ async function openImportModal(ov, currentSubject) {
       ? `　用量 ${res.usage.prompt_tokens}+${res.usage.completion_tokens} tokens` : "";
     const engineTxt = res.engine === "ai" ? "AI 解析" : "规则解析";
     statusEl.textContent = `${engineTxt}：${res.count} 道（${byType}）${used}`;
+    if (res.fileCount) {
+      const failed = (res.files || []).filter((f) => f.error).length;
+      statusEl.textContent += `　来自 ${res.fileCount} 个文件`;
+      if (failed) statusEl.textContent += `，其中 ${failed} 个失败`;
+    }
     if (res.images && res.images.length) statusEl.textContent += `　提取图片 ${res.images.length} 张`;
     if ((res.warnings || []).length) statusEl.textContent += "　" + res.warnings.join("；");
+
+    // 压缩包：列出每个文件解析到多少题，失败的标出来
+    const detail = (res.files || []).filter((f) => f.count > 0 || f.error);
+    if (detail.length > 1) {
+      detail.sort((a, b) => b.count - a.count);
+      const rows = detail.slice(0, 12).map((f) => `
+        <tr><td>${esc(f.name.split("/").pop().slice(0, 46))}</td>
+        <td style="width:70px;text-align:right;color:${f.error ? "var(--red)" : "var(--green)"}">
+          ${f.error ? "失败" : f.count + " 道"}</td></tr>`).join("");
+      statusEl.innerHTML += `<details style="margin-top:6px"><summary style="cursor:pointer">按文件查看（${detail.length} 个）</summary>
+        <table class="rec-table" style="width:100%;margin-top:6px"><tbody>${rows}</tbody></table></details>`;
+    }
+
     previewEl.innerHTML = drafts.length ? draftPreviewHtml(drafts) : "";
     importBtn.disabled = !drafts.length;
     importBtn.textContent = `导入选中（${drafts.length}）`;
@@ -1866,11 +1884,16 @@ async function openImportModal(ov, currentSubject) {
       } else {
         const file = ($("#im-file", m.mask).files || [])[0];
         if (!file) { toast("请先选择文件", "info"); return; }
-        statusEl.textContent = eng === "ai" ? `AI 正在解析 ${file.name}，请稍候…` : `正在解析 ${file.name}…`;
+        const isZip = /\.zip$/i.test(file.name);
+        statusEl.textContent = eng === "ai"
+          ? `AI 正在解析 ${file.name}，请稍候…` + (isZip ? "（压缩包要逐个文件处理，可能要几分钟）" : "")
+          : `正在解析 ${file.name}…` + (isZip ? "（压缩包要逐个文件处理，可能要几分钟）" : "");
         const buf = await file.arrayBuffer();
-        res = await apiRaw(
-          `/api/import/file?name=${encodeURIComponent(file.name)}&subject=${encodeURIComponent(subject)}&engine=${eng}&fill=${$("#im-fill", m.mask).checked ? 1 : 0}`,
-          buf);
+        const fill = $("#im-fill", m.mask).checked ? 1 : 0;
+        const url = isZip
+          ? `/api/import/zip?subject=${encodeURIComponent(subject)}&engine=${eng}&fill=${fill}`
+          : `/api/import/file?name=${encodeURIComponent(file.name)}&subject=${encodeURIComponent(subject)}&engine=${eng}&fill=${fill}`;
+        res = await apiRaw(url, buf);
       }
       showPreview(res);
     } catch (err) {
