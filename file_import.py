@@ -57,8 +57,37 @@ def _norm_ans(raw: str) -> str:
     return s.strip("。.;；,，")
 
 
+def _options_by_lines(text: str):
+    """按行切选项，兼容「A勇于尝试」「B 培养学风」这种字母后没有分隔符的写法。
+
+    要求字母按 A、B、C… 顺延出现至少 2 行，避免把普通英文句子误当选项。
+    返回 (题干, 选项列表)
+    """
+    lines = text.split("\n")
+    best = None
+    cur, expect, start = [], "A", None
+    for idx, line in enumerate(lines):
+        m = re.match(r"^\s*([A-H])\s*[、.．)）]?\s*(\S.*)$", line)
+        if m and m.group(1).upper() == expect:
+            if not cur:
+                start = idx
+            cur.append([m.group(1).upper(), m.group(2).strip()])
+            expect = chr(ord(expect) + 1)
+        else:
+            if len(cur) >= 2:
+                best = (cur, start)
+            cur, expect = [], "A"
+    if len(cur) >= 2:
+        best = (cur, start)
+    if not best:
+        return text, []
+    opts, start = best
+    stem = "\n".join(lines[:start]).strip()
+    return stem, opts
+
+
 def split_options(text: str):
-    """从一段文字里切出 (题干, 选项列表)；切不出返回 ("", [])"""
+    """从一段文字里切出 (题干, 选项列表)；切不出返回 (text, [])"""
     for pat in (r"(?<![A-Za-z0-9])([A-H])\s*[、.．)）]\s*", r"([A-H])\s*[、.．)）]\s*"):
         marks = list(re.finditer(pat, text))
         if len(marks) < 2:
@@ -73,7 +102,7 @@ def split_options(text: str):
             val = text[m.end():end].strip(" \t,，;；。")
             opts.append([m.group(1).upper(), val])
         return stem, opts
-    return "", []
+    return _options_by_lines(text)
 
 
 def _classify(stem: str, opts, answer: str, body: str, hint: str = None):
@@ -187,8 +216,12 @@ def _strip_leading_headers(lines):
 def parse_text(text: str):
     """规则解析：支持「题号 + 题干 + 选项 + 答案」常见排版"""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
+    segs = _split_by_answer(text)
+    # 整篇都没有「答案：」时（答案写在括号里那种），改按题号切块
+    if len(segs) == 1 and not segs[0][1]:
+        segs = [(blk, "") for blk in _split_by_item(text)]
     drafts = []
-    for stem_raw, ans in _split_by_answer(text):
+    for stem_raw, ans in segs:
         stem_raw = stem_raw.strip()
         if not stem_raw:
             continue
@@ -207,11 +240,44 @@ def parse_text(text: str):
         stem, opts = split_options(joined)
         if not opts:
             stem = joined
+        # 答案写在题干括号里：如「域名服务DNS的主要功能为（   C   ）。」
+        if not ans and opts:
+            ans2, stem = _answer_in_brackets(stem, opts)
+            if ans2:
+                ans = ans2
         draft = _classify(stem, opts, ans, joined, hint)
         if draft:
             draft["source"] = joined[:80]
             drafts.append(draft)
     return drafts
+
+
+_BRACKET_ANS = re.compile(r"[（(]\s*([A-Ha-h]{1,4})\s*[)）]")
+_ITEM_LINE = re.compile(r"^\s*(?:\d{1,3}|[（(]\s*\d{1,3}\s*[)）])\s*[、.．)）]?\s*\S")
+
+
+def _split_by_item(text: str):
+    """按题号切块（用于没有「答案：」标记、答案写在括号里的文档）"""
+    lines = text.split("\n")
+    idxs = [i for i, l in enumerate(lines) if _ITEM_LINE.match(l)]
+    if len(idxs) < 2:
+        return [text]
+    blocks = []
+    for k, i in enumerate(idxs):
+        end = idxs[k + 1] if k + 1 < len(idxs) else len(lines)
+        blocks.append("\n".join(lines[i:end]))
+    return blocks
+
+
+def _answer_in_brackets(stem: str, opts):
+    """从题干括号里取答案字母，并把括号留成空位；返回 (答案, 新题干)"""
+    letters = {o[0] for o in opts}
+    for m in _BRACKET_ANS.finditer(stem):
+        cand = m.group(1).upper()
+        if all(c in letters for c in cand):
+            new_stem = stem[:m.start()] + "（　）" + stem[m.end():]
+            return cand, new_stem
+    return None, stem
 
 
 # ---------------------------------------------------------------- docx

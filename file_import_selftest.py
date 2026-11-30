@@ -187,6 +187,35 @@ if os.path.exists(docx_path):
     res = parse_file("fake.doc", open(docx_path, "rb").read(), "测试")
     check("「.doc 其实是 docx」能直接解析", res["stats"]["total"] == 5, res["stats"])
 
+# ---------- 12.5) 答案写在括号里 + 选项字母后无分隔符 ----------
+t6 = """一、单项选择题
+1．大学生适应新的学习、生活环境，很重要的一点就是（    C    ）。
+A勇于尝试，不怕失败
+B 培养优良学风
+C 培养和提高独立生活能力
+D培养自信心
+2．下列哪个是总线（ B ）。
+A数据总线
+B硬盘
+C内存
+DCPU
+3．下面说法正确的有（ ABD ）。
+A.甲
+B.乙
+C.丙
+D.丁
+"""
+ds6 = parse_text(t6)
+check("括号答案：按题号切成 3 道", len(ds6) == 3, len(ds6))
+check("括号答案：单选取到 C/B", len(ds6) >= 2 and ds6[0]["answer"] == "C" and ds6[1]["answer"] == "B",
+      [d.get("answer") for d in ds6])
+check("括号答案：多选取到 ABD", len(ds6) >= 3 and ds6[2]["type"] == "多选题" and ds6[2]["answer"] == "ABD",
+      ds6[2] if len(ds6) >= 3 else None)
+check("括号答案：题干里的选项不混进来",
+      len(ds6) >= 1 and "A勇于尝试" not in ds6[0]["text"], ds6[0]["text"] if ds6 else None)
+check("选项字母无分隔符也能切（A勇于尝试）",
+      len(ds6) >= 1 and len(ds6[0].get("options") or []) == 4, ds6[0].get("options") if ds6 else None)
+
 # ---------- 13) 真 .doc 且无转换工具 → 明确报错 ----------
 import doc_convert  # noqa: E402
 
