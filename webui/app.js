@@ -724,6 +724,8 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     flag_cross: r.question ? !!r.question.flag_cross : false,
     blankCount: r.question ? r.question.blankCount : 0,
     wholeString: r.question ? !!r.question.wholeString : false,
+    // 参考答案：简答/证明的「查看答案」靠它；不带上，续做后就会显示「无参考答案」
+    answerText: r.question ? (r.question.answerText == null ? "" : r.question.answerText) : "",
   } : null);
 
   if (resumeInfo) {

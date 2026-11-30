@@ -92,14 +92,19 @@ ctx.fetch = async (url, opts) => {
   } else if (url === "/api/resolve") {
     const list = (body && body.remaining) || [];
     data = {
-      items: list.map((it, i) => ({
-        subject: it.subject, text: it.text, index: 100 + i, found: true,
-        question: {
-          label: "单选题", type: "单选题", options: [["A", "甲"], ["B", "乙"]],
-          choice_type: "single", blankCount: null, wholeString: false,
-          flag_star: false, flag_cross: false,
-        },
-      })),
+      items: list.map((it, i) => {
+        const isEssay = it.text === "题目三";
+        return {
+          subject: it.subject, text: it.text, index: 100 + i, found: true,
+          question: isEssay
+            ? { label: "简答题", type: "简答题", options: [], choice_type: null,
+                blankCount: null, wholeString: false, flag_star: false, flag_cross: false,
+                answerText: "三次握手：SYN → SYN+ACK → ACK" }
+            : { label: "单选题", type: "单选题", options: [["A", "甲"], ["B", "乙"]],
+                choice_type: "single", blankCount: null, wholeString: false,
+                flag_star: false, flag_cross: false, answerText: "A" },
+        };
+      }),
     };
   }
   return { ok: true, status: 200, json: async () => data };
@@ -168,6 +173,18 @@ function mkPractice(over) {
   check("刷新后答对答错统计已恢复", view.innerHTML.includes('答对 <span class="ok">1</span>'), (view.innerHTML.match(/答对[\s\S]{0,40}/) || [])[0]);
   check("刷新后解析请求包含已答+剩余题", (calls.find((c) => c[1] === "/api/resolve") || [])[2].remaining.length === 3,
     (calls.find((c) => c[1] === "/api/resolve") || [])[2]);
+
+  /* ---------- 3.5) 续做后简答题仍带参考答案（曾因 toCard 漏字段显示「无参考答案」） ---------- */
+  const poolJson = vm.runInContext(
+    "JSON.stringify((state.practice && state.practice.pool || []).map(q => ({t: q && q.text, a: q && q.answerText})))",
+    ctx);
+  const resumedPool = JSON.parse(poolJson || "[]");
+  const essay = resumedPool.find((q) => q.t === "题目三");
+  check("续做后 pool 里能找到简答题", !!essay, resumedPool);
+  check("续做后简答题带 answerText（不再是空）",
+    !!essay && typeof essay.a === "string" && essay.a.length > 0, essay && essay.a);
+  check("续做后选择题也带 answerText",
+    resumedPool.some((q) => q.t === "题目二" && q.a === "A"), resumedPool);
 
   /* ---------- 4) 关页面时 beacon 兜底 ---------- */
   check("注册了 pagehide 兜底", (winListeners.pagehide || []).length === 1);
