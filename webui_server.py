@@ -919,12 +919,14 @@ def handle_ai_parse(body):
             "usage": usage, "model": model, "subject": subject}
 
 
-def handle_import_file_raw(name: str, raw: bytes, subject: str, engine: str = "ai"):
-    """POST /api/import/file?name=文件.docx&subject=科目&engine=ai|rule
+def handle_import_file_raw(name: str, raw: bytes, subject: str, engine: str = "ai",
+                           fill_missing: bool = False):
+    """POST /api/import/file?name=文件.docx&subject=科目&engine=ai|rule&fill=1
 
     解析成题目草稿（不入库）；前端勾选后再调 /api/import/file/apply。
     文档内嵌图片会立刻存到 pictures/<科目>/ 并把草稿里的引用改成实际文件名。
-    engine=ai 时把提取出的文本交给 DeepSeek，失败自动回退规则解析。
+    engine=ai 时把提取出的文本交给 DeepSeek，失败自动回退规则解析；
+    fill=1 时允许 AI 补出原文缺失的答案（草稿会带 aiFilled 标记）。
     """
     import ai_parse
     import file_import
@@ -950,7 +952,7 @@ def handle_import_file_raw(name: str, raw: bytes, subject: str, engine: str = "a
             raise ValueError("还没有配置 API Key —— 请先填入你自己的 DeepSeek 密钥，"
                              "或把解析方式改成「规则解析」")
         try:
-            res = ai_parse.parse_text_ai(extracted["text"], subject)
+            res = ai_parse.parse_text_ai(extracted["text"], subject, fill_missing=fill_missing)
             drafts = res["drafts"]
             warnings.extend(res["warnings"])
             usage = res.get("usage") or {}
@@ -1541,11 +1543,12 @@ class ApiHandler(BaseHTTPRequestHandler):
                     name = (query.get("name") or [""])[0]
                     subject = (query.get("subject") or [""])[0]
                     engine = (query.get("engine") or ["ai"])[0]
+                    fill = (query.get("fill") or ["0"])[0] in ("1", "true", "yes")
                     length = int(self.headers.get("Content-Length") or 0)
                     if length <= 0 or length > _MAX_IMPORT_BYTES:
                         raise ValueError(f"文件为空或超过 {_MAX_IMPORT_BYTES // 1024 // 1024}MB")
                     raw = self.rfile.read(length)
-                    self._send_json(handle_import_file_raw(name, raw, subject, engine))
+                    self._send_json(handle_import_file_raw(name, raw, subject, engine, fill))
                     return
                 body = self._read_body()
                 if path == "/api/questions":

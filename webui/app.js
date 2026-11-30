@@ -1693,9 +1693,9 @@ async function openImportModal(ov, currentSubject) {
         </div>
         <div id="im-pane-file" style="display:none">
           <input class="answer-input" type="file" id="im-file"
-                 accept=".docx,.xlsx,.csv,.tsv,.md,.markdown,.txt">
+                 accept=".docx,.doc,.xlsx,.csv,.tsv,.md,.markdown,.txt">
           <div class="small muted" style="margin-top:6px">
-            支持 Word(.docx) / Excel(.xlsx) / CSV / TSV / Markdown / TXT，最大 20MB。
+            支持 Word(.docx/.doc) / Excel(.xlsx) / CSV / TSV / Markdown / TXT，最大 20MB。
             Word 里的表格按「题型/题干/选项/答案」列识别，内嵌图片会自动提取。
           </div>
         </div>
@@ -1869,7 +1869,7 @@ async function openImportModal(ov, currentSubject) {
         statusEl.textContent = eng === "ai" ? `AI 正在解析 ${file.name}，请稍候…` : `正在解析 ${file.name}…`;
         const buf = await file.arrayBuffer();
         res = await apiRaw(
-          `/api/import/file?name=${encodeURIComponent(file.name)}&subject=${encodeURIComponent(subject)}&engine=${eng}`,
+          `/api/import/file?name=${encodeURIComponent(file.name)}&subject=${encodeURIComponent(subject)}&engine=${eng}&fill=${$("#im-fill", m.mask).checked ? 1 : 0}`,
           buf);
       }
       showPreview(res);

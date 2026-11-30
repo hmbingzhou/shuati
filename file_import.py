@@ -19,7 +19,7 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
-SUPPORTED_EXT = (".docx", ".xlsx", ".csv", ".tsv", ".md", ".markdown", ".txt")
+SUPPORTED_EXT = (".docx", ".doc", ".xlsx", ".csv", ".tsv", ".md", ".markdown", ".txt")
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
@@ -105,14 +105,21 @@ def _classify(stem: str, opts, answer: str, body: str, hint: str = None):
     return None
 
 
-ANS_MARK = re.compile(r"(?:我的答案|正确答案|参考答案|标准答案|答案)\s*[:：]\s*")
+ANS_MARK = re.compile(
+    r"(?:我的答案|正确答案|参考答案|标准答案|答案)\s*"
+    r"(?:(?P<colon>[:：])\s*"
+    r"|(?=(?:[A-Ha-h]{1,4}(?![A-Za-z0-9])|正确|错误|对|错|√|×)))"
+)
+_ANS_SHORT = re.compile(r"(?:[A-Ha-h]{1,4}(?![A-Za-z0-9])|正确|错误|对|错|√|×)")
 
 
 def _split_by_answer(text: str):
     """按「答案X」切段，返回 [(题干文本, 答案文本)]。
 
-    支持一行里出现多个答案标记（如「我的答案:D 正确答案: C」），
-    后一个答案会覆盖前一个。
+    两种写法都认：
+    - 带冒号：答案：A / 正确答案: C（答案取到行尾）
+    - 不带冒号：答案A / 答案 正确（只取紧跟的字母或正误词）
+    同一题出现多个答案标记时（我的答案:D 正确答案: C），后一个覆盖前一个。
     """
     marks = list(ANS_MARK.finditer(text))
     if not marks:
@@ -121,12 +128,17 @@ def _split_by_answer(text: str):
     prev_end = 0
     for m in marks:
         stem = text[prev_end:m.start()]
-        line_end = text.find("\n", m.end())
-        if line_end == -1:
-            line_end = len(text)
-        ans = text[m.end():line_end].strip()
+        if m.group("colon"):
+            line_end = text.find("\n", m.end())
+            if line_end == -1:
+                line_end = len(text)
+            ans = text[m.end():line_end].strip()
+            prev_end = line_end
+        else:
+            mm = _ANS_SHORT.match(text, m.end())
+            ans = mm.group(0) if mm else ""
+            prev_end = mm.end() if mm else m.end()
         segs.append([stem, ans])
-        prev_end = line_end
     tail = text[prev_end:]
     if tail.strip():
         segs.append([tail, ""])
@@ -142,6 +154,35 @@ def _split_by_answer(text: str):
 
 TYPE_TAG = re.compile(r"[（(]\s*(单选题|多选题|判断题|填空题|简答题|计算题|证明题)\s*(?:[,，]\s*[\d.]+\s*分)?\s*[)）]")
 
+# 文档标题 / 章节标题：出现在题目之前，不应混进第一题的题干
+HEADER_RE = re.compile(
+    r"^\s*(?:"
+    r"[一二三四五六七八九十]+[、.．]"
+    r"|[（(][一二三四五六七八九十\d]+[)）]"
+    r"|第[一二三四五六七八九十百\d]+[章节课讲部分]"
+    r"|单项选择题|多项选择题|不定项选择题|选择题|单选题|多选题|判断题|填空题|简答题|计算题|证明题|论述题|名词解释"
+    r"|练习题|复习题|考试题|自测题|习题|试卷|期末|答案|参考答案"
+    r")"
+)
+BOOK_TITLE_RE = re.compile(r"^\s*[《<][^》>]{1,60}[》>]")
+
+
+def _strip_leading_headers(lines):
+    """去掉段首的文档标题 / 章节名（如「《习思想概论》（七）」「单项选择题」）"""
+    while len(lines) > 1:
+        first = lines[0].strip()
+        if not first or len(first) > 40:
+            break
+        keep = False
+        if HEADER_RE.match(first) or BOOK_TITLE_RE.match(first):
+            keep = True
+        elif len(first) <= 14 and not re.search(r"[。？！?！：:]", first) and "（" not in first:
+            keep = True          # 很短的裸标题行
+        if not keep:
+            break
+        lines = lines[1:]
+    return lines
+
 
 def parse_text(text: str):
     """规则解析：支持「题号 + 题干 + 选项 + 答案」常见排版"""
@@ -152,11 +193,7 @@ def parse_text(text: str):
         if not stem_raw:
             continue
         lines = [l for l in stem_raw.split("\n") if l.strip()]
-        # 段首若是「标题行」（短、无标点、下一行才是题号），丢掉它
-        if len(lines) >= 2 and len(lines[0].strip()) <= 20 \
-                and not re.search(r"[。？！.?!]$", lines[0].strip()) \
-                and ITEM_HEAD.match(lines[1].strip()):
-            lines = lines[1:]
+        lines = _strip_leading_headers(lines)
         stem_raw = "\n".join(lines)
         # 去掉「(单选题,1.0分)」这类题型标记，顺便当作类型提示
         hint = None
@@ -421,6 +458,32 @@ def parse_markdown(raw: bytes):
     return parse_text(plain), []
 
 
+# ---------------------------------------------------------------- .doc → .docx
+
+def _maybe_convert_doc(filename: str, raw: bytes):
+    """旧版 .doc 先用 LibreOffice / Word / WPS 转成 docx；返回 (文件名, 字节, 警告)"""
+    ext = os.path.splitext(filename or "")[1].lower()
+    if ext != ".doc":
+        return filename, raw, None
+    # 有些 .doc 其实是 docx（只改了后缀）：确认包里有 word/document.xml 才当成 docx，
+    # 否则 OLE 老格式里内嵌的 zip 片段会被 zipfile.is_zipfile 误判
+    try:
+        if zipfile.is_zipfile(io.BytesIO(raw)):
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                if "word/document.xml" in z.namelist():
+                    return os.path.splitext(filename)[0] + ".docx", raw, None
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        import doc_convert
+        docx_bytes, backend = doc_convert.doc_to_docx_bytes(
+            raw, os.path.basename(filename or "upload.doc"))
+        return (os.path.splitext(filename)[0] + ".docx", docx_bytes,
+                f"已用 {backend} 把 .doc 转成 .docx 再解析")
+    except Exception as e:  # noqa: BLE001
+        raise ValueError(f"这个 .doc 文件转换失败：{e}")
+
+
 # ---------------------------------------------------------------- 提取纯文本（给 AI 用）
 
 def extract(filename: str, raw: bytes, subject: str = ""):
@@ -434,6 +497,12 @@ def extract(filename: str, raw: bytes, subject: str = ""):
     if ext not in SUPPORTED_EXT:
         raise ValueError(f"不支持的文件类型：{ext or '（无扩展名）'}；支持 {', '.join(SUPPORTED_EXT)}")
     images, warnings, rows = [], [], None
+
+    # 旧版 .doc：先转 docx（可能要几秒到几十秒）
+    filename, raw, conv_note = _maybe_convert_doc(filename, raw)
+    if conv_note:
+        warnings.append(conv_note)
+    ext = os.path.splitext(filename or "")[1].lower()
 
     if ext == ".docx":
         paras, tables = _docx_doc_and_tables(raw)
@@ -516,8 +585,14 @@ def _md_table_rows(text: str):
 def parse_file(filename: str, raw: bytes, subject: str = ""):
     ext = os.path.splitext(filename or "")[1].lower()
     warnings, images = [], []
+    # 旧版 .doc：先转 docx
+    filename, raw, conv_note = _maybe_convert_doc(filename, raw)
+    if conv_note:
+        warnings.append(conv_note)
+    ext = os.path.splitext(filename or "")[1].lower()
     if ext == ".docx":
-        drafts, images, warnings = parse_docx(raw)
+        drafts, images, extra = parse_docx(raw)
+        warnings.extend(extra)
     elif ext == ".xlsx":
         drafts, images, warnings = parse_xlsx(raw)
     elif ext in (".csv",):

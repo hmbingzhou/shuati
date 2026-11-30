@@ -62,3 +62,6 @@ other_files/
 # ---- AI 密钥（绝不进版本库）----
 data/ai.json
 data/ai.json.tmp
+
+# ---- .doc 转 docx 的临时目录 ----
+.tmp_convert/

@@ -135,5 +135,71 @@ try:
 except ValueError:
     check("extract 对不支持类型报错", True)
 
+# ---------- 10) 答案不带冒号的写法（「答案A」）----------
+t3 = """1.（ ）是推进全面依法治国的根本保证。
+A.党的领导
+B.人民当家作主
+C.社会和谐稳定
+D.经济社会发展
+答案A
+2.（ ）是总抓手。
+A.法治体系
+B.宪法
+C.民法典
+D.法治政府
+答案 A
+"""
+ds3 = parse_text(t3)
+check("无冒号答案：能切出 2 道", len(ds3) == 2 and [d["type"] for d in ds3] == ["单选题", "单选题"], ds3)
+check("无冒号答案：取到 A", bool(ds3) and ds3[0]["answer"] == "A" and ds3[1]["answer"] == "A",
+      [d.get("answer") for d in ds3])
+
+# ---------- 11) 标题/章节名不混进第一题 ----------
+t4 = """《习近平新时代中国特色社会主义思想概论》（七）
+单项选择题
+1.（ ）是根本保证。
+A.党的领导
+B.人民
+C.稳定
+D.发展
+答案A
+"""
+ds4 = parse_text(t4)
+check("标题行被剥掉", bool(ds4) and "概论" not in ds4[0]["text"] and "单项选择题" not in ds4[0]["text"],
+      ds4[0]["text"] if ds4 else None)
+
+t5 = """计算机组成原理-题库
+第一章
+1、个人计算机属于（ ）。
+A.巨型机
+B.中型机
+C.小型机
+D.微型机
+答案: D
+"""
+ds5 = parse_text(t5)
+check("书名+章节名被剥掉", bool(ds5) and "计算机组成原理-题库" not in ds5[0]["text"],
+      ds5[0]["text"] if ds5 else None)
+check("剥标题后答案仍正确", bool(ds5) and ds5[0]["answer"] == "D", [d.get("answer") for d in ds5])
+
+# ---------- 12) .doc 后缀但其实是 docx ----------
+if os.path.exists(docx_path):
+    res = parse_file("fake.doc", open(docx_path, "rb").read(), "测试")
+    check("「.doc 其实是 docx」能直接解析", res["stats"]["total"] == 5, res["stats"])
+
+# ---------- 13) 真 .doc 且无转换工具 → 明确报错 ----------
+import doc_convert  # noqa: E402
+
+_orig_soffice, _orig_com = doc_convert.convert_with_soffice, doc_convert.convert_with_com
+doc_convert.convert_with_soffice = lambda *a, **k: None
+doc_convert.convert_with_com = lambda *a, **k: None
+try:
+    parse_file("真老格式.doc", b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 64, "测试")
+    check("真 .doc 无转换工具时应报错", False)
+except ValueError as e:
+    check("真 .doc 无转换工具时应报错", "转换" in str(e), str(e)[:120])
+finally:
+    doc_convert.convert_with_soffice, doc_convert.convert_with_com = _orig_soffice, _orig_com
+
 print("\n" + ("文件导入自检全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)
