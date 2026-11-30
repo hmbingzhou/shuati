@@ -109,6 +109,30 @@ try:
 except ai_parse.AIError as e:
     check("无 key 时抛错", "密钥" in str(e), str(e))
 
+# ---------- 6) 补答案模式：原文没有答案时全部标 aiFilled（不联网，mock 掉 HTTP） ----------
+os.environ["AI_API_KEY"] = "sk-mock-for-test"
+_orig_post = ai_parse._post
+ai_parse._post = lambda *a, **k: {
+    "choices": [{"message": {"content": '{"questions":'
+                                         '[{"type":"单选题","text":"题干","options":[["A","甲"],["B","乙"]],"answer":"A"}]}'}}],
+    "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+}
+try:
+    res = ai_parse.parse_text_ai("1. 题干一\nA. 甲\nB. 乙", "测试", fill_missing=True)
+    check("补答案：无答案原文全部标 aiFilled",
+          res["drafts"] and all(d.get("aiFilled") for d in res["drafts"]), res["drafts"])
+    check("补答案：给出核对警告", any("核对" in w for w in res["warnings"]), res["warnings"])
+
+    res2 = ai_parse.parse_text_ai("1. 题干一\nA. 甲\nB. 乙", "测试", fill_missing=False)
+    check("不补答案时不乱标", not any(d.get("aiFilled") for d in res2["drafts"]), res2["drafts"])
+
+    res3 = ai_parse.parse_text_ai("1. 题干一\nA. 甲\nB. 乙\n答案：A", "测试", fill_missing=True)
+    check("原文有答案时不强制标 aiFilled",
+          not any(d.get("aiFilled") for d in res3["drafts"]), res3["drafts"])
+finally:
+    ai_parse._post = _orig_post
+    os.environ.pop("AI_API_KEY", None)
+
 shutil.rmtree(HOME, ignore_errors=True)
 print("\n" + ("AI 解析逻辑自检全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)

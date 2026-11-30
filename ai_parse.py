@@ -363,5 +363,13 @@ def parse_text_ai(text: str, subject: str = "", fill_missing: bool = False,
                 drafts.append(d)
         if len(drafts) == before:
             warnings.append(f"第 {idx} 块没有可用的题目（可能是纯文本碎片）")
+
+    # 补答案模式下，如果原文压根没有答案，就把所有答案都标成 AI 补的。
+    # 模型自己写的 aiFilled 不可靠（实测常忘标），这里用确定性规则兜底。
+    if fill_missing and drafts and not re.search(r"(答案|参考答案)\s*[:：]", text):
+        for d in drafts:
+            d["aiFilled"] = True
+        warnings.append("原文没有任何答案，全部答案由 AI 补出，请务必核对（预览里带 ⚠）")
+
     return {"drafts": drafts, "warnings": warnings, "usage": usage, "chunks": len(chunks),
             "model": cfg["model"]}
