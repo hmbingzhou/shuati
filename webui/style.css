@@ -238,6 +238,15 @@ textarea.answer-input { min-height: 90px; resize: vertical; white-space: pre-wra
 .feedback .fb-title { font-weight: 800; font-size: 16px; margin-bottom: 6px; }
 .feedback .fb-line { margin: 2px 0; word-break: break-word; white-space: pre-wrap; }
 
+/* 题目解析：答完题后显示在下方（没有解析时整块不渲染） */
+.q-explain {
+  border-radius: 10px; padding: 12px 16px; margin: 0 0 16px;
+  background: #f5f7ff; border: 1px dashed #c7d2fe; color: #1e293b; font-size: 14px;
+}
+.q-explain-title { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; color: #3730a3; }
+.q-explain-body { line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+.q-explain-body img { max-width: 100%; border-radius: 6px; margin: 6px 0; }
+
 .session-stats {
   display: inline-flex; gap: 18px; background: #fff; border: 1px solid var(--line);
   border-radius: 999px; padding: 6px 16px; font-size: 13.5px; font-weight: 600;

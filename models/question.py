@@ -91,6 +91,7 @@ class Question(ABC):
         self.flag_star = False   # 网页版标记：黄色星星
         self.flag_cross = False  # 网页版标记：红色叉
         self.images = []         # “题后配图”：显示在题干文字之后的图片相对路径列表（行内图用 [路径] 写在 text 里）
+        self.explain = ""        # 题目解析：答完题后显示在下方；为空则不显示任何东西
 
     # ---- 类型 ----
     @abstractmethod
@@ -136,6 +137,8 @@ class Question(ABC):
             "flag_star": bool(self.flag_star),
             "flag_cross": bool(self.flag_cross),
         }
+        if self.explain:
+            d["explain"] = self.explain
         return d
 
     def _answer_to_json(self):
@@ -162,6 +165,7 @@ class Question(ABC):
         q.flag_cross = bool(data.get("flag_cross", False))
         imgs = data.get("images")
         q.images = [str(x) for x in (imgs if isinstance(imgs, list) else [])]
+        q.explain = str(data.get("explain") or "")
         return q
 
 

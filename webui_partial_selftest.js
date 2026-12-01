@@ -96,5 +96,44 @@ function mkP() {
   check("不传 score 时 history.score = 1", p.history[0].score === 1, p.history[0]);
 }
 
+/* ---------- 题目解析：有就显示，没有就什么都不显示 ---------- */
+{
+  const fb = makeEl();
+  const p = mkP();
+  ctx.finishAnsweredResult(makeEl(), p, {
+    type: "单选题", subject: "计组", label: "单选题",
+    explain: "因为冯·诺依曼机按地址顺序执行指令，所以选 B。",
+  }, "B", true, "B", fb, 1);
+  check("答完题后显示解析", fb.innerHTML.includes("解析") && fb.innerHTML.includes("冯·诺依曼机按地址顺序执行指令"), fb.innerHTML);
+  check("解析块有独立样式类", fb.innerHTML.includes('class="q-explain"'), fb.innerHTML);
+}
+{
+  const fb = makeEl();
+  const p = mkP();
+  ctx.finishAnsweredResult(makeEl(), p, { type: "单选题", subject: "计组", label: "单选题" },
+    "B", true, "B", fb, 1);
+  check("没有解析时不渲染解析块", !fb.innerHTML.includes("q-explain") && !fb.innerHTML.includes("💡"), fb.innerHTML);
+}
+{
+  const fb = makeEl();
+  const p = mkP();
+  ctx.finishAnsweredResult(makeEl(), p, { type: "单选题", subject: "计组", label: "单选题", explain: "   " },
+    "B", true, "B", fb, 1);
+  check("解析只有空白时也不渲染", !fb.innerHTML.includes("q-explain"), fb.innerHTML);
+}
+{
+  const p = mkP();
+  const q = { type: "单选题", index: 1, subject: "计组", text: "题干", label: "单选题", explain: "考点是总线分类" };
+  p.pool = [q];
+  p.history = [{ userAnswer: "A", correct: false, correctAnswer: "B" }];
+  const html = ctx.reviewHtmlFor(q, p.history[0], 0);
+  check("回看上一题也显示解析", html.includes("考点是总线分类") && html.includes("q-explain"), html);
+}
+{
+  const q = { type: "简答题", subject: "计组", text: "题干", label: "简答题", explain: "答题要点：三点" };
+  const html = ctx.reviewHtmlFor(q, { correct: null, correctAnswer: "参考答案", userAnswer: "" }, 0);
+  check("简答回看也显示解析", html.includes("答题要点：三点"), html);
+}
+
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
 process.exit(fails ? 1 : 0);

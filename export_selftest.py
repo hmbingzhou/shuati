@@ -57,6 +57,20 @@ check("HTML 图片内嵌为 base64", "data:image/png;base64," in html)
 check("HTML 无缺失图片告警", "图片缺失" not in html)
 check("HTML 有打印样式", "@page" in html and "break-inside" in html)
 
+# ---------- 题目解析 ----------
+QS_EX = [Question.from_dict({"type": "判断题", "subject": "测试", "text": "中断是随机的。",
+                             "answer": "正确", "explain": "中断请求来自随机事件。"}),
+         Question.from_dict({"type": "判断题", "subject": "测试", "text": "没有解析的题。",
+                             "answer": "错误"})]
+data, _, _ = exporter.export_bank("测试", QS_EX, "html", with_answers=True)
+t_ex = data.decode("utf-8")
+check("教师版含解析块", 'class="explain"' in t_ex and "中断请求来自随机事件" in t_ex)
+check("只给有解析的题渲染解析", t_ex.count('class="explain"') == 1)
+data, _, _ = exporter.export_bank("测试", QS_EX, "html", with_answers=False)
+check("学生版不含解析", 'class="explain"' not in data.decode("utf-8"))
+data, _, _ = exporter.export_bank("测试", QS_EX, "md", with_answers=True)
+check("Markdown 含解析", "**解析：** 中断请求来自随机事件。" in data.decode("utf-8"))
+
 # ---------- 题库 Markdown ----------
 data, name, ctype = exporter.export_bank("测试", QS, "md", with_answers=True)
 md = data.decode("utf-8")

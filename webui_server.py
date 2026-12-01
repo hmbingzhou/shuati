@@ -107,6 +107,7 @@ def _q_to_item(q: Question, subject: str, index: int) -> dict:
     d["flag_cross"] = bool(q.flag_cross)
     # v2 附加信息
     d["answerText"] = q.answer_text()
+    d["explain"] = q.explain or ""        # 题目解析：答完题后显示，空则不显示
     d["autoGraded"] = bool(q.is_auto_graded())
     d["blankCount"] = getattr(q, "blank_count", lambda: None)() if hasattr(q, "whole_string") else None
     d["wholeString"] = bool(getattr(q, "whole_string", False))
@@ -1162,6 +1163,8 @@ def handle_import_file_apply(body):
                     "answer": d.get("answer"), "subject": subject}
             if d.get("options"):
                 data["options"] = d["options"]
+            if d.get("explain"):
+                data["explain"] = d["explain"]
             q = Question.from_dict(data)
         except Exception as e:  # noqa: BLE001
             errors.append(f"第{idx + 1}条：{e}")

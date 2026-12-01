@@ -141,22 +141,61 @@ ANS_MARK = re.compile(
 )
 _ANS_SHORT = re.compile(r"(?:[A-Ha-h]{1,4}(?![A-Za-z0-9])|正确|错误|对|错|√|×)")
 
+# 解析标记：「解析：」「答案解析：」「【解析】」（带括号时不要求冒号）
+EXPLAIN_MARK = re.compile(
+    r"(?:【\s*解析\s*】\s*[:：]?\s*"
+    r"|(?:答案解析|试题解析|题目解析|解析)\s*[:：]\s*)"
+)
+_ITEM_START = re.compile(r"^\s*(?:\d{1,3}|[（(]\s*\d{1,3}\s*[)）])\s*[、.．)）]?\s*\S")
+
+
+def _explain_end(text: str, start: int, marks) -> int:
+    """解析文字到哪儿结束：遇到下一题题号或下一个标记就停"""
+    mark_positions = sorted(m.start() for m in marks if m.start() > start)
+    limit = mark_positions[0] if mark_positions else len(text)
+    pos = start
+    while pos < limit:
+        nl = text.find("\n", pos)
+        if nl == -1 or nl >= limit:
+            return limit
+        line = text[pos:nl]
+        if _ITEM_START.match(line) or ANS_MARK.match(line.strip()) or EXPLAIN_MARK.match(line.strip()):
+            return pos
+        pos = nl + 1
+    return limit
+
 
 def _split_by_answer(text: str):
-    """按「答案X」切段，返回 [(题干文本, 答案文本)]。
+    """按「答案X」「解析：」切段，返回 [(题干, 答案, 解析)]。
 
-    两种写法都认：
+    两种答案写法都认：
     - 带冒号：答案：A / 正确答案: C（答案取到行尾）
     - 不带冒号：答案A / 答案 正确（只取紧跟的字母或正误词）
-    同一题出现多个答案标记时（我的答案:D 正确答案: C），后一个覆盖前一个。
+    多重答案标记时（我的答案:D 正确答案: C）后一个覆盖前一个。
+    「解析：」后的文字挂到上一题，避免混进下一题题干。
     """
-    marks = list(ANS_MARK.finditer(text))
+    ans_marks = [(m.start(), "ans", m) for m in ANS_MARK.finditer(text)]
+    exp_marks = [(m.start(), "exp", m) for m in EXPLAIN_MARK.finditer(text)]
+    marks = sorted(ans_marks + exp_marks, key=lambda x: x[0])
     if not marks:
-        return [(text, "")]
+        return [(text, "", "")]
+
+    all_matches = [m for _p, _k, m in marks]
     segs = []
     prev_end = 0
-    for m in marks:
+    for _pos, kind, m in marks:
         stem = text[prev_end:m.start()]
+        if kind == "exp":                 # 解析标记
+            end = _explain_end(text, m.end(), all_matches)
+            body = text[m.end():end].strip()
+            if segs and body:
+                segs[-1][2] = (segs[-1][2] + "\n" + body).strip() if segs[-1][2] else body
+            elif body:
+                segs.append([stem, "", body])
+            else:
+                segs.append([stem, "", ""])
+            prev_end = end
+            continue
         if m.group("colon"):
             line_end = text.find("\n", m.end())
             if line_end == -1:
@@ -167,18 +206,18 @@ def _split_by_answer(text: str):
             mm = _ANS_SHORT.match(text, m.end())
             ans = mm.group(0) if mm else ""
             prev_end = mm.end() if mm else m.end()
-        segs.append([stem, ans])
+        segs.append([stem, ans, ""])
     tail = text[prev_end:]
     if tail.strip():
-        segs.append([tail, ""])
+        segs.append([tail, "", ""])
     # 空段（只有空白）说明是同一个题目的第二个答案，覆盖上一个
     merged = []
-    for stem, ans in segs:
+    for stem, ans, exp in segs:
         if not stem.strip() and merged and ans:
             merged[-1][1] = ans
             continue
-        merged.append([stem, ans])
-    return [(s, a) for s, a in merged]
+        merged.append([stem, ans, exp])
+    return [(s, a, e) for s, a, e in merged]
 
 
 TYPE_TAG = re.compile(r"[（(]\s*(单选题|多选题|判断题|填空题|简答题|计算题|证明题)\s*(?:[,，]\s*[\d.]+\s*分)?\s*[)）]")
@@ -219,9 +258,9 @@ def parse_text(text: str):
     segs = _split_by_answer(text)
     # 整篇都没有「答案：」时（答案写在括号里那种），改按题号切块
     if len(segs) == 1 and not segs[0][1]:
-        segs = [(blk, "") for blk in _split_by_item(text)]
+        segs = [(blk, "", "") for blk in _split_by_item(text)]
     drafts = []
-    for stem_raw, ans in segs:
+    for stem_raw, ans, exp in segs:
         stem_raw = stem_raw.strip()
         if not stem_raw:
             continue
@@ -248,6 +287,8 @@ def parse_text(text: str):
         draft = _classify(stem, opts, ans, joined, hint)
         if draft:
             draft["source"] = joined[:80]
+            if exp and exp.strip():
+                draft["explain"] = exp.strip()
             drafts.append(draft)
     return drafts
 

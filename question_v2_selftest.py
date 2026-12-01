@@ -170,6 +170,17 @@ check("填空同组可换序且全对", abs(qfg.score_answer(["乙", "甲"]) - 1
       and qfg.check_answer(["甲", "乙"]))
 check("填空同组部分匹配按比例", abs(qfg.score_answer(["甲", "x"]) - 0.5) < 1e-9)
 
+# ---- 题目解析字段 ----
+q_ex = Question.from_dict({"type": "单选题", "text": "题干", "subject": "测",
+                           "options": [["A", "甲"], ["B", "乙"]], "answer": "A",
+                           "explain": "因为甲对。"})
+check("解析字段能读回", q_ex.explain == "因为甲对。", q_ex.explain)
+check("解析字段能存回", q_ex.to_dict().get("explain") == "因为甲对。", q_ex.to_dict())
+check("解析往返一致", Question.from_dict(q_ex.to_dict()).explain == "因为甲对。")
+q_noex = Question.from_dict({"type": "判断题", "text": "题干", "subject": "测", "answer": "正确"})
+check("没有解析时字段为空且不写进 JSON", q_noex.explain == "" and "explain" not in q_noex.to_dict(),
+      q_noex.to_dict())
+
 
 print("\n" + ("全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)

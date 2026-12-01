@@ -33,6 +33,8 @@ SYSTEM_PROMPT = """你是题库结构化助手。把用户给的原始文本整�
 7. 题干里的公式、代码、图片占位符原样保留，不要改写
 8. 丢弃识别不出的碎片（页眉页脚、页码、目录）
 9. 题号、分值、"我的答案"之类的前缀不要写进 text
+10. 原文若带「解析」「答案解析」「【解析】」，整理进 explain 字段（去掉「解析：」前缀）；
+    原文没有解析就不要写 explain，也不要自己编
 """
 
 FILL_PROMPT = """注意：本次允许你根据学科知识补出原题缺失的答案，但必须在该题的 "aiFilled" 字段写 true，
@@ -315,6 +317,9 @@ def normalize_draft(d):
         if len(options) < 2:
             return None
         out["options"] = options
+    explain = str(d.get("explain") or "").strip()
+    if explain:
+        out["explain"] = explain        # 原文自带的解析，界面答完题后显示
     if d.get("aiFilled"):
         out["aiFilled"] = True
     return out

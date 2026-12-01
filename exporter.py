@@ -168,6 +168,9 @@ def question_html(q, no: int, with_answers: bool) -> str:
     if with_answers:
         ans = _answer_text(q)
         body.append(f'<div class="ans">{rich_html(ans, q.subject)}</div>')
+        explain = getattr(q, "explain", "") or ""
+        if explain.strip():
+            body.append(f'<div class="explain"><b>💡 解析：</b>{rich_html(explain, q.subject)}</div>')
     body.append("</div>")
     return "".join(body)
 
@@ -180,6 +183,9 @@ def question_md(q, no: int, with_answers: bool) -> str:
         lines += [o, ""]
     if with_answers:
         lines += [f"**答案：** {_answer_text(q)}", ""]
+        explain = getattr(q, "explain", "") or ""
+        if explain.strip():
+            lines += [f"**解析：** {explain}", ""]
     return "\n".join(lines)
 
 
@@ -203,6 +209,8 @@ h1 { font-size: 22px; margin: 0 0 6px; }
 .opt { font-size: 14px; }
 .ans { margin-top: 8px; color: #0a7d32; font-size: 14px; background: #f0fdf4;
        border-left: 3px solid #22c55e; padding: 4px 10px; border-radius: 3px; }
+.explain { margin-top: 6px; color: #1e3a8a; font-size: 13.5px; background: #eff6ff;
+           border-left: 3px solid #3b82f6; padding: 4px 10px; border-radius: 3px; }
 .answer-lines { height: 84px; margin-top: 8px; border-bottom: 1px solid #d1d5db; }
 .answer-lines.sm { height: 30px; }
 .qimg { display: block; max-width: 100%; max-height: 340px; margin: 8px 0; }

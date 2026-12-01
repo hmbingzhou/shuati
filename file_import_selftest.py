@@ -216,6 +216,33 @@ check("括号答案：题干里的选项不混进来",
 check("选项字母无分隔符也能切（A勇于尝试）",
       len(ds6) >= 1 and len(ds6[0].get("options") or []) == 4, ds6[0].get("options") if ds6 else None)
 
+# ---------- 12.6) 题目解析（解析：/【解析】/多行）----------
+t7 = """1. 下列哪个是总线？
+A. 数据总线
+B. 硬盘
+答案：A
+解析：只有数据总线属于总线，硬盘是外设。
+2. 中断是随机事件吗？
+答案：正确
+【解析】中断具有随机性。
+3. 没有解析的题。
+答案：错误
+4. 多行解析
+答案：A
+解析：第一行
+第二行
+5. 下一题
+答案：B
+"""
+ds7 = parse_text(t7)
+check("解析：切出 5 道题", len(ds7) == 5, len(ds7))
+check("解析：`解析：` 被提取", ds7[0].get("explain") == "只有数据总线属于总线，硬盘是外设。", ds7[0])
+check("解析：`【解析】` 无冒号也能提取", ds7[1].get("explain") == "中断具有随机性。", ds7[1])
+check("解析：没有解析的题不带 explain", not ds7[2].get("explain"), ds7[2])
+check("解析：多行解析完整保留", ds7[3].get("explain") == "第一行\n第二行", ds7[3].get("explain"))
+check("解析：下一题题干没被解析污染", "第一行" not in ds7[4]["text"] and "两行" not in ds7[4]["text"],
+      ds7[4]["text"])
+
 # ---------- 13) 真 .doc 且无转换工具 → 明确报错 ----------
 import doc_convert  # noqa: E402
 

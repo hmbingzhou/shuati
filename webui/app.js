@@ -629,6 +629,7 @@ async function buildPool(cfg) {
     blankCount: it.blankCount,        // 填空题空位数：不带上就只渲染 1 个输入框
     wholeString: !!it.wholeString,    // 整串比对模式：单输入 + 整串提交
     answerText: it.answerText,        // 参考答案：简答/证明的「查看答案」要用
+    explain: it.explain,              // 题目解析：答完题后显示，空则不显示
   }));
 }
 
@@ -726,6 +727,7 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     wholeString: r.question ? !!r.question.wholeString : false,
     // 参考答案：简答/证明的「查看答案」靠它；不带上，续做后就会显示「无参考答案」
     answerText: r.question ? (r.question.answerText == null ? "" : r.question.answerText) : "",
+    explain: r.question ? (r.question.explain == null ? "" : r.question.explain) : "",
   } : null);
 
   if (resumeInfo) {
@@ -860,6 +862,16 @@ async function renderPractice(view) {
   renderPracticeQuestion(view, p);
 }
 
+/* 题目解析：有就显示，没有就什么都不显示 */
+function explainHtml(q) {
+  const t = q && q.explain ? String(q.explain) : "";
+  if (!t.trim()) return "";
+  return `<div class="q-explain">
+      <div class="q-explain-title">💡 解析</div>
+      <div class="q-explain-body">${renderRichText(t)}</div>
+    </div>`;
+}
+
 function reviewHtmlFor(q, h, cur) {
   // 简答/证明题是「看答案」模式，没有对错，只回显参考答案
   if (h && h.correct === null) {
@@ -867,7 +879,7 @@ function reviewHtmlFor(q, h, cur) {
       <div class="feedback neutral">
         <div class="fb-title">📖 已查看答案</div>
         <div class="fb-line" style="white-space:pre-wrap;line-height:1.7">${renderRichText(h.correctAnswer || "（无参考答案）")}</div>
-      </div>`;
+      </div>${explainHtml(q)}`;
   }
   const title = h.correct ? "✅ 回答正确！" : "❌ 回答错误！";
   return `
@@ -875,7 +887,7 @@ function reviewHtmlFor(q, h, cur) {
       <div class="fb-title">${title}</div>
       <div class="fb-line">正确答案：<b>${esc(ansShow(q, h.correctAnswer))}</b></div>
       <div class="fb-line">你的答案：${esc(h.userAnswer || "（未作答）")}</div>
-    </div>`;
+    </div>${explainHtml(q)}`;
 }
 
 function renderPracticeQuestion(view, p) {
@@ -1102,7 +1114,7 @@ function buildAnswerArea(view, p, q) {
           <div class="feedback neutral" style="margin-top:10px">
             <div class="fb-title">📖 参考答案</div>
             <div class="fb-line" style="white-space:pre-wrap;line-height:1.8">${renderRichText(ansTxt || "（无参考答案）")}</div>
-          </div>`;
+          </div>${explainHtml(q)}`;
       }
       p.answered = true;
       p.history[p.pos] = { userAnswer: "", correct: null, correctAnswer: ansTxt };
@@ -1158,7 +1170,7 @@ function finishAnsweredResult(view, p, q, userAnswer, correct, correctText, fbEl
         ${correct ? "" : `<div class="fb-line">正确答案：<b>${esc(correctText)}</b></div>
         <div class="fb-line">你的答案：${esc(fmtUserAnswer(userAnswer))}</div>`}
         ${partial ? `<div class="hint">漏选按比例给分，错选零容忍；本题仍计入错题本。</div>` : ""}
-      </div>`;
+      </div>${explainHtml(q)}`;
   }
   showNextButton(p, view);
   autosaveProgress(p);          // 每答完一题就存一次进度
@@ -2507,6 +2519,11 @@ async function openQuestionEditor(item, onSaved) {
         <div id="q-answer-input"></div>
         <div class="hint" id="q-tip"></div>
       </div>
+      <div class="form-group">
+        <label>题目解析（可选；答完题后显示在下方，留空则不显示任何东西）</label>
+        <textarea class="answer-input" id="q-explain" rows="3"
+                  placeholder="为什么选这个、考点是什么、易错点在哪…">${isEdit ? esc(item.explain || "") : ""}</textarea>
+      </div>
     </div>
     <div class="modal-foot">
       ${isEdit ? "" : `<button class="btn btn-ghost" data-act="save-continue">保存并继续录入</button>`}
@@ -2739,6 +2756,9 @@ async function openQuestionEditor(item, onSaved) {
     let payload;
     try { payload = buildPayload(); } catch (e) { toast(e.message, "err"); return false; }
     payload.question.images = stemImgs.slice();
+    const explainEl = $("#q-explain", m.mask);
+    const explain = explainEl ? String(explainEl.value || "").trim() : "";
+    if (explain) payload.question.explain = explain;
     if (isEdit) {
       payload.question.flag_star = !!item.flag_star;
       payload.question.flag_cross = !!item.flag_cross;
