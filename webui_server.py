@@ -79,7 +79,6 @@ import recycle_bin  # noqa: E402
 import records  # noqa: E402
 import exams  # noqa: E402
 import exporter  # noqa: E402
-
 exporter.set_pictures_dir(PICTURES_DIR)
 import exam_config  # noqa: E402
 import random as _random  # noqa: E402
@@ -619,6 +618,54 @@ def handle_pictures_upload_raw(name, raw: bytes, dir_name: str = ""):
     rel = f"{dir_name}/{name}" if dir_name else name
     return {"ok": True, "name": rel, "size": len(raw), "overwritten": overwritten}
 
+
+
+def handle_sessions_list():
+    """GET /api/sessions —— 已保存的进度列表（不带题目快照）"""
+    import saved_sessions
+    return {"ok": True, "items": [saved_sessions.summary(it) for it in saved_sessions.load_all()]}
+
+
+def handle_session_save(body):
+    """POST /api/sessions —— {name?, progress?}；不传 progress 就存当前进度"""
+    import saved_sessions
+    progress = body.get("progress")
+    if not isinstance(progress, dict):
+        progress = load_brush_progress()
+    if not progress:
+        raise ValueError("当前没有进行中的刷题，无法保存")
+    item = saved_sessions.add(progress, body.get("name") or "")
+    return {"ok": True, "item": item}
+
+
+def handle_session_get(sid):
+    """GET /api/sessions/<id> —— 完整快照"""
+    import saved_sessions
+    it = saved_sessions.get(sid)
+    if not it:
+        raise ValueError("找不到这份已保存的进度")
+    return {"ok": True, "item": it}
+
+
+def handle_session_delete(sid):
+    """DELETE /api/sessions/<id>"""
+    import saved_sessions
+    if not saved_sessions.remove(sid):
+        raise ValueError("找不到这份已保存的进度")
+    return {"ok": True}
+
+
+def handle_session_restore(sid):
+    """POST /api/sessions/<id>/restore —— 把它变成当前进度（之后走正常续做流程）"""
+    import saved_sessions
+    it = saved_sessions.get(sid)
+    if not it:
+        raise ValueError("找不到这份已保存的进度")
+    prog = it.get("progress") or {}
+    if not (prog.get("remaining") or []):
+        raise ValueError("这份进度没有剩余题目了")
+    save_brush_progress(prog)
+    return {"ok": True, "progress": prog, "name": it.get("name")}
 
 
 def handle_progress_get():
@@ -1663,6 +1710,10 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._send_json(handle_recycle_list(query))
                 elif path == "/api/progress":
                     self._send_json(handle_progress_get())
+                elif path == "/api/sessions":
+                    self._send_json(handle_sessions_list())
+                elif path.startswith("/api/sessions/"):
+                    self._send_json(handle_session_get(path[len("/api/sessions/"):]))
                 elif path == "/api/reports":
                     self._send_json(self._list_reports())
                 elif path.startswith("/api/reports/"):
@@ -1731,6 +1782,11 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._send_json(handle_answer_self(body))
                 elif path == "/api/progress":
                     self._send_json(handle_progress_save(body))
+                elif path == "/api/sessions":
+                    self._send_json(handle_session_save(body))
+                elif path.startswith("/api/sessions/") and path.endswith("/restore"):
+                    self._send_json(handle_session_restore(
+                        path[len("/api/sessions/"):-len("/restore")]))
                 elif path == "/api/resolve":
                     self._send_json(handle_resolve(body))
                 elif path == "/api/reports":
@@ -1778,6 +1834,8 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._send_json(handle_wrong_delete(query))
                 elif path == "/api/progress":
                     self._send_json(handle_progress_clear())
+                elif path.startswith("/api/sessions/"):
+                    self._send_json(handle_session_delete(path[len("/api/sessions/"):]))
                 else:
                     self._send_error_json(404, f"未找到接口: {path}")
             else:

@@ -238,6 +238,14 @@ textarea.answer-input { min-height: 90px; resize: vertical; white-space: pre-wra
 .feedback .fb-title { font-weight: 800; font-size: 16px; margin-bottom: 6px; }
 .feedback .fb-line { margin: 2px 0; word-break: break-word; white-space: pre-wrap; }
 
+/* 已保存的刷题进度列表 */
+.saved-list { display: flex; flex-direction: column; gap: 8px; }
+.saved-item {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fcfcfd;
+}
+.saved-item:hover { border-color: #c7d2fe; background: #f8faff; }
+
 /* 题目解析：答完题后显示在下方（没有解析时整块不渲染） */
 .q-explain {
   border-radius: 10px; padding: 12px 16px; margin: 0 0 16px;

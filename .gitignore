@@ -16,6 +16,7 @@ data/wrong_book.json
 data/recycle_bin.json
 data/exams.json
 data/brush_progress.json
+data/saved_sessions.json
 
 # 题库远程同步的本地状态文件（记录上次同步结果，用于检测远程下架）
 .bank_sync_state.json

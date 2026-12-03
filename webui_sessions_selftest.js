@@ -1,0 +1,131 @@
+/* 回归测试：保存/找回刷题进度（可存多份，开始新刷题也不覆盖）
+   运行：node webui_sessions_selftest.js */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+let fails = 0;
+function check(name, cond, detail) {
+  console.log((cond ? "[ok] " : "[FAIL] ") + name + (cond ? "" : "  " + JSON.stringify(detail)));
+  if (!cond) fails++;
+}
+
+function makeEl() {
+  return {
+    innerHTML: "", children: [], parentNode: null, style: {}, dataset: {}, value: "", _h: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    addEventListener(t, f) { (this._h[t] = this._h[t] || []).push(f); },
+    appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
+    insertAdjacentHTML() {}, remove() {},
+    querySelector() { return makeEl(); }, querySelectorAll() { return []; },
+    focus() {}, click() {}, getAttribute() { return null; },
+    closest() { return null; },
+  };
+}
+
+const viewEl = makeEl();
+const documentStub = {
+  body: makeEl(),
+  querySelector: (sel) => (sel === "#view" ? viewEl : makeEl()),
+  querySelectorAll: () => [],
+  createElement: () => makeEl(),
+  addEventListener() {},
+  getElementById: () => null,
+};
+
+const calls = [];
+const sessions = [
+  { id: "s1", name: "数据结构·刷到第3题", saved_at: "2026-12-01 10:00:00",
+    subject: "数据结构", mode: "all", total: 20, doneCount: 3, remainingCount: 17 },
+  { id: "s2", name: "计网·错题复习", saved_at: "2026-11-30 21:00:00",
+    subject: "计算机网络技术", mode: "all_wrong", total: 50, doneCount: 12, remainingCount: 38 },
+];
+
+const ctx = {
+  console, document: documentStub,
+  window: { addEventListener() {}, location: { hash: "#/practice" } },
+  location: { hash: "#/practice" },
+  localStorage: { getItem: () => null, setItem() {} },
+  setTimeout, clearTimeout, setInterval, clearInterval,
+  Math, JSON, Date, Promise, Set, Map, Array, Object, String, Number, Boolean, RegExp, Error,
+  encodeURIComponent, decodeURIComponent, encodeURI, isNaN, parseInt, parseFloat,
+  toast() {}, Blob: class {}, navigator: { sendBeacon: () => true },
+  fetch: async (url, opts) => {
+    const method = (opts && opts.method) || "GET";
+    const body = opts && opts.body ? JSON.parse(opts.body) : undefined;
+    calls.push([method, url, body]);
+    let data = { ok: true };
+    if (url === "/api/overview") {
+      data = {
+        grades: [{ name: "大一上", subjects: [{ name: "数据结构", questionCount: 20, wrongCount: 0,
+          records: { types: [], total: 0, correct: 0, wrong: 0, accuracy: null } }] }],
+        totalQuestions: 20, totalWrong: 0, hasProgress: false, progress: null,
+      };
+    } else if (url === "/api/sessions" && method === "GET") {
+      data = { ok: true, items: sessions.map((s) => Object.assign({}, s)) };
+    } else if (url === "/api/progress" && method === "GET") {
+      data = { exists: false, progress: null };
+    } else if (url === "/api/sessions/s1/restore") {
+      data = { ok: true, progress: { subject: "数据结构", total: 20,
+        done: [], remaining: [{ subject: "数据结构", text: "题一" }, { subject: "数据结构", text: "题二" }] } };
+    } else if (url === "/api/resolve") {
+      data = { ok: true, items: (body.remaining || []).map((it, i) => ({
+        subject: it.subject, text: it.text, index: i, found: true,
+        question: { label: "单选题", type: "单选题", options: [["A", "甲"], ["B", "乙"]],
+          choice_type: "single", blankCount: null, wholeString: false,
+          flag_star: false, flag_cross: false, answerText: "A", explain: "" },
+      })) };
+    } else if (url === "/api/sessions/s1" && method === "DELETE") {
+      data = { ok: true };
+    }
+    return { ok: true, status: 200, json: async () => data };
+  },
+};
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8"), ctx, { filename: "app.js" });
+
+(async () => {
+  /* ---------- 1) 开始刷题页：列出已保存的进度 ---------- */
+  await ctx.renderPractice(viewEl);
+  const home = viewEl.innerHTML;
+  check("首页请求了 /api/sessions", calls.some((c) => c[1] === "/api/sessions"), calls.map((c) => c[1]));
+  check("首页显示「已保存的进度（2）」", home.includes("已保存的进度（2）"), home.slice(0, 200));
+  check("列出两份进度的名字", home.includes("数据结构·刷到第3题") && home.includes("计网·错题复习"));
+  check("显示完成进度与剩余", home.includes("已完成 3 / 20 题") && home.includes("剩余 17 题"));
+  check("每项有「继续」和「删除」按钮",
+    (home.match(/>▶ 继续</g) || []).length === 2 && (home.match(/>删除</g) || []).length === 2, home.slice(0, 400));
+  check("提示开始新刷题不会覆盖", home.includes("开始新的刷题也不会被覆盖"));
+
+  /* ---------- 2) 没有保存时，不显示这一块 ---------- */
+  sessions.length = 0;
+  await ctx.renderPractice(viewEl);
+  check("没有已保存进度时不显示该区块", !viewEl.innerHTML.includes("已保存的进度"), viewEl.innerHTML.slice(0, 120));
+
+  /* ---------- 3) 刷题页有「保存进度」按钮 ---------- */
+  vm.runInContext(`state.practice = {
+    cfg: { scope: { type: "subject", name: "数据结构" }, typeLabel: null },
+    wrong: false, modeKey: "all", totalBase: 20, doneBefore: 0, pos: 2, answered: false,
+    finished: false, cursor: 2,
+    pool: [{subject:"数据结构",text:"题一",label:"单选题",type:"单选题",options:[["A","甲"],["B","乙"]]},
+           {subject:"数据结构",text:"题二",label:"单选题",type:"单选题",options:[["A","甲"],["B","乙"]]},
+           {subject:"数据结构",text:"题三",label:"单选题",type:"单选题",options:[["A","甲"],["B","乙"]]}],
+    stats: { total: 2, correct: 2, wrong: 0 }, subjects: {}, history: [],
+  }`, ctx);
+  await ctx.renderPractice(viewEl);
+  check("刷题页有「保存进度」按钮", viewEl.innerHTML.includes("保存进度"), viewEl.innerHTML.slice(0, 200));
+
+  /* ---------- 4) 保存时会带上完整快照 ---------- */
+  calls.length = 0;
+  const p = vm.runInContext("state.practice", ctx);
+  ctx.autosaveProgress(p);
+  await new Promise((r) => setTimeout(r, 10));
+  const saveSnap = vm.runInContext("JSON.stringify(practiceSnapshot(state.practice))", ctx);
+  check("practiceSnapshot 能生成快照", !!saveSnap && JSON.parse(saveSnap).remaining.length >= 1, saveSnap);
+  const snap = JSON.parse(saveSnap);
+  check("快照带 subject/total/remaining", snap.subject === "数据结构" && snap.total === 20 && snap.remaining.length === 1, snap);
+
+  console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
+  process.exit(fails ? 1 : 0);
+})();

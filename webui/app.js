@@ -133,6 +133,37 @@ function confirmModal({ title = "确认操作", message = "", okText = "确认",
   });
 }
 
+/* 输入框弹窗：确定返回字符串，取消返回 null */
+function promptModal({ title = "请输入", label = "", value = "", placeholder = "", okText = "确定" }) {
+  return new Promise((resolve) => {
+    const m = openModal(`
+      <div class="modal-head"><h3>${esc(title)}</h3><button class="modal-close">✕</button></div>
+      <div class="modal-body">
+        ${label ? `<div class="form-group"><label>${esc(label)}</label></div>` : ""}
+        <input class="answer-input" id="prompt-input" style="width:100%"
+               value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="off">
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-act="cancel">取消</button>
+        <button class="btn btn-primary" data-act="ok">${esc(okText)}</button>
+      </div>`, "modal-sm");
+    const input = $("#prompt-input", m.mask);
+    if (input) { input.focus(); input.select && input.select(); }
+    const submit = () => { m.close(); resolve(String((input && input.value) || "").trim()); };
+    $(".modal-close", m.mask).addEventListener("click", () => { m.close(); resolve(null); });
+    m.mask.addEventListener("click", (e) => {
+      const act = e.target && e.target.dataset && e.target.dataset.act;
+      if (act === "ok") submit();
+      else if (act === "cancel") { m.close(); resolve(null); }
+    });
+    if (input) {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); submit(); }
+      });
+    }
+  });
+}
+
 /* ---------------- 请求封装 ---------------- */
 
 async function api(method, path, body) {
@@ -822,6 +853,9 @@ async function renderPractice(view) {
   const ov = await getOverview();
 
   if (!state.practice) {
+    // 已保存的进度快照（手动存的，开始新刷题也不会覆盖）
+    let sessions = [];
+    try { sessions = (await api("GET", "/api/sessions")).items || []; } catch (e) { sessions = []; }
     // 刷题中途刷新页面：用已保存的进度原地恢复，不退回「开始刷题」首页
     if (!state.practiceRestoreTried && /^#?\/?practice$/.test(BOOT_HASH)) {
       state.practiceRestoreTried = true;
@@ -843,6 +877,29 @@ async function renderPractice(view) {
           </div>
           <button class="btn btn-primary" id="resume-session">继续上次答题</button>
         </div>` : ""}
+      ${sessions.length ? `
+        <div class="card" style="padding:14px 18px;margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <span style="font-size:20px">💾</span>
+            <div style="font-weight:700">已保存的进度（${sessions.length}）</div>
+            <div class="small muted">开始新的刷题也不会被覆盖</div>
+          </div>
+          <div class="saved-list">
+            ${sessions.map((s) => `
+              <div class="saved-item" data-id="${esc(s.id)}">
+                <div style="flex:1;min-width:180px">
+                  <div style="font-weight:600">${esc(s.name)}</div>
+                  <div class="small muted">
+                    【${esc(s.subject)}】已完成 ${s.doneCount} / ${s.total} 题
+                    · 剩余 ${s.remainingCount} 题
+                    · ${esc(s.saved_at || "")}
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-primary" data-act="resume">▶ 继续</button>
+                <button class="btn btn-sm btn-ghost" data-act="del">删除</button>
+              </div>`).join("")}
+          </div>
+        </div>` : ""}
       <div class="card" style="padding:22px 24px;text-align:center">
         <div style="font-size:40px;margin-bottom:8px">📝</div>
         <div style="font-weight:700;font-size:16px;margin-bottom:4px">选择科目与模式，开始刷题</div>
@@ -853,6 +910,15 @@ async function renderPractice(view) {
     if (resume) resume.addEventListener("click", () => startResumeSession());
     const openCfg = $("#open-cfg", view);
     if (openCfg) openCfg.addEventListener("click", () => openPracticeConfig());
+    view.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".saved-item button") : null;
+      if (!btn) return;
+      const item = btn.closest(".saved-item");
+      const s = sessions.find((x) => x.id === item.dataset.id);
+      if (!s) return;
+      if (btn.dataset.act === "resume") resumeSavedSession(s.id, s.name);
+      else if (btn.dataset.act === "del") deleteSavedSession(s.id, s.name);
+    });
     return;
   }
 
@@ -934,11 +1000,15 @@ function renderPracticeQuestion(view, p) {
         ? `<button class="btn btn-ghost" id="prev-btn" ${isReview && !canPrev ? "disabled" : ""}>◀ 上一题</button>` : ""}
       ${isReview
         ? `<button class="btn btn-primary" id="resume-btn">▶ ${canNext ? "下一题" : "返回当前题"}</button>` : ""}
+      <button class="btn btn-ghost" id="save-progress-btn">💾 保存进度（存一份，之后可找回）</button>
       <button class="btn btn-ghost" id="quit-btn">⏸ 退出练习（进度已实时保存）</button>
     </div>`;
 
   const quit = $("#quit-btn", view);
   quit.addEventListener("click", () => quitPractice(p));
+
+  const saveBtn = $("#save-progress-btn", view);
+  if (saveBtn) saveBtn.addEventListener("click", () => saveSessionPrompt(p));
 
   if (isReview) {
     // 只读回看已答题目
@@ -1325,6 +1395,56 @@ async function quitPractice(p) {
   state.practice = null;
   invalidateOverview();
   navTo("home");
+}
+
+/* —— 保存进度快照（可以存多份，开始新刷题也不会覆盖）—— */
+
+async function saveSessionPrompt(p) {
+  const snap = practiceSnapshot(p);
+  if (!snap) { toast("题目都已答完，没有可保存的进度", "info"); return; }
+  const doneCount = (snap.done || []).length;
+  const defaultName = `${snap.subject || "刷题"} · 已完成 ${doneCount}/${snap.total}`;
+  const name = await promptModal({
+    title: "保存这次进度",
+    label: "给这份进度起个名字（方便以后找回）",
+    value: defaultName,
+    okText: "保存",
+  });
+  if (name === null) return;
+  try {
+    const res = await api("POST", "/api/sessions", { name, progress: snap });
+    toast(`已保存「${res.item.name}」，可在「开始刷题」页找回`, "ok");
+    invalidateOverview();
+  } catch (e) { /* api 已提示 */ }
+}
+
+/* 从已保存的进度恢复 */
+async function resumeSavedSession(id, name) {
+  try {
+    const res = await api("POST", `/api/sessions/${encodeURIComponent(id)}/restore`);
+    const ok = await confirmModal({
+      title: "继续这份进度",
+      message: `「${esc(name || "已保存的进度")}」已设为当前进度。<br>`
+        + `注意：如果当前有未完成的刷题，它会被这份进度替换（原来的实时进度不再保留）。`,
+      okText: "继续刷题",
+    });
+    if (!ok) { render(); return; }
+    await startPracticeSession(null, { progress: res.progress });
+  } catch (e) { /* api 已提示 */ }
+}
+
+async function deleteSavedSession(id, name) {
+  const ok = await confirmModal({
+    title: "删除这份进度",
+    message: `确定删除「${esc(name || "")}」吗？删除后无法找回。`,
+    okText: "删除", danger: true,
+  });
+  if (!ok) return;
+  try {
+    await api("DELETE", `/api/sessions/${encodeURIComponent(id)}`);
+    toast("已删除", "ok");
+    render();
+  } catch (e) { /* api 已提示 */ }
 }
 
 /* —— 继续答题 —— */
