@@ -3,877 +3,1315 @@
     "type": "判断题",
     "text": "数据元素是数据的最小单位。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "算法独立于具体的程序设计语言，与具体的计算机无关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据项是数据的最小单位。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据的逻辑结构是指数据的各数据项之间的逻辑关系。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "算法和程序没有区别，在数据结构中二者是通用的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据结构概念包括数据之间的逻辑结构、数据在计算机中的存储方式和数据的运算三个方面。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "算法的优劣与算法描述语言无关，但与所用计算机有关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据的逻辑结构与数据元素本身的内容和形式无关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据结构包括数据对象集以及它们的逻辑结构和物理结构，还包括与数据对象相关联的操作集，以及实现这些操作的高效的算法。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据元素可以由类型互不相同的数据项构成。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "《数据结构》是一门研究数值计算的程序设计问题的学科。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据的逻辑结构说明数据元素之间的顺序关系，它依赖于计算机的存储结构。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数据结构的抽象操作的定义与具体实现有关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "抽象数据类型与计算机内部表示和实现无关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "算法分析的两个主要方面是时间复杂度和空间复杂度的分析。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在任何情况下，时间复杂度为O(n^2) 的算法比时间复杂度为O(n*logn)的算法所花费的时间都长。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对于某些算法，随着问题规模的扩大，所花的时间不一定单调增加。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "算法可以没有输入，但是必须有输出。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若某线性表最常用的操作是存取任一指定序号的元素和在最后进行插入和删除运算，则利用顺序表存储最节省时间。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)在顺序表中逻辑上相邻的元素，其对应的物理位置也是相邻的。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)所谓随机存取，就是通过首地址和元素的位序号值可以在O(1)的时间内找到指定的元素。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)在顺序表上进行插入、删除操作时需要移动元素的个数与待插入或待删除元素的位置无关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在线性表的顺序存储结构中，插入和删除元素时，移动元素的个数与该元素的位置有关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在顺序表中取出第i个元素所花费的时间与i成正比。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "顺序存储的线性表可以随机存取。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "顺序存储方式只能用于存储线性结构。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "顺序存储结构的主要缺点是不利于插入或删除操作。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若用链表来表示一个线性表，则表中元素的地址一定是连续的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)在线性表的顺序存储结构中可实现快速的随机存取，而在链式存储结构中则只能进行顺序存取。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "线性表采用链式存储表示时，所有结点之间的存储单元地址可以连续也可以不连续。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "链表的每个结点都恰好有一个指针。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "线性表的顺序存储表示优于链式存储表示。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在具有头结点的链式存储结构中，头指针指向链表中的第一个元素结点。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "带头结点的单循环链表中，任一结点的后继结点的指针域均不空。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "链式存储的优点是插入、删除元素时不会引起后续元素的移动，缺点是只能顺序访问各元素。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在一个设有头指针和尾指针的单链表中，执行删除该单链表中最后一个元素的操作与链表的长度无关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "链表中逻辑上相邻的元素，其物理位置也一定相邻。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "循环链表可以做到从任一结点出发，访问到链表的全部结点。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "通过对堆栈S操作：Push(S,1), Push(S,2), Pop(S), Push(S,3), Pop(S), Pop(S)。输出的序列为：123。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若一个栈的输入序列为{1, 2, 3, 4, 5}，则不可能得到{3, 4, 1, 2, 5}这样的出栈序列。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "栈和队列的存储方式，既可以是顺序方式，也可以是链式方式。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "栈是插入和删除只能在一端进行的线性表；队列是插入在一端进行，删除在另一端进行的线性表。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "栈底元素是不能删除的元素。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "顺序栈中元素值的大小是有序的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在n个元素连续进栈以后，它们的出栈顺序和进栈顺序一定正好相反。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "栈顶元素和栈底元素有可能是冋一个元素。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "栈是一种对进栈、出栈操作总次数做了限制的线性表。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对顺序栈进行进栈、出栈操作不涉及元素的前、后移动问题。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "链栈和顺序栈相比，比较明显的优点是通常不会出现栈满的情况。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "堆栈适合解决处理顺序与输入顺序相反的问题。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "环形队列中有多少个元素可以根据队首指针和队尾指针的值来计算。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若采用“队首指针和队尾指针的值相等”作为环形队列为空的标志，则在设置一个空队时只需将队首指针和队尾指针赋同一个值，不管什么值都可以。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在对不带头结点的链队列作出队操作时，不会改变头指针的值。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "不论是入队列操作还是入栈操作,在顺序存储结构上都需要考虑\"溢出\"情况。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "可以通过少用一个存储空间的方法解决循环队列中队空和队满条件的区分。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "队列适合解决处理顺序与输入顺序相同的问题。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在用数组表示的循环队列中，front值一定小于等于rear值。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "循环队列也存在着空间溢出问题。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": " 循环队列执行出队操作时会引起大量元素的移动。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "n个元素进队的顺序和出队的顺序总是一致的。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(nueDS_C++)如果一个串中的所有字符均在另一串中出现，则说前者是后者的子串。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS_C++)空串与空格串是相同的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "串是一种特殊的线性表，其特殊性体现在数据元素是一个字符。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "字符串是由有限个字符构成的序列。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "字符串既不属于线性结构，也不属于非线性结构，它是一种特殊的数据结构。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "广义表是一种多层次的数据结构，其元素可以是单原子也可以是子表。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "用一维数组存储特殊矩阵，可以简化对矩阵的存取操作。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二维数组的顺序存储方式只能以行优先存储。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二维对称矩阵A可以仅仅存储下三角部分（存于一维数组B）以节约存储。如果存储顺序是行优先（第1行仅存1个元素，然后存第2行的2个元素，…，存第n行的n个元素），那么A[i][j]（i<j）存于B[k]，其中k=i(i+1)/2+j。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "稀疏矩阵压缩存储后，必会失去随机存取功能。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "数组可以应用顺序式存储结构，也可以应用链式存储结构",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对特殊矩阵进行压缩存储，可以让程序中各类运算的表达式变得简单。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对N（≥2）个权值均不相同的字符构造哈夫曼树，则树中任一非叶结点的权值一定不小于下一层任一结点的权值。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "某二叉树的前序和中序遍历序列正好一样，则该二叉树中的任何结点一定都无左孩子。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "存在一棵总共有2016个结点的二叉树，其中有16个结点只有一个孩子。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "某二叉树的后序和中序遍历序列正好一样，则该二叉树中的任何结点一定都无右孩子。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二叉树通常有顺序存储结构和链式存储结构。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "某二叉树的前序和中序遍历序列正好一样，则该二叉树中的任何结点一定都无右孩子。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "设只包含根结点的二叉树高度为0，则高度为k的二叉树最小结点数为k+1。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "某二叉树的后序和中序遍历序列正好一样，则该二叉树中的任何结点一定都无左孩子。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二叉树就是度为 2 的树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若A和B都是一棵二叉树的叶子结点，则存在这样的二叉树，其前序遍历序列为...A...B...，而中序遍历序列为...B...A...。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "具有10个叶结点的二叉树中，有9个度为2的结点。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若一个结点是某二叉树的中序遍历序列的最后一个结点，则它必是该树的前序遍历序列中的最后一个结点。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在含有n个结点的树中，边数只能是n-1条。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "将一棵完全二叉树存于数组中（根结点的下标为1）。则下标为23和24的两个结点是兄弟。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "完全二叉树中，若一个结点没有左孩子，则它必是树叶。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "树的后根序遍历序列等同于它所对应二叉树的中序遍历序列。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在任意一棵二叉树中，分支结点的数目一定少于叶结点的数目。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二叉树可以用二叉链表存储，树无法用二叉链表存储。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "将一棵树转成二叉树，根结点没有左子树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "一棵有124个结点的完全二叉树，其叶结点个数是确定的。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对于一个有N个结点、K条边的森林，不能确定它共有几棵树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二叉树就是度为二的有序树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "关于哈夫曼树\n哈夫曼树中一定没有度为 1 的结点。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "树是表示一对多关系的数据结构。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "树是表示多对多关系的数据结构。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "一棵树中位于同一层上的结点称为兄弟结点。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "一棵树中，某结点位置上方各层中的所有结点都是该结点的祖先。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "无向连通图所有顶点的度之和为偶数。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "用邻接表法存储图，占用的存储空间数只与图中结点个数有关，而与边数无关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在一个有向图中，所有顶点的入度与出度之和等于所有边之和的2倍。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "如果无向图G必须进行两次广度优先搜索才能访问其所有顶点，则G中一定有回路。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若图G为连通图且不存在拓扑排序序列，则图G必有环。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "用邻接矩阵法存储图，占用的存储空间数只与图中结点个数有关，而与边数无关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在任一有向图中，所有顶点的入度之和等于所有顶点的出度之和。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "如果无向图G必须进行两次广度优先搜索才能访问其所有顶点，则G一定有2个连通分量。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "Prim 算法是维护一个森林，每一步把两棵树合并成一棵。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "Kruskal 算法是通过每步添加一条边及其相连的顶点到一棵树，从而逐步生成最小生成树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "Prim 算法是通过每步添加一条边及其相连的顶点到一棵树，从而逐步生成最小生成树。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "无向连通图边数一定大于顶点个数减1。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "无向连通图至少有一个顶点的度为1。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "Kruskal 算法是维护一个森林，每一步把两棵树合并成一棵。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若图G有环，则G不存在拓扑排序序列。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "如果 e 是有权无向图 G 唯一的一条最短边，那么边 e 一定会在该图的最小生成树上。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "AOE图的权值最大的边（活动）一定是关键活动。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在关键路径上的活动都是关键活动，而关键活动也必在关键路径上。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "关键路径是AOE网中从源点到汇点的最短路径。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在AOE网络中，从源点到汇点具有最大长度的路径称为关键路径。完成AOE所表示的整个工程所需要的时间取决于关键路径的路径长度",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在AOE图中，关键路径上某个活动的时间缩短，整个工程的时间也就必定缩短。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在AOE图中，关键路径上活动的时间延长多少，整个工程的时间也就随之延长多少。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "一个无向图G，若某顶点v到其它每个顶点都有至少一条路径，则图G只有1个连通分量。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "连通分量是无向图中的极小连通子图。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "图是表示一对一关系的数据结构。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "图是表示多对多关系的数据结构。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若无向图G有n个顶点(n > 1)和n-1条边但不是树，则G必定不是连通图。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若无向图G有n个顶点(n > 1)和n-1条边但不是树，则G必定有环。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "存储稀疏图，采用邻接表的方法比用邻接矩阵的方法更节省空间。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "存储稀疏图，采用邻接矩阵的方法比用邻接表的方法更节省空间。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)由顺序表和单链表表示的有序表均可使用二分查找法来提高查找速度。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "折半查找与二分查找树的时间性能在最坏的情况下是相同的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "用向量和单链表表示的有序表均可使用折半查找方法来提高查找速度。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "折半查找法的查找速度一定比顺序查找法快。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二叉排序树的后序遍历序列必然是递增的。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在二叉排序树中插入一个新结点，总是插入到叶子结点下面。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二分查找算法能适用于元素有序的链表。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "二分查找算法能适用于元素无序的顺序表。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "关于二分查找算法\n二分查找算法能适用于散列表。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在散列中，函数“插入”和“查找”具有同样的时间复杂度。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在散列表中，所谓同义词就是具有相同散列地址的两个元素。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "若用平方探测法解决冲突，则插入新元素时，若散列表容量为质数，插入就一定可以成功。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "即使把2个元素散列到有100个单元的表中，仍然有可能发生冲突。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "将 10 个元素散列到 100 000 个单元的哈希表中，一定不会产生冲突。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在散列表中，所谓同义词就是被不同散列函数映射到同一地址的两个元素。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "将M个元素存入用长度为S的数组表示的散列表，则该表的装填因子为M/S。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "单选题",
     "text": "与数据元素本身的形式、内容、相对位置、个数无关的是数据的（   ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -898,6 +1336,9 @@
     "text": "设 n 是描述问题规模的非负整数，下列程序段的时间复杂度是：\nx = 0;\nwhile ( n >= (x+1)*(x+1) )\n    x = x+1;",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -922,6 +1363,9 @@
     "text": "通常要求同一逻辑结构中的所有数据元素具有相同的特性，这意味着（   ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -946,6 +1390,9 @@
     "text": "下面代码段的时间复杂度是（）。\nfor ( i=0; i<n; i++ )\n    for ( j=0; j<m; j++ )\n        a[i][j]=0;",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -970,6 +1417,9 @@
     "text": "下面代码段的时间复杂度是（）。\ns=0;\nfor ( i=0; i<n; i++ )\n    for( j=0; j<n; j++ )\n        s+=B[i][j];\nsum=s;",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -994,6 +1444,9 @@
     "text": "下面代码段的时间复杂度是（）。\ni=1;\nwhile( i<=n )\n    i=i*3;",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1018,6 +1471,9 @@
     "text": "下面代码段的时间复杂度是（）。\nx=0;\nfor( i=1; i<n; i++ )\n    for ( j=1; j<=n-i; j++ )\n        x++;",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1042,6 +1498,9 @@
     "text": "要判断一个整数N（>10）是否素数，我们需要检查3到\nN\n​\n 之间是否存在奇数可以整除N。则这个算法的时间复杂度是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1066,6 +1525,9 @@
     "text": "算法分析的两个主要方面是（）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1090,6 +1552,9 @@
     "text": "计算机算法必须具备输入、输出和（）等五个特性。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1114,6 +1579,9 @@
     "text": "给定N×N的二维数组A，则在不改变数组的前提下，查找最大元素的时间复杂度是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1138,6 +1606,9 @@
     "text": "下面算法的时间复杂度为 ▁▁▁▁▁。\n▾\nint foo(int n)\n{\n    return n * (n + 1) / 2;\n}",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1162,6 +1633,9 @@
     "text": "以下与数据的存储结构无关的术语是（ ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1186,6 +1660,9 @@
     "text": "▁▁▁▁▁  是数据的基本单位，在计算机中通常作为一个整体进行考虑和处理。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1210,6 +1687,9 @@
     "text": "被计算机加工的数据元素不是孤立的，它们彼此之间一般存在某种关系，通常把数据元素之间的这种关系称为",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1234,6 +1714,9 @@
     "text": "在 Data_Structure = (D，R)中，D 是（ ）的有限集合。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1258,6 +1741,9 @@
     "text": "计算机所处理的数据一般具有某种关系，这是指（ ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1282,6 +1768,9 @@
     "text": "以下关于数据结构的说法中正确的是（ ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1306,6 +1795,9 @@
     "text": "从逻辑上可将数据结构分为（ ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1330,6 +1822,9 @@
     "text": "下列属于线性数据结构的是(    )。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1354,6 +1849,9 @@
     "text": "下列属于线性数据结构的是( )。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1378,6 +1876,9 @@
     "text": "下列属于非线性数据结构的是( )。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1402,6 +1903,9 @@
     "text": "可以用（ ）定义一个完整的数据结构。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1426,6 +1930,9 @@
     "text": "线性表若采用链式存储结构时，要求内存中可用存储单元的地址",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1450,6 +1957,9 @@
     "text": "线性表L在什么情况下适用于使用链式结构实现？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1474,6 +1984,9 @@
     "text": "在单链表中，若p所指的结点不是最后结点，在p之后插入s所指结点，则执行",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1498,6 +2011,9 @@
     "text": "对于一非空的循环单链表，h和p分别指向链表的头、尾结点，则有：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1522,6 +2038,9 @@
     "text": "链接存储的存储结构所占存储空间（   ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1546,6 +2065,9 @@
     "text": "单链表的存储密度（   ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1570,6 +2092,9 @@
     "text": "已知表头元素为c的单链表在内存中的存储状态如下表所示：[数据结构/3.png]\n现将f存放于1014H处，并插入到单链表中，若f在逻辑上位于a和e之间，则a、e、f的“链接地址”依次\n是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1587,14 +2112,16 @@
         "D",
         "1014H, 1004H, 1010H"
       ]
-    ],
-    "images": []
+    ]
   },
   {
     "type": "单选题",
     "text": "在单链表中，要删除某一指定结点，必须先找到该结点的（）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1619,6 +2146,9 @@
     "text": "在循环双链表的p所指结点之前插入s所指结点的操作是（）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1643,6 +2173,9 @@
     "text": "线性表的链式存储结构与顺序存储结构相比，其优点是（）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1667,6 +2200,9 @@
     "text": "在具有N个结点的单链表中，实现下列哪个操作，其算法的时间复杂度是O(N)？____。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1691,6 +2227,9 @@
     "text": "在单链表L中，若删除p所指结点（非尾结点）的直接后继结点，修改指针的语句应为（    ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1715,6 +2254,9 @@
     "text": "向一个有127个元素的顺序表中插入一个新元素并保持原来顺序不变，平均要移动的元素个数为（   ）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1739,6 +2281,9 @@
     "text": "对于顺序存储的长度为N的线性表，访问结点和增加结点的时间复杂度为：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1763,6 +2308,9 @@
     "text": "在N个结点的顺序表中，算法的时间复杂度为O(1)的操作是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1787,6 +2335,9 @@
     "text": "某线性表采用顺序存储结构，每个元素占4个存储单元，首地址为100，则第12个元素的存储地址为（）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1811,6 +2362,9 @@
     "text": "(neuDS)线性表的顺序存储结构是一种(       )",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1835,6 +2389,9 @@
     "text": "顺序存储表示中数据元素之间的逻辑关系是由（ ）表示的。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1859,6 +2416,9 @@
     "text": "若长度为n的非空线性表采用顺序存储结构，在表的第i个位置插入一个数据元素的合法值应该是（ ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1883,6 +2443,9 @@
     "text": "若线性表最常用的操作是存取第i个元素及其前驱的值，则采用(    )存储方式节省时间。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1907,6 +2470,9 @@
     "text": "以下说法错误的是（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1931,6 +2497,9 @@
     "text": "若某线性表最常用的操作是存取任一指定序号的元素和在最后进行插入和删除运算，则利用（  ）存储方式最节省时间。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1955,6 +2524,9 @@
     "text": "采用顺序表存储结构存储的线性表，其首地址为100，每个元素的长度为2，则第5个元素的地址为。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1979,6 +2551,9 @@
     "text": "在一个长度为n的顺序表中，向第i个元素(1≤i≤n+1)位置插入一个新元素时需要从后向前移动多少个元素。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2003,6 +2578,9 @@
     "text": "对空栈 S 进行 Push 和 Pop 操作，入栈序列为 a, b, c, d, e，经过 Push, Push, Pop, Push, Pop, Push, Push, Pop 操作后，得到的出栈序列是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2027,6 +2605,9 @@
     "text": "设栈S的初始状态为空，元素abcdefg依次进入栈S。若出栈顺序为bdcfeag，则栈S的容量至少是 （  ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2051,6 +2632,9 @@
     "text": "若a*(b+c)-d/e是中缀表达式，则其后缀表达式是（ ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2075,6 +2659,9 @@
     "text": "假定利用数组a[n]顺序存储一个栈，用top表示栈顶指针，用top==-1表示栈空，并已知栈未满，当元素x进栈时所执行的操作为（　）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2099,6 +2686,9 @@
     "text": "在作进栈运算时，应先判别栈是否(① )；在作退栈运算时应先判别栈是否(② )。当栈中元素为n个，作进栈运算时发生上溢，则说明该栈的最大容量为(③ )。\n①: A. 空 B. 满 C. 上溢 D. 下溢\n②: A. 空 B. 满 C. 上溢 D. 下溢\n③: A. n-1 B. n C. n+1 D. n/2",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2123,6 +2713,9 @@
     "text": "若让元素1，2，3，4，5依次进栈，则出栈次序不可能出现在（  ）种情况。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2147,6 +2740,9 @@
     "text": "若一个栈的入栈序列为1、2、3、…、N，其输出序列为p\n1\n​\n 、p\n2\n​\n 、p\n3\n​\n 、…、p\nN\n​\n 。若p\n1\n​\n =N，则p\ni\n​\n 为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2171,6 +2767,9 @@
     "text": "若已知一个栈的进栈序列是1，2，3，...，n，其输出序列为p1，p2，p3，...，pn，若p1 = 3，则p2为（）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2195,6 +2794,9 @@
     "text": "链式栈结点为：(data,link)，top指向栈顶.若想摘除栈顶结点，并将删除结点的值保存到x中,则应执行操作（  ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2219,6 +2821,9 @@
     "text": "栈在（    ）中有所应用。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2243,6 +2848,9 @@
     "text": "假设元素按照e1,e2,e3,e4,e5,e6的次序进栈，出栈序列为e2,e4,e3,e6,e5,e1,则栈的容量至少是（）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2267,6 +2875,9 @@
     "text": "若一个栈以向量V[1..n]存储，初始栈顶指针top设为n+1，则元素x进栈的正确操作是(    )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2291,6 +2902,9 @@
     "text": "设计一个判别表达式中左、右括号是否配对出现的算法，采用（ ）数据结构最佳。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2315,6 +2929,9 @@
     "text": "栈和队列的共同点是（    ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2339,6 +2956,9 @@
     "text": "令P代表入栈，O代表出栈。则将一个字符串3*a+b/c变为3 a * b c / +的堆栈操作序列是哪个？（例如将ABC变成BCA的操作序列是PPOPOO。）",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2363,6 +2983,9 @@
     "text": "链式栈与顺序栈相比，一个比较明显的优点是（    ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2387,6 +3010,9 @@
     "text": "(neuDS)在顺序栈中，若栈顶指针top指向栈顶元素的下一个存储单元，且顺序栈的最大容量是maxSize，则顺序栈的判空条件是（  ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2411,6 +3037,9 @@
     "text": "(neuDS)在顺序栈中，若栈顶指针top指向栈顶元素的下一个存储单元，且顺序栈的最大容量是maxSize。则顺序栈的判满的条件是（ ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2435,6 +3064,9 @@
     "text": "(neuDS)在栈中存取数据的原则是（  ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2459,6 +3091,9 @@
     "text": "已知入栈序列为1 2 3 4 5 6 7。出栈操作可以随意进行（只要栈不为空），且栈最多可容纳3个元素。则下列合法的出栈序列是",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2483,6 +3118,9 @@
     "text": "设循环队列的元素存放在一维数组Q［0..29］（下标为0到29）中，队列非空时，front指示队头元素位置，rear指示队尾元素的后一个位置。如果队列中元素的个数为11，front的值为25，则rear的值是（  ）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2507,6 +3145,9 @@
     "text": "为解决计算机主机与打印机之间速度不匹配问题，通常设置一个打印数据缓冲区，主机将要输出的数据依次写入该缓冲区，而打印机则依次从该缓冲区中取出数据。该缓冲区的逻辑结构应该是？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2531,6 +3172,9 @@
     "text": "用链接方式存储的队列，在进行删除运算时（　）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2555,6 +3199,9 @@
     "text": "若已知一队列用单向链表表示，该单向链表的当前状态（含3个对象）是：1->2->3，其中x->y表示x的下一节点是y。此时，如果将对象4入队，然后队列头的对象出队，则单向链表的状态是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2579,6 +3226,9 @@
     "text": "若用大小为6的数组来实现循环队列，且当前front和rear的值分别为0和4。当从队列中删除两个元素，再加入两个元素后，front和rear的值分别为多少？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2603,6 +3253,9 @@
     "text": "在一个不带头结点的非空链式队列中,假设f和r分别为队头和队尾指针,则插入s所指的结点运算是(  )。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2627,6 +3280,9 @@
     "text": "设一数列的顺序为1，2，3，4，5，6，通过队列操作可以得到（ ）的输出序列。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2651,6 +3307,9 @@
     "text": "(neuDS)在队列中存取数据元素的原则是（  ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2675,6 +3334,9 @@
     "text": "(neuDS)在循环顺序队列中，假设以少用一个存储单元的方法来区分队列判满和判空的条件，front和rear分别为队首和队尾指针，它们分别指向队首元素和队尾元素的下一个存储单元，队列的最大存储容量为maxSize，则队列的判空条件是（ ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2699,6 +3361,9 @@
     "text": "(neuDS)在循环顺序队列中，假设以少用一个存储单元的方法来区分队列判满和判空的条件，front和rear分别为队首和队尾指针，它们分别指向队首元素和队尾元素的下一个存储单元，队列的最大存储容量为maxSize，则队列的判满条件是（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2723,6 +3388,9 @@
     "text": "(neuDS)在循环顺序队列中，假设以少用一个存储单元的方法来区分队列判满和判空的条件，front和rear分别为队首和队尾指针，它们分别指向队首元素和队尾元素的下一个存储单元，队列的最大存储容量为maxSize，则队列的长度是（  ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2747,6 +3415,9 @@
     "text": "循环队列存储在数组A[0..m]中，其头尾指针分别为front和rear，头指针front总是指向队头元素，尾指针rear总是指向队尾元素的下一个位置，则元素e入队时的操作为（ ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2771,6 +3442,9 @@
     "text": "依次在初始为空的队列中插入元素a,b,c,d以后，紧接着做了两次删除操作，此时的队头元素是（   ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2795,6 +3469,9 @@
     "text": "已知循环队列的存储空间为数组A[21]，front指向队头元素的前一个位置，rear指向队尾元素，假设当前front和rear的值分别为8和3，则该队列的长度为（　）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2819,6 +3496,9 @@
     "text": "关于栈和队列的下列说法正确的是（）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2843,6 +3523,9 @@
     "text": "下面（　）用到了队列。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2867,6 +3550,9 @@
     "text": "循环队列的引入，目的是为了克服(  )。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2891,6 +3577,9 @@
     "text": "(neuDS_C++)串是一种特殊的线性表，其特殊性体现在( )。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2915,6 +3604,9 @@
     "text": "下面关于串的叙述中，哪一个是不正确的",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2939,6 +3631,9 @@
     "text": "串的长度是指",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2963,6 +3658,9 @@
     "text": "(neuDS)设有两个串p和q，其中q是p的子串，求q在p中首次出现的位置的算法称为（   ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2987,6 +3685,9 @@
     "text": "若串S=“software”，则其子串数目是____，其中空串和S串本身这两个字符串也算作S的字串。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3011,6 +3712,9 @@
     "text": "设主串的指针为n,模式串的指针为m，则简单匹配算法（BF算法）的时间复杂度为（    ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3035,6 +3739,9 @@
     "text": "假设以行序为主序存储二维数组A=array[1..100,1..100]，设每个数据元素占2个存储单元，基地址为10，则LOC[5,5]=（  ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3059,6 +3766,9 @@
     "text": "设有数组A[i,j]，数组的每个元素长度为3字节，i的值为1 到8 ，j的值为1 到10，数组从内存首地址BA开始顺序存放，当用以列为主存放时，元素A[5，8]的存储首地址为",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3083,6 +3793,9 @@
     "text": "设有数组A[i,j]，数组的每个元素长度为3字节，i的值为1 到8 ，j的值为1 到10，数组从内存首地址BA开始顺序存放，当用以行为主存放时，元素A[5，8]的存储首地址为",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3107,6 +3820,9 @@
     "text": "(neuDS)设有一个10阶的对称矩阵A，采用压缩存储方式，以行序为主进行存储，a11为第一元素，其存储地址为1，每个元素占一个地址空间，则a85的地址为（  ）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3131,6 +3847,9 @@
     "text": "若对n阶对称矩阵A以行序为主序方式将其下三角形的元素(包括主对角线上所有元素)依次存放于一维数组B[1..(n(n+1))/2]中，则在B中确定a\nij\n​\n （i<j）的位置k的关系为（  ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3155,6 +3874,9 @@
     "text": "二维数组A的每个元素是由10个字符组成的串，其行下标i=0,1,…,8,列下标j=1,2,…,10。若A按行先存储，元素A[8,5]的起始地址与当A按列先存储时的元素（    ）的起始地址相同。设每个字符占一个字节。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3179,6 +3901,9 @@
     "text": "设二维数组A[1.. m，1.. n]（即m行n列）按行存储在数组B[1.. m*n]中，则二维数组元素A[i,j]在一维数组B中的下标为（  ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3203,6 +3928,9 @@
     "text": "数组A[0..4,-1..-3,5..7]中含有元素的个数（  ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3227,6 +3955,9 @@
     "text": "(neuDS)有一个二维数组A[6][8] ，每个数组元素用相邻的6个字节存储，存储器按字节编址，那么这个数组占用的存储空间大小是（  ）个字节。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3251,6 +3982,9 @@
     "text": "(neuDS_C++)二维数组A中，每个元素的长度为3个字节，行下标i从0到7，列下标j从0到9，从首地址SA开始连续存放在存储器内，存放该数组至少需要的字节数是( )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3275,6 +4009,9 @@
     "text": "(neuDS_C++)二维数组A中，每个元素A的长度为3个字节，行下标i从0到7，列下标j从0到9，从首地址SA开始连续存放在存储器内，该数组按行存放时，数组元素A[7][4]的起始地址为(  )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3299,6 +4036,9 @@
     "text": "对特殊矩阵采用压缩存储的主要目的是（　）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3323,6 +4063,9 @@
     "text": "稀疏矩阵是一种特殊矩阵，其特点为（）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3347,6 +4090,9 @@
     "text": "稀疏矩阵一般的压缩存储方法有____。两种。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3371,6 +4117,9 @@
     "text": "对n阶对称矩阵压缩存储时，需要表长为（　）的顺序表。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3395,6 +4144,9 @@
     "text": "有一个n×n的对称矩阵A，将其下三角部分按行存放在一维数组B中，而A[0][0]存放于B[0]中，则第i行的对角元素A[i][i]存放于B中的（　）处。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3419,6 +4171,9 @@
     "text": "设矩阵A是一个对称矩阵，为了节省存储空间，将其下三角部分按照行优先存放在一维数组B[0..n(n+1)/2-1]中，对于下三角部分的任一元素a_{i,j}(i>=j，i和j从0开始取值），在一维数组B中的下标k的值是____。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3443,6 +4198,9 @@
     "text": "（SWPU-DS）对于 C 语言的二维数组 int A[m][n]，每个元素占 2 个字节，数组中元素 a[i,j]的存储位置可由(   )式确定。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3467,6 +4225,9 @@
     "text": "广义表A=(a,b,(c,d),(e,(f,g)))，则Head(Tail(Head(Tail(Tail(A)))))的值为（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3491,6 +4252,9 @@
     "text": "广义表((a,b,c,d))的表头、表尾是（  ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3515,6 +4279,9 @@
     "text": "设广义表L=((a,b,c))，则L的长度和深度分别为（  ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3539,6 +4306,9 @@
     "text": "广义表是一种（）数据结构。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3563,6 +4333,9 @@
     "text": "广义表 ( (a, b), c, d, e) 的表头和表尾分别是（）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3587,6 +4360,9 @@
     "text": "一个广义表为 ( a, (b, c), d, (), ((f, g), h) )，则该广义表的长度与深度分别为（）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3611,6 +4387,9 @@
     "text": "(neuDS_C++)广义表L = (a,(a,b),c,d,((i,j),k))的长度和深度为（）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3635,6 +4414,9 @@
     "text": "对广义表，通常采用的存储结构是______。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3659,6 +4441,9 @@
     "text": "已知广义表L=（（x,y,z），a，（u，t，w）），从L表中取出原子项t的运算是（）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3683,6 +4468,9 @@
     "text": "树最适合于用来表示",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3707,6 +4495,9 @@
     "text": "设树T的度为4，其中度为1、2、3、4的结点个数分别为4、2、1、1。则T中有多少个叶子结点？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3731,6 +4522,11 @@
     "text": "给定二叉树如下图所示。设N代表二叉树的根，L代表根结点的左子树，R代表根结点的右子树。若遍历后的结点序列为3、1、7、5、6、2、4，则其遍历方式是：\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/4.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3748,9 +4544,6 @@
         "D",
         "RLN"
       ]
-    ],
-    "images": [
-      "数据结构/4.png"
     ]
   },
   {
@@ -3758,6 +4551,9 @@
     "text": "已知一棵二叉树的先序遍历结果是ABC，则以下哪个序列是不可能的中序遍历结果：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3782,6 +4578,9 @@
     "text": "一棵树有n\n1\n​\n 个孩子数为1的结点，n\n2\n​\n 个孩子数为2的结点，……，n\nm\n​\n 个孩子数为m的结点，则该树的叶结点数为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3802,6 +4601,9 @@
     "text": "设每个d叉树的结点有d个指针指向子树，有n个结点的d叉树有多少空链域？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3826,6 +4628,9 @@
     "text": "如果A和B都是二叉树的叶结点，那么下面判断中哪个是对的？",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3850,6 +4655,9 @@
     "text": "设一段文本中包含4个对象{a,b,c,d}，其出现次数相应为{4,2,5,1}，则该段文本的哈夫曼编码比采用等长方式的编码节省了多少位数？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3874,6 +4682,9 @@
     "text": "如果二叉树的前序遍历结果是12345，后序遍历结果是24531，那么该二叉树的中序遍历结果是什么？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3898,6 +4709,9 @@
     "text": "有一个四叉树，度2的结点数为3，度3的结点数为2，度4的结点数为4。问该树的叶结点个数是多少？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3922,6 +4736,9 @@
     "text": "若一棵二叉树的前序遍历序列是{ 4, 2, 1, 3, 6, 5, 7 }，中序遍历序列是{ 1, 2, 3, 4, 5, 6, 7 }，则下列哪句是错的？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3946,6 +4763,9 @@
     "text": "二叉树的中序遍历也可以循环地完成。给定循环中堆栈的操作序列如下（其中push为入栈，pop为出栈）：\npush(1), push(2), push(3), pop(), push(4), pop(), pop(), push(5), pop(), pop(), push(6), pop()\n以下哪句是对的？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3970,6 +4790,9 @@
     "text": "已知字符集{ a, b, c, d, e, f, g, h }。若各字符的哈夫曼编码依次是 0100, 10, 0000, 0101, 001, 011, 11, 0001，则编码序列 0100011001001011110101 的译码结果是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -3994,6 +4817,9 @@
     "text": "对于任意一棵高度为 5 且有 10 个结点的二叉树，若采用顺序存储结构保存，每个结点占 1 个存储单元（仅存放结点的数据信息），则存放该二叉树需要的存储单元的数量至少是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4018,6 +4844,9 @@
     "text": "已知森林 F 及与之对应的二叉树 T，若 F 的先根遍历序列是 a, b, c, d, e, f，后根遍历序列是 b, a, d, f, e, c，则 T 的后序遍历序列是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4042,6 +4871,9 @@
     "text": "对一棵二叉树的结点从 1 开始顺序编号。要求每个结点的编号都小于其子树所有结点的编号，且左子树所有结点的编号都小于右子树所有结点的编号。可采用 ▁▁▁▁▁ 实现编号。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4066,6 +4898,11 @@
     "text": "已知一棵二叉树的树形如下图所示，若其后序遍历序列为 f, d, b, e, c, a，则其先（前）序遍历序列是：\n",
     "answer": "A",
     "subject": "数据结构",
+    "images": [
+      "数据结构/8.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4083,9 +4920,6 @@
         "D",
         "d, f, e, b, a, c"
       ]
-    ],
-    "images": [
-      "数据结构/8.png"
     ]
   },
   {
@@ -4093,6 +4927,9 @@
     "text": "下列线索二叉树中（用虚线表示线索），符合后序线索树定义的是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4110,14 +4947,16 @@
         "D",
         "[数据结构/5d.png]"
       ]
-    ],
-    "images": []
+    ]
   },
   {
     "type": "单选题",
     "text": "对N（N≥2）个权值均不相同的字符构造哈夫曼树。下列关于该哈夫曼树的叙述中，错误的是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4142,6 +4981,9 @@
     "text": "设一段文本中包含字符{a, b, c, d, e}，其出现频率相应为{3, 2, 5, 1, 1}。则经过哈夫曼编码后，文本所占字节数为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4166,6 +5008,9 @@
     "text": "由分别带权为9、2、5、7的四个叶子结点构成一棵哈夫曼树，该树的带权路径长度为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4190,6 +5035,9 @@
     "text": "有一个四叉树，度2的结点数为2，度3的结点数为3，度4的结点数为4。问该树的叶结点个数是多少？",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4214,6 +5062,9 @@
     "text": "若一棵二叉树的前序遍历序列是{ 4, 2, 1, 3, 6, 5, 7 }，中序遍历序列是{ 1, 2, 3, 4, 5, 6, 7 }，则下列哪句是错的？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4238,6 +5089,9 @@
     "text": "若一棵二叉树的后序遍历序列是{ 1, 3, 2, 6, 5, 7, 4 }，中序遍历序列是{ 1, 2, 3, 4, 5, 6, 7 }，则下列哪句是错的？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4262,6 +5116,11 @@
     "text": "已知一棵二叉树的树形如下图所示，其后序序列为{ e, a, c, b, d, g, f }。树中与结点a同层的结点是：\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/6.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4279,9 +5138,6 @@
         "D",
         "g"
       ]
-    ],
-    "images": [
-      "数据结构/6.png"
     ]
   },
   {
@@ -4289,6 +5145,9 @@
     "text": "在一棵度为 3 的树中，度为 2 的结点个数是 1，度为 0 的结点个数是 6，则度为 3 的结点个数是 __",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4313,6 +5172,9 @@
     "text": "在一棵度为4的树T中，若有20个度为4的结点，10个度为3的结点，1个度为2的结点，10个度为1的结点，则树T的叶结点个数是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4337,6 +5199,9 @@
     "text": "有一个四叉树，度2的结点数为4，度3的结点数为2，度4的结点数为1。问该树的叶结点个数是多少？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4361,6 +5226,9 @@
     "text": "三叉树中，度为1的结点有5个，度为2的结点3个，度为3的结点2个，问该树含有几个叶结点？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4385,6 +5253,9 @@
     "text": "具有1102个结点的完全二叉树一定有__个叶子结点。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4409,6 +5280,9 @@
     "text": "如果二叉树的后序遍历结果是FDEBGCA，中序遍历结果是FDBEACG，那么该二叉树的前序遍历结果是什么？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4433,6 +5307,9 @@
     "text": "任何一棵二叉树的叶结点在先序、中序和后序遍历序列中的相对次序",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4457,6 +5334,9 @@
     "text": "按照二叉树的定义，具有3个结点的二叉树有几种？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4481,6 +5361,9 @@
     "text": "二叉树中第5层（根的层号为1）上的结点个数最多为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4505,6 +5388,9 @@
     "text": "设 T 是非空二叉树，若 T 的先序遍历和后序遍历序列相同，则 T 的形态是 __",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4529,6 +5415,9 @@
     "text": "设 T 是非空二叉树，若 T 的后序遍历和中序遍历序列相同，则 T 的形态是 __",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4553,6 +5442,9 @@
     "text": "以二叉链表作为二叉树的存储结构，在具有 n 个结点的二叉链表中（n>0），空链域的个数为 __",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4577,6 +5469,9 @@
     "text": "如果二叉树的前序遍历结果是12345，后序遍历结果是32541，那么该二叉树的中序遍历结果是什么？",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4601,6 +5496,9 @@
     "text": "一棵二叉树中，双分支结点数为15，单分支结点数为30，则叶子结点数为（）个。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4625,6 +5523,9 @@
     "text": "已知一棵完全二叉树的第6层（设根为第1层）有8个叶结点，则该完全二叉树的结点个数最多是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4649,6 +5550,9 @@
     "text": "在一个用数组表示的完全二叉树中，如果根结点下标为1，那么下标为17和19这两个结点的最近公共祖先结点在哪里（数组下标）？ （注：两个结点的“公共祖先结点”是指同时都是这两个结点祖先的结点）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4673,6 +5577,9 @@
     "text": "具有65个结点的完全二叉树其深度为（根的深度为1）：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4697,6 +5604,9 @@
     "text": "已知一棵完全二叉树的第9层（设根为第1层）有100个叶结点，则该完全二叉树的结点个数最多是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4721,6 +5631,9 @@
     "text": "设n、m为一棵二叉树上的两个结点，在中序遍历时，n在m前的条件是",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4745,6 +5658,9 @@
     "text": "设高为h的二叉树（规定叶子结点的高度为1）只有度为0和2的结点，则此类二叉树的最少结点数和最多结点数分别为：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4769,6 +5685,9 @@
     "text": "若将一棵树 T 转化为对应的二叉树 BT，则下列对 BT 的遍历中，其遍历序列与 T 的后根遍历序列相同的是：",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4793,6 +5712,9 @@
     "text": "某二叉树的中序序列和后序序列正好相反，则该二叉树一定是",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4817,6 +5739,9 @@
     "text": "在下述结论中，正确的是：\n①只有一个结点的二叉树的度为0;\n②二叉树的度为2；\n③二叉树的左右子树可任意交换；\n④深度为K的完全二叉树的结点个数小于或等于深度相同的满二叉树。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4841,6 +5766,11 @@
     "text": "先序遍历图示二叉树的结果为\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/7.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4858,9 +5788,6 @@
         "D",
         "H，I，D，B，E，F，G，A，C"
       ]
-    ],
-    "images": [
-      "数据结构/7.png"
     ]
   },
   {
@@ -4868,6 +5795,9 @@
     "text": "下面的函数PreOrderPrintLeaves(BinTree BT)按前序遍历的顺序打印出二叉树BT的所有叶子结点。则下列哪条表达式应被填在空中？\nvoid PreOrderPrintLeaves( BinTree BT )\n{  if (BT)  {\n      if (___________________)  printf(\"  %d\", BT->Data);\n      PreOrderPrintLeaves( BT->Left  );\n      PreOrderPrintLeaves( BT->Right );\n   }\n}",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4892,6 +5822,9 @@
     "text": "若某图的深度优先搜索序列是{V1, V4, V0, V3, V2}，则下列哪个图不可能对应该序列？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4909,14 +5842,16 @@
         "D",
         "[数据结构/10d.png]"
       ]
-    ],
-    "images": []
+    ]
   },
   {
     "type": "单选题",
     "text": "在一个有向图中，所有顶点的入度与出度之和等于所有边之和的多少倍？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4941,6 +5876,9 @@
     "text": "下列说法不正确的是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4965,6 +5903,11 @@
     "text": "在图中自a点开始进行深度优先遍历算法可能得到的结果为：\n",
     "answer": "D",
     "subject": "数据结构",
+    "images": [
+      "数据结构/11.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -4982,9 +5925,6 @@
         "D",
         "a, e, d, f, c, b"
       ]
-    ],
-    "images": [
-      "数据结构/11.png"
     ]
   },
   {
@@ -4992,6 +5932,11 @@
     "text": "在图中自d点开始进行深度优先遍历算法可能得到的结果为：\n",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/12.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5009,9 +5954,6 @@
         "D",
         "d,f,c,e,a,b"
       ]
-    ],
-    "images": [
-      "数据结构/12.png"
     ]
   },
   {
@@ -5019,6 +5961,9 @@
     "text": "给定无向图G，从V0出发进行深度优先遍历访问的边集合为： {(V0,V1), (V0,V4), (V1,V2), (V1,V3), (V4,V5), (V5,V6)}。则下面哪条边不可能出现在G中？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5043,6 +5988,11 @@
     "text": "已知一个图的邻接矩阵如下，则从顶点V1出发按深度优先搜索法进行遍历，可能得到的一种顶点序列为：\n（感谢湘潭大学朱江老师斧正）\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/13.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5060,9 +6010,6 @@
         "D",
         "V1,V3,V5,V6,V2,V4"
       ]
-    ],
-    "images": [
-      "数据结构/13.png"
     ]
   },
   {
@@ -5070,6 +6017,11 @@
     "text": "给定一有向图的邻接表如下。从顶点V1出发按深度优先搜索法进行遍历，则得到的一种顶点序列为：\n",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/14.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5087,9 +6039,6 @@
         "D",
         "V1,V5,V6,V4,V7,V2,V3"
       ]
-    ],
-    "images": [
-      "数据结构/14.png"
     ]
   },
   {
@@ -5097,6 +6046,11 @@
     "text": "下列选项中，不是下图深度优先搜索序列的是：\n",
     "answer": "D",
     "subject": "数据结构",
+    "images": [
+      "数据结构/15.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5114,9 +6068,6 @@
         "D",
         "V1,V2,V3,V4,V5"
       ]
-    ],
-    "images": [
-      "数据结构/15.png"
     ]
   },
   {
@@ -5124,6 +6075,9 @@
     "text": "如果G是一个有28条边的非连通无向图，那么该图顶点个数最少为多少？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5148,6 +6102,11 @@
     "text": "下面给出的有向图中，各个顶点的入度和出度分别是：\n",
     "answer": "A",
     "subject": "数据结构",
+    "images": [
+      "数据结构/16.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5165,9 +6124,6 @@
         "D",
         "入度: 0, 1, 2, 1, 1; 出度: 3, 2, 1, 1, 1"
       ]
-    ],
-    "images": [
-      "数据结构/16.png"
     ]
   },
   {
@@ -5175,6 +6131,11 @@
     "text": "给定有向图的邻接矩阵如下：\n\n顶点2（编号从0开始）的出度和入度分别是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/17.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5192,9 +6153,6 @@
         "D",
         "2, 0"
       ]
-    ],
-    "images": [
-      "数据结构/17.png"
     ]
   },
   {
@@ -5202,6 +6160,9 @@
     "text": "设无向图为 G=(V，E)，其中 V={v1,v2,v3,v4}，E={(v1,v2)，(v3,v4)，(v4,v1)，(v2,v3)，(v1,v3)}。则每个顶点的度依次为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5226,6 +6187,11 @@
     "text": "对于给定的有向图如下，其邻接矩阵为：\n",
     "answer": "D",
     "subject": "数据结构",
+    "images": [
+      "数据结构/18.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5243,9 +6209,6 @@
         "D",
         "[数据结构/18d.png]"
       ]
-    ],
-    "images": [
-      "数据结构/18.png"
     ]
   },
   {
@@ -5253,6 +6216,11 @@
     "text": "对于给定的有向图如下，其逆邻接表为：\n",
     "answer": "D",
     "subject": "数据结构",
+    "images": [
+      "数据结构/19.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5270,9 +6238,6 @@
         "D",
         "[数据结构/19d.png]"
       ]
-    ],
-    "images": [
-      "数据结构/19.png"
     ]
   },
   {
@@ -5280,6 +6245,9 @@
     "text": "若一个有向图用邻接矩阵表示，则第i个结点的入度就是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5304,6 +6272,11 @@
     "text": "以下哪个是给定无向带权图的邻接矩阵？\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/20.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5321,9 +6294,6 @@
         "D",
         "[数据结构/20d.png]"
       ]
-    ],
-    "images": [
-      "数据结构/20.png"
     ]
   },
   {
@@ -5331,6 +6301,9 @@
     "text": "在任一有向图中，所有顶点的入度之和与所有顶点的出度之和的关系是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5355,6 +6328,9 @@
     "text": "具有5个顶点的有向完全图有多少条弧？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5379,6 +6355,9 @@
     "text": "图的深度优先遍历类似于二叉树的：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5403,6 +6382,9 @@
     "text": "如果从无向图的任一顶点出发进行一次深度优先搜索可访问所有顶点，则该图一定是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5427,6 +6409,11 @@
     "text": "给定一有向图的邻接表如下。从顶点V1出发按广度优先搜索法进行遍历，则得到的一种顶点序列为：\n",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/21.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5444,9 +6431,6 @@
         "D",
         "V1,V4,V3,V5,V2"
       ]
-    ],
-    "images": [
-      "数据结构/21.png"
     ]
   },
   {
@@ -5454,6 +6438,11 @@
     "text": "在图中自c点开始进行广度优先遍历算法可能得到的结果为：\n",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/22.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5471,9 +6460,6 @@
         "D",
         "c,f,a,b,d,e"
       ]
-    ],
-    "images": [
-      "数据结构/22.png"
     ]
   },
   {
@@ -5481,6 +6467,9 @@
     "text": "我们用一个有向图来表示航空公司所有航班的航线。下列哪种算法最适合解决找给定两城市间最经济的飞行路线问题？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5505,6 +6494,9 @@
     "text": "图的广度优先遍历类似于二叉树的：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5529,6 +6521,9 @@
     "text": "关于图的邻接矩阵，下列哪个结论是正确的？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5553,6 +6548,11 @@
     "text": "下图为一个AOV网，其可能的拓扑有序序列为：\n",
     "answer": "D",
     "subject": "数据结构",
+    "images": [
+      "数据结构/23.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5570,9 +6570,6 @@
         "D",
         "ABCEDF"
       ]
-    ],
-    "images": [
-      "数据结构/23.png"
     ]
   },
   {
@@ -5580,6 +6577,9 @@
     "text": "在AOE网中，什么是关键路径？",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5604,6 +6604,11 @@
     "text": "求如图所示的AOE-网的关键路径。\n",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/24.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5621,9 +6626,6 @@
         "D",
         "<1,2><2,5><5.6>"
       ]
-    ],
-    "images": [
-      "数据结构/24.png"
     ]
   },
   {
@@ -5631,6 +6633,9 @@
     "text": "'下面不正确的说法是(   ).\n(1)在AOE-网工程中,减少任一关键活动上的权值后,整个工期也就相应的减小\n(2)AOE-网工程工期为关键活动上的权之和\n(3)在关键路径上的活动都是关键活动,而关键活动也必在关键路径上。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5655,6 +6660,9 @@
     "text": "关键路径是事件结点网络中（    ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5679,6 +6687,11 @@
     "text": "有向图的邻接链表如下，则顶点C的入度为\n",
     "answer": "A",
     "subject": "数据结构",
+    "images": [
+      "数据结构/25.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5696,9 +6709,6 @@
         "D",
         "0"
       ]
-    ],
-    "images": [
-      "数据结构/25.png"
     ]
   },
   {
@@ -5706,6 +6716,9 @@
     "text": "一个由n个顶点组成的连通无向图，其边的个数至少为（　）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5730,6 +6743,9 @@
     "text": "设G是一个含有6个顶点的无向图，该图至多有（  ）条边。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5754,6 +6770,9 @@
     "text": "在含有n个结点和e条边的无向图的邻接矩阵中，0元素的个数为（    ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5778,6 +6797,9 @@
     "text": "如果一个邻接表中有奇数个边结点，则（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5802,6 +6824,9 @@
     "text": "请选出以下是“简单图”的选项：\n注：除本题之外，无需特别声明，试卷中涉及的图均指“简单图”。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5819,14 +6844,18 @@
         "D",
         "[数据结构/27d.png]"
       ]
-    ],
-    "images": []
+    ]
   },
   {
     "type": "单选题",
     "text": "对有向图\n\n以下哪个是其正确的逆邻接表？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [
+      "数据结构/28.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5844,9 +6873,6 @@
         "D",
         "[数据结构/28d.png]"
       ]
-    ],
-    "images": [
-      "数据结构/28.png"
     ]
   },
   {
@@ -5854,6 +6880,11 @@
     "text": "给定有权无向图如下。关于其最小生成树，下列哪句是对的？\n",
     "answer": "A",
     "subject": "数据结构",
+    "images": [
+      "数据结构/9.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5871,9 +6902,6 @@
         "D",
         "边(H, G)一定在树中，树的总权重为20"
       ]
-    ],
-    "images": [
-      "数据结构/9.png"
     ]
   },
   {
@@ -5881,6 +6909,11 @@
     "text": "图G的逆邻接表如下所示，\n\n则 顶点6 的度为：",
     "answer": "E",
     "subject": "数据结构",
+    "images": [
+      "数据结构/26.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5910,9 +6943,6 @@
         "G",
         "其他选项都不正确，选此项。"
       ]
-    ],
-    "images": [
-      "数据结构/26.png"
     ]
   },
   {
@@ -5920,6 +6950,9 @@
     "text": "有一个有序表为｛1, 3, 9, 12, 32, 41,45, 62, 75, 77, 82, 95, 100｝，当用二分法查找值８２的结点时，（）次比较后查找成功。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5944,6 +6977,9 @@
     "text": "元素{A,B,C,D,E,F,G,H,I,J,K}存储在顺序表中，二分法查找元素A依次比较的元素是（  ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5968,6 +7004,9 @@
     "text": "(neuDS)用二分查找法查找具有n个结点的顺序表时，查找每个结点的平均比较次数是(  )",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -5992,6 +7031,9 @@
     "text": "不适合在链式存储结构上实现的查找方法是（ ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6016,6 +7058,9 @@
     "text": "已知有序表（5,16,20,27,30,36,44,55,60,67,71）进行折半查找，在表内各元素等概率情况下查找成功所需的平均查找长度为（ ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6040,6 +7085,9 @@
     "text": "对N个元素的表做顺序查找时，若查找每个元素的概率相同，则平均查找长度为(   )",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6064,6 +7112,9 @@
     "text": "适用于折半查找的表的存储方式及元素排列要求为（ ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6088,6 +7139,9 @@
     "text": "已知一个长度为16的顺序表L，其元素按关键字有序排列。若采用二分查找法查找一个L中不存在的元素，则关键字的比较次数最多是。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6112,6 +7166,9 @@
     "text": "对二叉搜索树进行什么遍历可以得到从小到大的排序序列？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6136,6 +7193,9 @@
     "text": "将{ 3, 8, 9, 1, 2, 6 }依次插入初始为空的二叉搜索树。则该树的后序遍历结果是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6160,6 +7220,9 @@
     "text": "折半查找的前提要求是（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6184,6 +7247,9 @@
     "text": "下列数据结构中，能用二分法进行查找的是（        ）",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6208,6 +7274,9 @@
     "text": "在有11个元素的有序表A[1..11]中进行折半查找，查找元素为A[11]时，被比较的元素下标依次是（    ）。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6232,6 +7301,9 @@
     "text": "将{ 32, 2, 15, 65, 28, 10 }依次插入初始为空的二叉搜索树。则该树的前序遍历结果是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6256,6 +7328,11 @@
     "text": "已知二叉排序树如下图所示，元素之间应满足的大小关系是：\n",
     "answer": "C",
     "subject": "数据结构",
+    "images": [
+      "数据结构/29.png"
+    ],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6273,9 +7350,6 @@
         "D",
         "x4<x3<x5 ​"
       ]
-    ],
-    "images": [
-      "数据结构/29.png"
     ]
   },
   {
@@ -6283,6 +7357,9 @@
     "text": "已知由（60,30,56,78,12,45）序列构成的二叉排序树，其等概率成功查找的平均查找长度为。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6307,6 +7384,9 @@
     "text": "将元素序列{18, 23, 4, 26, 31, 33, 17, 39}按顺序插入一个初始为空的、大小为13的散列表中。散列函数为：H(Key)=Key%13，采用线性探测法处理冲突。问：当第一次发现有冲突时，散列表的装填因子大约是多少？",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6331,6 +7411,9 @@
     "text": "在下列查找的方法中，平均查找长度与结点个数无关的查找方法是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6355,6 +7438,9 @@
     "text": "对包含N个元素的散列表进行查找，平均查找长度为：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6379,6 +7465,9 @@
     "text": "将M个元素存入用长度为S的数组表示的散列表，则该表的装填因子为：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6403,6 +7492,9 @@
     "text": "对哈希(HASH)函数H(k)= k MOD m, 一般来说,m应取",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6427,6 +7519,9 @@
     "text": "9.设有一组记录的关键字为{19，14，23，1，68，20，84，27，55，11，10，79}，用链接法构造散列表，散列函数为H（key）=key MOD 13,散列地址为1的链中有（）个记录。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6451,6 +7546,9 @@
     "text": "哈希表的平均查找长度是（）的函数。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6475,6 +7573,9 @@
     "text": "(neuDS)哈希表的地址区间为0～17，哈希函数为h(key)=K%17。采用线性探测法处理冲突，并将关键字序列{26，25，72，38，8，18,59}依次存储到哈希表中，则在哈希表中查找元素59需要搜索的次数为( )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6499,6 +7600,9 @@
     "text": "设哈希表长为14，哈希函数是H(key)=key%11，表中已有数据的关键字为15，38，61，84共四个，现要将关键字为49的元素加到表中，用二次探测法解决冲突，则放入的位置是（   ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6523,6 +7627,9 @@
     "text": "给定散列表大小为17，散列函数为H(Key)=Key%17。采用平方探测法处理冲突：hi(k)=(H(k)±i^2)%17将关键字序列{ 23, 22, 7, 26, 9, 6 }依次插入到散列表中。那么元素6存放在散列表中的位置是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6547,6 +7654,9 @@
     "text": "采用线性探测法处理冲突，可能要探测多个位置，在查找成功的情况下，所探测的这些位置上的关键字（ ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6571,6 +7681,9 @@
     "text": "散列冲突可以被描述为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6595,6 +7708,9 @@
     "text": "将10个元素散列到100000个单元的哈希表中，是否一定产生冲突？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6619,6 +7735,9 @@
     "text": "设散列表的地址区间为[0,16]，散列函数为H(Key)=Key%17。采用线性探测法处理冲突，并将关键字序列{ 26，25，72，38，8，18，59 }依次存储到散列表中。元素59存放在散列表中的地址是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6643,6 +7762,9 @@
     "text": "将元素序列{18，23，11，20，2，7，27，33，42，15}按顺序插入一个初始为空的、大小为11的散列表中。散列函数为：H(Key)=Key%11，采用线性探测法处理冲突。问：当第一次发现有冲突时，散列表的装填因子大约是多少？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6667,6 +7789,9 @@
     "text": "给定散列表大小为11，散列函数为H(Key)=Key%11。采用平方探测法处理冲突：hi(k)=(H(k)±i^2)%11将关键字序列{ 6，25，39，61 }依次插入到散列表中。那么元素61存放在散列表中的位置是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6690,187 +7815,280 @@
     "type": "判断题",
     "text": "内排序要求数据一定要以顺序方式存储。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在冒泡排序算法中，每一趟排序都能确定一个元素的最终位置",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "排序算法中的比较次数与初始元素序列的排列无关。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对N个不同的数据采用冒泡排序进行从大到小的排序，当元素基本有序时交换元素次数肯定最多。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)排序的稳定性是指排序算法中的比较次数保持不变，且算法能够终止。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "快速排序是稳定的算法。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "插入排序算法在每一趟都能选取出一个元素放在其最终的位置上。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "当待排序记录已经从小到大排序或者已经从大到小排序时，快速排序的执行时间最省。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "直接插入排序是不稳定的排序方法。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "内排序的快速排序方法，在任何情况下均可得到最快的排序效果。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "(neuDS)直接插入排序算法在最好情况下的时间复杂度为O(n)。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对N个记录进行快速排序，在最坏的情况下，其时间复杂度是O(NlogN)。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "希尔排序是稳定的算法。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在初始数据表已经有序时，快速排序算法的时间复杂度为O(nlogn )",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "用希尔(shell)方法排序时，若关键字的初始排序杂乱无序，则排序效率就低。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "快速排序的速度在所有排序方法中为最快，而且所需附加空间也最少。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "由于希尔排序的最后一趟与直接插入排序过程相同，因此前者一定比后者花费的时间更多。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "直接选择排序的时间复杂度为O(n\n2\n )，不受数据初始排列的影响。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对于n个记录的集合进行冒泡排序，在最坏情况下需要的时间是O(n\n2\n )。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "直接选择排序算法在最好情况下的时间复杂度为O（N）。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "起泡排序的排序趟数与参加排序的序列原始状态有关。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对N个记录进行简单选择排序，比较次数和移动次数分别为O(N\n2\n )和O(N)。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "堆排序是稳定的排序算法。（   ）",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "给定序列｛100,86,48,73,35,39,42,57,66,21｝，按堆结构的定义，它一定是堆。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "堆肯定是一棵平衡二叉树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "堆是完全二叉树，完全二叉树不一定是堆。（  ）",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "堆是满二叉树。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "在堆排序中，若要进行升序排序，则需要建立大根堆。（   ）",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "有一大根堆，堆中任意结点的关键字均大于它的左右孩子关键字，则其具有最小值的结点一定是一个叶子结点并可能在堆的最后两层中。",
     "answer": "正确",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "判断题",
     "text": "对N个记录进行堆排序，需要的额外空间为O(N)。",
     "answer": "错误",
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "单选题",
     "text": "对N个记录进行快速排序，在最坏的情况下，其时间复杂度是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6895,6 +8113,9 @@
     "text": "设有元素（45,27,11,65,3,72,89）采用简单选择排序，则第一趟的结果是",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6919,6 +8140,9 @@
     "text": "有组记录的排序码为{46，79，56，38，40，84 }，采用快速排序（以位于最左位置的对象为基准而）得到的第一次划分结果为：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6943,6 +8167,9 @@
     "text": "对N个记录进行堆排序，最坏的情况下时间复杂度是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6967,6 +8194,9 @@
     "text": "堆是一种(    )排序。",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -6991,6 +8221,9 @@
     "text": "下列排序算法中，时间复杂度不受数据初始状态影响，恒为O(NlogN)的是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7015,6 +8248,9 @@
     "text": "堆的形状是一棵(    )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7039,6 +8275,9 @@
     "text": "下列关键字序列中，构成大根堆的是（    ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7063,6 +8302,9 @@
     "text": " 下列排序算法中，占用辅助空间最多的是：(        )",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7087,6 +8329,9 @@
     "text": "下列四个序列中，哪一个是堆（    ）。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7111,6 +8356,9 @@
     "text": "下面四种排序算法中，稳定的算法是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7135,6 +8383,9 @@
     "text": "下面的关键字序列中，（  ）不是堆。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7159,6 +8410,9 @@
     "text": "数据表中有10000个元素,如果仅要求求出其中最大的10个元素,则采用(    )算法最节省时间。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7183,6 +8437,9 @@
     "text": "对N个记录进行堆排序，需要的额外空间为：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7207,6 +8464,9 @@
     "text": "下列排序算法中，哪种算法可能出现：在最后一趟开始之前，所有的元素都不在其最终的位置上？（设待排元素个数N>2）",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7231,6 +8491,9 @@
     "text": "就排序算法所用的辅助空间而言，堆排序、快速排序、归并排序的关系是：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7255,6 +8518,9 @@
     "text": "选择一个排序算法时，除算法的时空效率外，下列因素中，还需要考虑的是：\nI、数据的规模\nII、数据的存储方式\nIII、算法的稳定性\nIV、数据的初始状态",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7279,6 +8545,9 @@
     "text": "对同一待排序序列分别进行折半插入排序和直接插入排序，两者之间可能的不同之处是（    ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7303,6 +8572,9 @@
     "text": "在对一组记录（54，38，96，23，15，72，60，45，83）进行直接插入排序时，当把第7个记录60插入到有序表时，为寻找插入位置至少需比较多少次。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7327,6 +8599,9 @@
     "text": "对于序列{ 49，38，65，97，76，13，27，50 }，按由小到大进行排序，下面哪一个是初始步长为4的希尔排序法第一趟的结果？",
     "answer": "B",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7351,6 +8626,9 @@
     "text": "对关键字序列(56，23，78，92，88，67，19，34)，进行增量为3的一趟希尔排序的结果为（  ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7375,6 +8653,9 @@
     "text": "给定初始待排序列{ 15，9，7，8，20，-1，4 }。如果希尔排序第一趟结束后得到序列为{ 15，-1，4，8，20，9，7 }，则该趟增量为：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7399,6 +8680,9 @@
     "text": "对初始数据序列{ 8, 3, 9, 11, 2, 1, 4, 7, 5, 10, 6 }进行希尔排序。若第一趟排序结果为（ 1, 3, 7, 5, 2, 6, 4, 9, 11, 10, 8 ），第二趟排序结果为（ 1, 2, 6, 4, 3, 7, 5, 8, 11, 10, 9 ），则两趟排序采用的增量（间隔）依次是：",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7423,6 +8707,9 @@
     "text": "元素{3,50,27,46,44,20}通过冒泡法排序（从小到大），第一趟的结果是（    ）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7447,6 +8734,9 @@
     "text": "对于7个数进行冒泡排序，需要进行的比较次数为：",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7471,6 +8761,9 @@
     "text": "对一组数据{ 2，12，16，88，5，10 }进行排序，若前三趟排序结果如下：\n第一趟排序结果：2，12，16，5，10，88\n第二趟排序结果：2，12，5，10，16，88\n第三趟排序结果：2，5，10，12，16，88\n则采用的排序方法可能是：",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7495,6 +8788,9 @@
     "text": " 下列排序算法中，待排序数据有序时花费时间反而最多的是(     )排序。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7519,6 +8815,9 @@
     "text": "从未排序序列中依次取出元素与已排序序列中的元素进行比较,将其放入已排序序列的正确位置上的方法,这种排序方法称为(    )。",
     "answer": "C",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7543,6 +8842,9 @@
     "text": "下列排序算法中，在每一趟都能选出一个元素放到其最终位置上，并且其时间性能受数据初始特性影响的是（）。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7567,6 +8869,9 @@
     "text": "对N个不同的数据采用冒泡算法进行从大到小的排序，下面哪种情况下肯定交换元素次数最多？",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7591,6 +8896,9 @@
     "text": "为实现快速排序法, 待排序序列宜采用存储方式是____。",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7615,6 +8923,9 @@
     "text": "对n个不同的排序码进行冒泡排序，在元素无序的情况下比较的次数最多为（   ）。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7639,6 +8950,9 @@
     "text": "对大部分元素已有序的数组进行排序时，直接插入排序比简单选择排序效率更高，其原因是：\n(I). 直接插入排序过程中元素之间的比较次数更少\n(II). 直接插入排序过程中所需要的辅助空间更少\n(III). 直接插入排序过程中元素的移动次数更少",
     "answer": "A",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7663,6 +8977,9 @@
     "text": "快速排序方法在（   ）情况下最不利于发挥其长处。",
     "answer": "D",
     "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -7684,7 +9001,7 @@
   },
   {
     "type": "填空题",
-    "text": "本题要求给出希尔排序对给定初始序列{9, 8, 7, 6, 5, 4, 3, 2, 1}利用增量序列{1, 3, 7}进行排序的分步结果。将每步结果填在下列空中。注意：相邻数字间必须有一个空格，开头结尾不得有多余空格。\n原始序列\t9 8 7 6 5 4 3 2 1\n增量7排序后\t(       )\n增量3排序后\t(       )\n增量1排序后\t1 2 3 4 5 6 7 8 9",
+    "text": "本题要求给出希尔排序对给定初始序列{9, 8, 7, 6, 5, 4, 3, 2, 1}利用增量序列{1, 3, 7}进行排序的分步结果。将每步结果填在下列空中。注意：相邻数字间必须有一个空格，开头结尾不得有多余空格。\n原始序列\t9 8 7 6 5 4 3 2 1\n增量7排序后\t【1】\n增量3排序后\t【2】\n增量1排序后\t1 2 3 4 5 6 7 8 9",
     "answer": {
       "items": [
         {
@@ -7700,8 +9017,9 @@
       ]
     },
     "subject": "数据结构",
-    "choice_type": null,
-    "multiple_answers": null
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7723,7 +9041,10 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7743,7 +9064,10 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7776,11 +9100,14 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "采用邻接矩阵表示法创建无向网。\n#include <iostream>\nusing namespace std;\n#define MaxInt 32767                        \n#define MVNum 100                           \n#define OK 1    \ntypedef char VerTexType;                  \ntypedef int ArcType;                          \ntypedef struct{ \n    VerTexType vexs[MVNum];                    \n    ArcType arcs[MVNum][MVNum];              \n    int vexnum,arcnum;              \n}AMGraph;\nint LocateVex(AMGraph G , VerTexType v){\n    for(int i = 0; i < G.vexnum; ++i)\n        if(G.vexs[i] == v)\n            return i;\n   return -1;\n}\nint CreateUDN(AMGraph &G){ \n    int i , j , k;\n    cin >> G.vexnum >> G.arcnum;\n    for(i = 0; i < G.vexnum; ++i){   \n        cin >> G.vexs[i];       \n    }\n    for(i = 0; i < G.vexnum; ++i)            \n        for(j = 0; j < G.vexnum; ++j)   \n            G.arcs[i][j] = MaxInt;  \n    for(k = 0; k < G.arcnum;++k){                            \n        VerTexType v1 , v2;\n        ArcType w;\n        cin >> v1 >> v2 >> w;                                \n        i = __________________________;  \n        j = __________________________;        \n        G.arcs[i][j] =__________________________;                                    \n        G.arcs[j][i] = __________________________;                         \n    }\n    return OK; \n}",
+    "text": "采用邻接矩阵表示法创建无向网。\n#include <iostream>\nusing namespace std;\n#define MaxInt 32767                        \n#define MVNum 100                           \n#define OK 1    \ntypedef char VerTexType;                  \ntypedef int ArcType;                          \ntypedef struct{ \n    VerTexType vexs[MVNum];                    \n    ArcType arcs[MVNum][MVNum];              \n    int vexnum,arcnum;              \n}AMGraph;\nint LocateVex(AMGraph G , VerTexType v){\n    for(int i = 0; i < G.vexnum; ++i)\n        if(G.vexs[i] == v)\n            return i;\n   return -1;\n}\nint CreateUDN(AMGraph &G){ \n    int i , j , k;\n    cin >> G.vexnum >> G.arcnum;\n    for(i = 0; i < G.vexnum; ++i){   \n        cin >> G.vexs[i];       \n    }\n    for(i = 0; i < G.vexnum; ++i)            \n        for(j = 0; j < G.vexnum; ++j)   \n            G.arcs[i][j] = MaxInt;  \n    for(k = 0; k < G.arcnum;++k){                            \n        VerTexType v1 , v2;\n        ArcType w;\n        cin >> v1 >> v2 >> w;                                \n        i = 【1】;  \n        j = 【2】;        \n        G.arcs[i][j] =【3】;                                    \n        G.arcs[j][i] = 【4】;                         \n    }\n    return OK; \n}",
     "answer": {
       "items": [
         {
@@ -7808,12 +9135,13 @@
       ]
     },
     "subject": "数据结构",
-    "choice_type": null,
-    "multiple_answers": null
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "基于邻接矩阵表示的深度优先遍历。\n#include <stdio.h>\n#define MVNum 100                           \ntypedef struct{ \n    char vexs[MVNum];          \n    int arcs[MVNum][MVNum];   \n    int vexnum,arcnum;      \n}AMGraph;\nint visited[MVNum];\nvoid CreateUDN(AMGraph &G);//实现细节隐藏\nvoid DFS(AMGraph G, int v){  \n    printf(\"%c \",G.vexs[v]);  visited[v] =1;  \n    int w;\n    for(w = 0; w < G.vexnum; w++)\n        if((__________________________)&& (__________________________))  \n        DFS(G, w);\n}\nvoid DFSTraverse(AMGraph G){ \n    int v;\n    for(v = 0; v < G.vexnum; ++v)  \n        visited[v] = 0;\n    for(v = 0; v < G.vexnum; ++v) \n        if(__________________________) \n                 __________________________;\n}\nint main(){\n    AMGraph G;     \n    CreateUDN(G);\n    DFSTraverse(G);\n    return 0;\n}",
+    "text": "基于邻接矩阵表示的深度优先遍历。\n#include <stdio.h>\n#define MVNum 100                           \ntypedef struct{ \n    char vexs[MVNum];          \n    int arcs[MVNum][MVNum];   \n    int vexnum,arcnum;      \n}AMGraph;\nint visited[MVNum];\nvoid CreateUDN(AMGraph &G);//实现细节隐藏\nvoid DFS(AMGraph G, int v){  \n    printf(\"%c \",G.vexs[v]);  visited[v] =1;  \n    int w;\n    for(w = 0; w < G.vexnum; w++)\n        if((【1】)&& (【2】))  \n        DFS(G, w);\n}\nvoid DFSTraverse(AMGraph G){ \n    int v;\n    for(v = 0; v < G.vexnum; ++v)  \n        visited[v] = 0;\n    for(v = 0; v < G.vexnum; ++v) \n        if(【3】) \n                 【4】;\n}\nint main(){\n    AMGraph G;     \n    CreateUDN(G);\n    DFSTraverse(G);\n    return 0;\n}",
     "answer": {
       "items": [
         {
@@ -7844,8 +9172,9 @@
       ]
     },
     "subject": "数据结构",
-    "choice_type": null,
-    "multiple_answers": null
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7872,11 +9201,14 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "本题要求实现折半查找的递归查找操作。 例如对于下图的有序表：\n\n输入样例：\n2\n21 70\n输出样例：\n21 is found\n70 is not found\n###程序如下：\n#include <stdio.h>\n#include <stdlib.h>\ntypedef int KeyType;\ntypedef struct {\n          KeyType   *data; /*表基址*/\n          int     length;      /*表长*/\n}SSTable;\nvoid  CreatSSTable(SSTable *ST);/*有序表创建，由裁判实现，细节不表*/\nint  BiSearch(SSTable ST,KeyType e,int low,int high);\nint main()\n{\n   SSTable  ST;\n   int n,result,i;\n   KeyType e;\n   CreatSSTable(&ST);\n   scanf(\"%d\",&n);\n   for( i=0;i<n;i++)\n   {\n    scanf(\"%d\",&e);\n    result = BiSearch(ST,e,1,ST.length);\n    if(result) printf(\"%d is found\\n\",e);\n    else printf(\"%d is not found\\n\",e);\n    }\n    return 0;\n}\nint  BiSearch(SSTable ST,KeyType e,int low,int high)\n{\n   int mid;\n   if(__________________________) return 0;\n   mid=(low+high)/2;\n   if(ST.data[mid]==e) return  mid;\n   if(e<ST.data[mid]) return __________________________;\n   else __________________________;\n}",
+    "text": "本题要求实现折半查找的递归查找操作。 例如对于下图的有序表：\n\n输入样例：\n2\n21 70\n输出样例：\n21 is found\n70 is not found\n###程序如下：\n#include <stdio.h>\n#include <stdlib.h>\ntypedef int KeyType;\ntypedef struct {\n          KeyType   *data; /*表基址*/\n          int     length;      /*表长*/\n}SSTable;\nvoid  CreatSSTable(SSTable *ST);/*有序表创建，由裁判实现，细节不表*/\nint  BiSearch(SSTable ST,KeyType e,int low,int high);\nint main【1】\n{\n   SSTable  ST;\n   int n,result,i;\n   KeyType e;\n   CreatSSTable(&ST);\n   scanf(\"%d\",&n);\n   for( i=0;i<n;i++)\n   {\n    scanf(\"%d\",&e);\n    result = BiSearch(ST,e,1,ST.length);\n    if(result) printf(\"%d is found\\n\",e);\n    else printf(\"%d is not found\\n\",e);\n    }\n    return 0;\n}\nint  BiSearch(SSTable ST,KeyType e,int low,int high)\n{\n   int mid;\n   if(【2】) return 0;\n   mid=(low+high)/2;\n   if(ST.data[mid]==e) return  mid;\n   if(e<ST.data[mid]) return 【3】;\n   else __________________________;\n}",
     "answer": {
       "items": [
         {
@@ -7900,11 +9232,11 @@
       ]
     },
     "subject": "数据结构",
-    "choice_type": null,
-    "multiple_answers": null,
     "images": [
       "数据结构/有序表.png"
-    ]
+    ],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7931,11 +9263,14 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "创建二叉树。\n#include<iostream>\nusing namespace std;\ntypedef struct BiNode{\n    char data;\n    struct BiNode *lchild,*rchild;\n}BiTNode,*BiTree;\nvoid CreateBiTree(__________________________){    \n    char ch;\n    cin >> ch;\n    if(ch=='#')  T=NULL;\n    else{                            \n        T=new BiTNode;\n        T->data=ch;                    \n        __________________________;    \n        __________________________;    \n    }                                \n}    \nvoid InOrderTraverse(BiTree T){  \n    if(T){\n        InOrderTraverse(T->lchild);\n        cout << T->data;\n        InOrderTraverse(T->rchild);\n    }\n}\nint main(){\n    BiTree tree;\n    CreateBiTree(tree);\n    InOrderTraverse(tree);\n    return 0;\n}",
+    "text": "创建二叉树。\n#include<iostream>\nusing namespace std;\ntypedef struct BiNode{\n    char data;\n    struct BiNode *lchild,*rchild;\n}BiTNode,*BiTree;\nvoid CreateBiTree(【1】){    \n    char ch;\n    cin >> ch;\n    if(ch=='#')  T=NULL;\n    else{                            \n        T=new BiTNode;\n        T->data=ch;                    \n        【2】;    \n        【3】;    \n    }                                \n}    \nvoid InOrderTraverse(BiTree T){  \n    if(T){\n        InOrderTraverse(T->lchild);\n        cout << T->data;\n        InOrderTraverse(T->rchild);\n    }\n}\nint main(){\n    BiTree tree;\n    CreateBiTree(tree);\n    InOrderTraverse(tree);\n    return 0;\n}",
     "answer": {
       "items": [
         {
@@ -7960,8 +9295,9 @@
       ]
     },
     "subject": "数据结构",
-    "choice_type": null,
-    "multiple_answers": null
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
@@ -7988,6 +9324,9 @@
         }
       ]
     },
-    "subject": "数据结构"
+    "subject": "数据结构",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   }
 ]

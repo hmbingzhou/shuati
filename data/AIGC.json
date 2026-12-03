@@ -2,6 +2,11 @@
   {
     "type": "单选题",
     "text": "以下哪项不是人工智能的基本能力?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -19,13 +24,16 @@
         "D",
         "飞行"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "人工智能一词是在哪次会议上首次提出的?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -43,13 +51,16 @@
         "D",
         "第五代计算机研制计划会议"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个阶段标志着人工智能学科的诞生?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -67,13 +78,16 @@
         "D",
         "20世纪90年代中期至21世纪20年代初"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个系统不属于专家系统?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -91,13 +105,16 @@
         "D",
         "TensorFlow"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个技术的发展促进了人工智能的新高潮?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -115,13 +132,16 @@
         "D",
         "以上都是"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "人工智能的发展历程中，哪个阶段是神经网络飞速发展的时期?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -139,13 +159,16 @@
         "D",
         "第四阶段"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是人工智能的关键技术?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -163,13 +186,16 @@
         "D",
         "自然语言处理"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "智能芯片技术中，以下哪种芯片最初是为了图形渲染而设计的，但当前在机器学习任务中显示出强大的并行处理能力?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -187,13 +213,16 @@
         "D",
         "FPGA"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在深度学习中，以下哪个网络结构特别适用于处理序列数据?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -211,13 +240,16 @@
         "D",
         "支持向量机"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "自然语言处理技术中，以下哪个任务涉及将一种语言翻译成另一种语言?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -235,13 +267,16 @@
         "D",
         "文本分类"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "计算机视觉技术中，以下哪个任务涉及将图像分割成多个部分或对象?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -259,13 +294,16 @@
         "D",
         "图像分割"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在橙现软件中，以下哪个组件用于读取数据?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -283,13 +321,16 @@
         "D",
         "线性回归"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在进行线性回归分析时，以下哪个组件用于评估模型性能?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -307,13 +348,16 @@
         "D",
         "线性回归"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "无监督学习的输入数据仅由(        )组成。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -331,13 +375,16 @@
         "D",
         "行动"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在机器学习典型算法中，属于聚类算法的是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -355,13 +402,16 @@
         "D",
         "决策树算法"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "如果输入的数据中没有标签，那么该任务通常为(        )任务。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -379,13 +429,16 @@
         "D",
         "监督"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "分类是一种(        )的任务。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -403,13 +456,16 @@
         "D",
         "强化学习"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "贝叶斯公式中，调整因子大于1,表示(        )。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -427,13 +483,16 @@
         "D",
         "有新证据，先验概率没有变化"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "贝叶斯公式的提出者是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -451,13 +510,16 @@
         "D",
         "理查德 ·普莱斯"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "决策树算法中，ID3和C4.5用于(        ),CART用于分类与回归。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -475,13 +537,16 @@
         "D",
         "降维"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在混淆矩阵中，正例和负例中预测正确数量占总数量的比例，称为(        )。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -499,13 +564,16 @@
         "D",
         "F1分数"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "如果输入的数据集中的标签是连续的，那任务通常为(        )任务。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -523,13 +591,16 @@
         "D",
         "监督"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "波士顿房价数据集适用的任务类型是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -547,13 +618,16 @@
         "D",
         "强化学习"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "衡量预测值与真实值之间的差值，称为(        )。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -571,13 +645,16 @@
         "D",
         "测试误差"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "衡量预测值之间的离散程度，称为(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -595,13 +672,16 @@
         "D",
         "测试误差"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "选择训练模型时，希望误差达到最小，模型需要同时具备",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -619,13 +699,16 @@
         "D",
         "高偏差和高方差"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "感知机主要用于解决哪种类型的问题?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -643,13 +726,16 @@
         "D",
         "关联分析问题"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "感知机模型的输出取决于什么?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -667,13 +753,16 @@
         "D",
         "输入信号的指数"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "下列哪个公式用于表示感知机的判别函数?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -691,13 +780,16 @@
         "D",
         "f(x)=log(w^T*x+1)"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "下列哪个不是感知机的特点?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -715,13 +807,16 @@
         "D",
         "对初值敏感"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "感知机模型在训练过程中，如何判断一个样本是否被误分类?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -739,13 +834,16 @@
         "D",
         "根据样本的输入特征"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "下列哪个不是感知机的优点?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -763,13 +861,16 @@
         "D",
         "适用于线性可分问题"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "全连接神经网络中，每一层的神经元与前一层的所有神经元都相连，这种连接方式称为(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -787,13 +888,16 @@
         "D",
         "卷积连接"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个步骤不是全连接神经网络模型训练过程中的必要步骤?(        )",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -811,13 +915,16 @@
         "D",
         "梯度裁剪"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在全连接神经网络中，输入层与隐藏层之间的权重是通过什么方式初始化的?(        )。105",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -835,13 +942,16 @@
         "D",
         "单位矩阵初始化"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "一个全连接神经网络的总层数为5,隐藏层个数可能为(        )。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -859,13 +969,16 @@
         "D",
         "0"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是影响全连接神经网络性能的因素?(        )",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -883,13 +996,16 @@
         "D",
         "数据集大小"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "关于全连接神经网络，以下哪个说法是正确的?(        )",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -907,13 +1023,16 @@
         "D",
         "隐藏层个数固定时，增加神经元数量一定能提高性能"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个是全连接神经网络中神经元之间连接的特点?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -931,13 +1050,16 @@
         "D",
         "神经元之间无连接"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "RGB颜色模型中的“R”代表什么?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -955,13 +1077,16 @@
         "D",
         "黄色"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在RGB颜色模型中，每种颜色的取值范围是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -979,13 +1104,16 @@
         "D",
         "1~256"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "RGB颜色模型可以组合成多少种不同的颜色?(        )",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1003,13 +1131,16 @@
         "D",
         "65536"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "HSV颜色模型中的“H”代表什么?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1027,13 +1158,16 @@
         "D",
         "对比度"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "HSV颜色模型中，色调的取值范围是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1051,13 +1185,16 @@
         "D",
         "-180~180"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在HSV颜色模型中，饱和度为0时表示什么?(        )",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1075,13 +1212,16 @@
         "D",
         "黑色"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "灰度图像中的每个像素有多少个颜色通道?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1099,13 +1239,16 @@
         "D",
         "无数"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "灰度图像的像素值范围通常是(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1123,13 +1266,16 @@
         "D",
         "-128~127"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "灰度图像可以看作什么颜色模型的特殊情况?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1147,13 +1293,16 @@
         "D",
         "YUV"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "二值图像中的每个像素有多少个可能的值?(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1171,13 +1320,16 @@
         "D",
         "无数"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "卷积神经网络中，用于提取图像局部特征的层是。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1195,13 +1347,16 @@
         "D",
         "全连接层"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个操作不是卷积神经网络中常用的数据增强方法?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1219,13 +1374,16 @@
         "D",
         "标准化"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个激活函数在卷积神经网络中较为常用，因为它能缓解梯度消失问题?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1243,13 +1401,16 @@
         "D",
         "sofmax"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "卷积神经网络中，池化层的主要作用是。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1267,13 +1428,16 @@
         "D",
         "防止过拟合"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在卷积神经网络中，以下哪个操作有助于减少模型参数数量，从而防止过拟合?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1291,13 +1455,16 @@
         "D",
         "提高学习率"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "卷积神经网络中，以下哪个层通常用于输出分类结果?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1315,13 +1482,16 @@
         "D",
         "激活层"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是自然语言?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1339,13 +1509,16 @@
         "D",
         "德语"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "GP T模型是由哪个公司推出的?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1363,13 +1536,16 @@
         "D",
         "深度求索"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "自然语言处理的英文缩写是。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1387,13 +1563,16 @@
         "D",
         "NPL"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是自然语言处理的应用场景?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1411,13 +1590,16 @@
         "D",
         "图像识别"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是分布式词向量的特点?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1435,13 +1617,16 @@
         "D",
         "稠密"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "独热向量中只有 一 个维度的值为1,其余维度的值为。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1459,13 +1644,16 @@
         "D",
         "3"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "目前，自然语言处理的主流方法是。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1483,13 +1671,16 @@
         "D",
         "以上都不是"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个不是词袋的构建过程?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1507,13 +1698,16 @@
         "D",
         "生成词频向量"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "文本表示方法可以分为离散表示和(        )两种主要类型。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1531,13 +1725,16 @@
         "D",
         "以上都不是"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "词云是一种文本数据(        )表示方法。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1555,13 +1752,16 @@
         "D",
         "以上都不是"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "语言模型是一种基于数学和统计的模型，是对(        )进行建模所得的。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1579,13 +1779,16 @@
         "D",
         "高级语言"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "N-Gram模型是一种基于(        )的语言模型。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1603,13 +1806,16 @@
         "D",
         "逻辑"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "N-Gram模型中的N取值为1时是一元模型，其英文名为(        )。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1627,13 +1833,16 @@
         "D",
         "Qargram"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "RNN的中文全称是(        )",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1651,13 +1860,16 @@
         "D",
         "生成对抗网络"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "LSTM在一定程度上解决了(        )的问题。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1675,13 +1887,16 @@
         "D",
         "以上都不对"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在RNN的各种拓扑结构中，输入为序列数据，输出为非序列数据的被称为(        )结构。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1699,13 +1914,16 @@
         "D",
         "Seq2Seq"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "长短期记忆网络的英文缩写是(        )。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1723,13 +1941,16 @@
         "D",
         "GRU"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "2017年谷歌研究团队提出的Transformer模型基于(        )机制。",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1747,13 +1968,16 @@
         "D",
         "Deocder"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "LSTM模型通过精妙的(        )将加法运算引入网络中，能够做到长一点的短时记忆。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1771,13 +1995,16 @@
         "D",
         "以上都不对"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "最经典的、最常用的主题模型之一是(        )",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1795,13 +2022,16 @@
         "D",
         "概率潜在语义分析(pLSA)"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "语音识别，也被称为(        ),其目标是将人类语音信息转换为计算机可读的相应文本或命令。",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1819,13 +2049,16 @@
         "D",
         "语音转文字"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "能够直接通过自然的(        ),实现与机器人等智能电子产品的交流是人类一直期待的事情。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1843,13 +2076,16 @@
         "D",
         "高级语言"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下哪个是语音识别中常用的特征参数?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1867,13 +2103,16 @@
         "D",
         "SURF"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "目前，声学模型的主流算法是。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1891,13 +2130,16 @@
         "D",
         "GAN-HMM"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "AIGC是指:",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1915,13 +2157,16 @@
         "D",
         "人工智能识别语音"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "提示工程中，让大模型扮演专家角色是为了:",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1939,13 +2184,16 @@
         "D",
         "模仿人类专家工作"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下大语言模型中，属于百度推出的是?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1963,13 +2211,16 @@
         "D",
         "五通义千问"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在提示词编写技巧中，用分割符号区分不同输入部分的目的不包括:",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -1987,13 +2238,16 @@
         "D",
         "便于模型理解文本各部分关联"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "以下大语言模型中，具备多轮对话、文案创作、逻辑推理等功能且坚持开源路线的是:",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2011,13 +2265,16 @@
         "D",
         "Kimi"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "大语言模型生态系统中，为模型训练和推理提供基础设施和工具的是?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2035,13 +2292,16 @@
         "D",
         "社区层"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "下列大语言模型中，在数学能力方面表现出色且开源模型权重支持本地部署的是:",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2059,13 +2319,16 @@
         "D",
         "文心一言"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在提示工程中，针对无法通过零样本学习完成的任务，可采用的方法:",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2083,13 +2346,16 @@
         "D",
         "文采用系统的提示框架"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在使用AIGC制作视频故事绘本时，向哪个软件提问获取儿童绘本故事指令提示词?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2107,13 +2373,16 @@
         "D",
         "以上都不是"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "使用即AI生成分镜图时，为保持角色一致性需要(        )。",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2131,13 +2400,16 @@
         "D",
         "更换软件"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "在剪映中，选择什么配音用于《小兔子不爱刷牙》故事的声音生成?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2155,13 +2427,16 @@
         "D",
         "卡通音效"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "使用剪映生成视频故事绘本时，点击哪个功能按钮导入分镜图片?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2179,13 +2454,16 @@
         "D",
         "图文成片"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "Ollama是?",
+    "answer": "B",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2203,13 +2481,16 @@
         "D",
         "智能体开发平台"
       ]
-    ],
-    "answer": "B",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "Cherry Studio 目前不支持以下哪种文件格式?",
+    "answer": "C",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2227,13 +2508,16 @@
         "D",
         "Markdown"
       ]
-    ],
-    "answer": "C",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "RAG 技术的核心步骤不包括?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2251,13 +2535,16 @@
         "D",
         "训练"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "Ollama 的安装包支持哪些操作系统?",
+    "answer": "A",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2275,13 +2562,16 @@
         "D",
         "仅 Linux"
       ]
-    ],
-    "answer": "A",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "单选题",
     "text": "DeepSeek R1“满血”版本指的是?",
+    "answer": "D",
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false,
     "options": [
       [
         "A",
@@ -2299,13 +2589,11 @@
         "D",
         "671B"
       ]
-    ],
-    "answer": "D",
-    "subject": "AIGC"
+    ]
   },
   {
     "type": "填空题",
-    "text": "从赫伯特 ·亚历山大 ·西蒙教授的观点可以看出，学习的核心目的，就是____。",
+    "text": "从赫伯特 ·亚历山大 ·西蒙教授的观点可以看出，学习的核心目的，就是【1】。",
     "answer": {
       "items": [
         {
@@ -2315,11 +2603,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "阿瑟·塞缪尔第一次提出了____的概念。",
+    "text": "阿瑟·塞缪尔第一次提出了【1】的概念。",
     "answer": {
       "items": [
         {
@@ -2329,11 +2620,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "聚类模型主要用于将相似的数据样本划分为 ____。",
+    "text": "聚类模型主要用于将相似的数据样本划分为 【1】。",
     "answer": {
       "items": [
         {
@@ -2343,11 +2637,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "判断任务是聚类、分类还是回归，主要依据数据集的 ____和____的特征。",
+    "text": "判断任务是聚类、分类还是回归，主要依据数据集的 【1】和【2】的特征。",
     "answer": {
       "items": [
         {
@@ -2362,11 +2659,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "通常将数据集分为____和____。",
+    "text": "通常将数据集分为【1】和【2】。",
     "answer": {
       "items": [
         {
@@ -2381,11 +2681,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____集用于模型训练，____集用于模型预测。",
+    "text": "【1】集用于模型训练，【2】集用于模型预测。",
     "answer": {
       "items": [
         {
@@ -2400,11 +2703,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "特征选择的方法主要有____、____、____、PCA降维方法和L1范数正则化方法。",
+    "text": "特征选择的方法主要有【1】、【2】、【3】、PCA降维方法和L1范数正则化方法。",
     "answer": {
       "items": [
         {
@@ -2424,11 +2730,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "k近邻算法中的k指的是____。",
+    "text": "k近邻算法中的k指的是【1】。",
     "answer": {
       "items": [
         {
@@ -2438,11 +2747,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "对于分类问题， k近邻算法通常采用 ____的表决规则。",
+    "text": "对于分类问题， k近邻算法通常采用 【1】的表决规则。",
     "answer": {
       "items": [
         {
@@ -2452,11 +2764,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "分类的输出是____的类别值，而回归的输出是____数值。",
+    "text": "分类的输出是【1】的类别值，而回归的输出是【2】数值。",
     "answer": {
       "items": [
         {
@@ -2471,11 +2786,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "模型未能从训练数据中学习到足够的特征或规律，导致在训练集和测试集上的表现都很差，称为____。",
+    "text": "模型未能从训练数据中学习到足够的特征或规律，导致在训练集和测试集上的表现都很差，称为【1】。",
     "answer": {
       "items": [
         {
@@ -2485,11 +2803,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "模型在训练数据上表现得非常好，但在测试数据上表现得很差，称为____。",
+    "text": "模型在训练数据上表现得非常好，但在测试数据上表现得很差，称为【1】。",
     "answer": {
       "items": [
         {
@@ -2499,11 +2820,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "模型在训练数据上学习到足够的规律，同时在测试数据上也能保持较好的预测性能，称为____。",
+    "text": "模型在训练数据上学习到足够的规律，同时在测试数据上也能保持较好的预测性能，称为【1】。",
     "answer": {
       "items": [
         {
@@ -2513,11 +2837,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "学习到的模型对样本的预测结果与样本的真实结果之间的差称为____。",
+    "text": "学习到的模型对样本的预测结果与样本的真实结果之间的差称为【1】。",
     "answer": {
       "items": [
         {
@@ -2527,11 +2854,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "卷积神经网络中， ____在输入图像上滑动，进行局部区域的加权求和操作。",
+    "text": "卷积神经网络中， 【1】在输入图像上滑动，进行局部区域的加权求和操作。",
     "answer": {
       "items": [
         {
@@ -2541,11 +2871,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____通常用于降低卷积层输出的特征图的维度，同时保留重要特征。",
+    "text": "【1】通常用于降低卷积层输出的特征图的维度，同时保留重要特征。",
     "answer": {
       "items": [
         {
@@ -2555,11 +2888,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在卷积神经网络中， ____通常位于网络的最后几层，用于整合特征并进行分类或回归。",
+    "text": "在卷积神经网络中， 【1】通常位于网络的最后几层，用于整合特征并进行分类或回归。",
     "answer": {
       "items": [
         {
@@ -2569,11 +2905,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____激活函数因其简单且有效的非线性特性，在卷积神经网络中得到了广泛应用。",
+    "text": "【1】激活函数因其简单且有效的非线性特性，在卷积神经网络中得到了广泛应用。",
     "answer": {
       "items": [
         {
@@ -2583,11 +2922,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____算法是训练卷积神经网络时用于更新网络权重的关键算法。",
+    "text": "【1】算法是训练卷积神经网络时用于更新网络权重的关键算法。",
     "answer": {
       "items": [
         {
@@ -2597,11 +2939,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机主要用于解决 ____问 题 。",
+    "text": "感知机主要用于解决 【1】问 题 。",
     "answer": {
       "items": [
         {
@@ -2611,11 +2956,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机模型的输出取决于输入信号的____组合。",
+    "text": "感知机模型的输出取决于输入信号的【1】组合。",
     "answer": {
       "items": [
         {
@@ -2625,11 +2973,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在感知机中，如果某个样本被误分类，则应该根据____法更新权重。",
+    "text": "在感知机中，如果某个样本被误分类，则应该根据【1】法更新权重。",
     "answer": {
       "items": [
         {
@@ -2639,11 +2990,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机的分类规则与____过程相似。",
+    "text": "感知机的分类规则与【1】过程相似。",
     "answer": {
       "items": [
         {
@@ -2653,11 +3007,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机模型在训练过程中，通过____法逐步逼近最优解。",
+    "text": "感知机模型在训练过程中，通过【1】法逐步逼近最优解。",
     "answer": {
       "items": [
         {
@@ -2667,11 +3024,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机模型在训练过程中，每次迭代可能会更新 ____个误分类样本的权重。",
+    "text": "感知机模型在训练过程中，每次迭代可能会更新 【1】个误分类样本的权重。",
     "answer": {
       "items": [
         {
@@ -2681,11 +3041,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "感知机算法适用于____可分问题。",
+    "text": "感知机算法适用于【1】可分问题。",
     "answer": {
       "items": [
         {
@@ -2695,11 +3058,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在全连接神经网络中， ____层负责接收输入数据。",
+    "text": "在全连接神经网络中， 【1】层负责接收输入数据。",
     "answer": {
       "items": [
         {
@@ -2709,11 +3075,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____函数是一种常用的非线性激活函数，用于增强网络的非线性表达能力。",
+    "text": "【1】函数是一种常用的非线性激活函数，用于增强网络的非线性表达能力。",
     "answer": {
       "items": [
         {
@@ -2723,11 +3092,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在训练全连接神经网络时，通常使用____算法来优化网络参数。",
+    "text": "在训练全连接神经网络时，通常使用【1】算法来优化网络参数。",
     "answer": {
       "items": [
         {
@@ -2737,11 +3109,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在全连接神经网络中，损失函数的选择通常取决于具体的 ____任务 。",
+    "text": "在全连接神经网络中，损失函数的选择通常取决于具体的 【1】任务 。",
     "answer": {
       "items": [
         {
@@ -2751,11 +3126,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "图像噪声通常分为____噪声和____噪声两种。",
+    "text": "图像噪声通常分为【1】噪声和【2】噪声两种。",
     "answer": {
       "items": [
         {
@@ -2770,11 +3148,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "图像噪声会影响图像的____和____",
+    "text": "图像噪声会影响图像的【1】和【2】",
     "answer": {
       "items": [
         {
@@ -2789,11 +3170,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "将彩色图像转换为灰度图像的过程称为____",
+    "text": "将彩色图像转换为灰度图像的过程称为【1】",
     "answer": {
       "items": [
         {
@@ -2803,11 +3187,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "均值滤波是一种____滤波。",
+    "text": "均值滤波是一种【1】滤波。",
     "answer": {
       "items": [
         {
@@ -2817,11 +3204,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "AIGC作为新型内容生成方式，在国际上被称为人工智能合成媒体，是通过人工智能算法对____进行生产、操作和修改的综合性技术。",
+    "text": "AIGC作为新型内容生成方式，在国际上被称为人工智能合成媒体，是通过人工智能算法对【1】进行生产、操作和修改的综合性技术。",
     "answer": {
       "items": [
         {
@@ -2831,11 +3221,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "大语言模型在信息检索领域的应用，使得传统搜索引擎面临挑战，目前信息检索领域的研究主要聚焦于检索增强的大语言模型和____。",
+    "text": "大语言模型在信息检索领域的应用，使得传统搜索引擎面临挑战，目前信息检索领域的研究主要聚焦于检索增强的大语言模型和【1】。",
     "answer": {
       "items": [
         {
@@ -2845,11 +3238,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "提示工程中，ICIO提示词框架包括指令、背景信息、输入数据和____。",
+    "text": "提示工程中，ICIO提示词框架包括指令、背景信息、输入数据和【1】。",
     "answer": {
       "items": [
         {
@@ -2859,11 +3255,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "____是由月之暗面科技公司开发的多功能智能助手，具备超长上下文处理和多模态能力。",
+    "text": "【1】是由月之暗面科技公司开发的多功能智能助手，具备超长上下文处理和多模态能力。",
     "answer": {
       "items": [
         {
@@ -2873,11 +3272,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在大语言模型生态系统中，____为大语言模型的训练和推断提供了强大支持，决定了模型训练和推断的速度和质量。",
+    "text": "在大语言模型生态系统中，【1】为大语言模型的训练和推断提供了强大支持，决定了模型训练和推断的速度和质量。",
     "answer": {
       "items": [
         {
@@ -2887,11 +3289,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "本任务使用的3款软件分别是豆包、即梦AI和____。",
+    "text": "本任务使用的3款软件分别是豆包、即梦AI和【1】。",
     "answer": {
       "items": [
         {
@@ -2901,11 +3306,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "使用即梦AI生成分镜图时，在图片描述位置填写提示词后单击____生成图片。",
+    "text": "使用即梦AI生成分镜图时，在图片描述位置填写提示词后单击【1】生成图片。",
     "answer": {
       "items": [
         {
@@ -2915,11 +3323,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在剪映中，点击“图文成片”按钮后选择____，再粘贴故事文本。",
+    "text": "在剪映中，点击“图文成片”按钮后选择【1】，再粘贴故事文本。",
     "answer": {
       "items": [
         {
@@ -2929,11 +3340,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "DeepSeek-R1-1.5B版本的硬件配置要求为4核处理器、8G内存，不需要____。",
+    "text": "DeepSeek-R1-1.5B版本的硬件配置要求为4核处理器、8G内存，不需要【1】。",
     "answer": {
       "items": [
         {
@@ -2943,11 +3357,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "Ollama的本地 API 地址默认为____。",
+    "text": "Ollama的本地 API 地址默认为【1】。",
     "answer": {
       "items": [
         {
@@ -2957,11 +3374,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "在Cherry Studio中创建知识库时，需先添加____模型(如 BAAI/bge-m3)。",
+    "text": "在Cherry Studio中创建知识库时，需先添加【1】模型(如 BAAI/bge-m3)。",
     "answer": {
       "items": [
         {
@@ -2971,11 +3391,14 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   },
   {
     "type": "填空题",
-    "text": "测试智能体时，随着DeepSeek-R1模型参数规模增大(如1.5B→8B→14B)，回答效果通常会____。",
+    "text": "测试智能体时，随着DeepSeek-R1模型参数规模增大(如1.5B→8B→14B)，回答效果通常会【1】。",
     "answer": {
       "items": [
         {
@@ -2985,6 +3408,9 @@
         }
       ]
     },
-    "subject": "AIGC"
+    "subject": "AIGC",
+    "images": [],
+    "flag_star": false,
+    "flag_cross": false
   }
 ]

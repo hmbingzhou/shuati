@@ -91,6 +91,19 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
   const examBoxes = (examArea.innerHTML.match(/id="exam-blank-\d+"/g) || []);
   check("考试页四空题渲染 4 个输入框", examBoxes.length === 4, examBoxes);
 
+  /* ---------- 6) 题干里没编号的 ____ / （ ） 也要显示编号 ---------- */
+  const single = vm.runInContext('blankTagHtml("描述局部数据的逻辑结构的是____。")', ctx);
+  check("单个 ____ 自动编号成【1】", single.includes("【1】") && !single.includes("____"), single);
+  const two = vm.runInContext('blankTagHtml("关系操作包括____和____两类。")', ctx);
+  check("两个 ____ 依次编号【1】【2】",
+    two.includes("【1】") && two.includes("【2】") && !two.includes("____"), two);
+  const brackets = vm.runInContext('blankTagHtml("用（  ）实现参照完整性。")', ctx);
+  check("空括号也编号成【1】", brackets.includes("【1】"), brackets);
+  const mixed = vm.runInContext('blankTagHtml("已有【1】和____")', ctx);
+  check("已有【N】时不重复编号（接着编成【2】）",
+    mixed.includes("【1】") && mixed.includes("【2】") && !mixed.includes("____"), mixed);
+  check("编号都包成 blank-tag 标签", (two.match(/class="blank-tag"/g) || []).length === 2, two);
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "填空题多空渲染回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();

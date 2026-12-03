@@ -66,3 +66,6 @@ data/ai.json.tmp
 
 # ---- .doc 转 docx 的临时目录 ----
 .tmp_convert/
+
+# ---- 数据文件的临时备份 ----
+data/*.bak_*

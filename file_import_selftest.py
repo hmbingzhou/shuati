@@ -243,6 +243,21 @@ check("解析：多行解析完整保留", ds7[3].get("explain") == "第一行\n
 check("解析：下一题题干没被解析污染", "第一行" not in ds7[4]["text"] and "两行" not in ds7[4]["text"],
       ds7[4]["text"])
 
+# ---------- 12.7) 填空题的空位要编号成【1】【2】 ----------
+t8 = """1. 描述局部数据的逻辑结构的是____。
+答案：外模式
+2. 关系操作包括____和____两类。
+答案：查询
+3. 用（  ）实现参照完整性。
+答案：外码
+"""
+ds8 = parse_text(t8)
+check("填空：____ 编号成【1】", len(ds8) >= 1 and "【1】" in ds8[0]["text"] and "____" not in ds8[0]["text"],
+      ds8[0]["text"] if ds8 else None)
+check("填空：多个 ____ 依次编号", len(ds8) >= 2 and "【1】" in ds8[1]["text"] and "【2】" in ds8[1]["text"],
+      ds8[1]["text"] if len(ds8) >= 2 else None)
+check("填空：空括号也编号", len(ds8) >= 3 and "【1】" in ds8[2]["text"], ds8[2]["text"] if len(ds8) >= 3 else None)
+
 # ---------- 13) 真 .doc 且无转换工具 → 明确报错 ----------
 import doc_convert  # noqa: E402
 

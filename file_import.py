@@ -105,6 +105,17 @@ def split_options(text: str):
     return _options_by_lines(text)
 
 
+def _number_blanks(stem: str) -> str:
+    """把题干里的空位（（ ）、( )、____）按出现顺序编号成 【1】【2】…"""
+    idx = [0]
+
+    def rep(_m):
+        idx[0] += 1
+        return f"【{idx[0]}】"
+
+    return re.sub(r"[（(]\s*[)）]|_{2,}", rep, stem)
+
+
 def _classify(stem: str, opts, answer: str, body: str, hint: str = None):
     """根据有没有选项 / 答案长什么样，判断题型并产出草稿"""
     stem = re.sub(r"\s+", " ", stem or "").strip()
@@ -128,7 +139,7 @@ def _classify(stem: str, opts, answer: str, body: str, hint: str = None):
         # 题干里有空位 → 填空；否则简答（答案较长时）
         has_blank = bool(re.search(r"[（(]\s*[)）]|_{2,}|【\d+】", stem))
         if (hint == "填空题" or has_blank) and len(answer) <= 60:
-            return {"type": "填空题", "text": re.sub(r"[（(]\s*[)）]", "【1】", stem),
+            return {"type": "填空题", "text": _number_blanks(stem),
                     "answer": {"items": [{"accept": [answer]}]}}
         return {"type": "简答题", "text": stem, "answer": answer}
     return None

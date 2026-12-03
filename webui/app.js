@@ -1041,8 +1041,19 @@ function fmtUserAnswer(val) {
 }
 
 function blankTagHtml(text) {
-  /* 题干静态展示：把空位标记 【N】 渲染成占位标签 */
-  return String(text == null ? "" : text).replace(/(【\s*\d+\s*】)/g, (m) => `<span class="blank-tag">${esc(m)}</span>`);
+  /* 题干静态展示：把空位标记 【N】 渲染成占位标签；
+     若题干里还有未编号的 ____ / （ ），按出现顺序自动补上编号 */
+  let s = String(text == null ? "" : text);
+  s = s.replace(/(【\s*\d+\s*】)/g, (m) => `<span class="blank-tag">${esc(m)}</span>`);
+  const used = new Set((s.match(/【\s*(\d+)\s*】/g) || []).map((x) => parseInt(String(x).replace(/\D/g, ""), 10)));
+  let next = 1;
+  s = s.replace(/（\s*）|\(\s*\)|_{2,}/g, () => {
+    while (used.has(next)) next++;
+    const tag = `【${next}】`;
+    used.add(next);
+    return `<span class="blank-tag">${tag}</span>`;
+  });
+  return s;
 }
 
 function stemImagesHtml(images) {
