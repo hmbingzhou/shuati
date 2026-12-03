@@ -186,6 +186,17 @@ function mkPractice(over) {
   check("续做后选择题也带 answerText",
     resumedPool.some((q) => q.t === "题目二" && q.a === "A"), resumedPool);
 
+  /* ---------- 3.6) 续做后科目不能变成「所有科目」（mode=all 只是「全部题目」） ---------- */
+  const scopeJson = vm.runInContext("JSON.stringify(state.practice.cfg.scope)", ctx);
+  const scope = JSON.parse(scopeJson || "{}");
+  check("续做单科进度后 scope 仍是单科", scope.type === "subject" && scope.name === "数据结构", scope);
+  const snapSubject = vm.runInContext("practiceSnapshot(state.practice).subject", ctx);
+  check("续做后快照的科目不是「所有科目」", snapSubject === "数据结构", snapSubject);
+  const headerHtml = viewEl.innerHTML;
+  check("刷题页头部显示科目名而不是「全部科目混合」",
+    headerHtml.includes("数据结构") && !headerHtml.includes("全部科目混合"),
+    (headerHtml.match(/范围[^<]{0,30}/) || [])[0]);
+
   /* ---------- 4) 关页面时 beacon 兜底 ---------- */
   check("注册了 pagehide 兜底", (winListeners.pagehide || []).length === 1);
   check("注册了 beforeunload 兜底", (winListeners.beforeunload || []).length === 1);

@@ -346,7 +346,9 @@ async function render() {
   } catch (e) {
     view.innerHTML = `<div class="empty"><div class="big">⚠️</div>页面加载失败：${esc(e.message)}</div>`;
   }
-  if (state.routeChanged) window.scrollTo({ top: 0, behavior: "auto" });
+  if (state.routeChanged && typeof window.scrollTo === "function") {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
   state._prevRoute = route;
 }
 
@@ -799,7 +801,9 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     // 老格式（只有 remaining、没有 done）仍按「从第 N 题续做」显示
     doneBefore = doneRaw.length ? 0 : Math.max(0, totalBase - pool.length);
     wrong = String(pr.mode || "").endsWith("wrong");
-    const mixed = pr.subject === "所有科目" || String(pr.mode).startsWith("all");
+    // 只有进度里真的记成「所有科目」才算混合；mode 为 "all" 只是「全部题目」模式，
+    // 拿 mode.startsWith("all") 判断会把单科进度误标成混合科目
+    const mixed = !pr.subject || pr.subject === "所有科目";
     pcfg = {
       scope: { type: mixed ? "all" : "subject", name: pr.subject },
       typeLabel: pr.type_label || null,
