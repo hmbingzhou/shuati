@@ -627,14 +627,18 @@ def handle_sessions_list():
 
 
 def handle_session_save(body):
-    """POST /api/sessions —— {name?, progress?}；不传 progress 就存当前进度"""
+    """POST /api/sessions —— {name?, progress?, id?}
+
+    不传 progress 就存当前进度；传了 id 且这条进度存在时就地覆盖（同一个会话
+    反复退出只保留一条记录），名字不给就沿用原来的。
+    """
     import saved_sessions
     progress = body.get("progress")
     if not isinstance(progress, dict):
         progress = load_brush_progress()
     if not progress:
         raise ValueError("当前没有进行中的刷题，无法保存")
-    item = saved_sessions.add(progress, body.get("name") or "")
+    item = saved_sessions.add(progress, body.get("name") or "", body.get("id") or "")
     return {"ok": True, "item": item}
 
 

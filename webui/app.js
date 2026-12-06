@@ -706,6 +706,8 @@ function practiceSnapshot(p) {
     done,
     remaining: remaining.map((r) => ({ subject: r.subject, text: r.text })),
     total: p.totalBase,
+    // 关联「已保存的进度」的那条；刷新/续做后仍然知道该覆盖谁
+    sessionId: p.sessionId || "",
   };
 }
 
@@ -840,6 +842,10 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     answered: false,   // 是否已提交当前题的答案
     cursor: startPos,  // 当前展示位置（可回看 < pos 的已答题）
     history: restoredHistory,   // history[题序号] = {userAnswer, correct, correctAnswer}
+    // 「已保存的进度」关联：从快照恢复时就沿用它的 id，之后退出会覆盖同一条
+    sessionId: (resumeInfo && (resumeInfo.sessionId
+      || (resumeInfo.progress && resumeInfo.progress.sessionId))) || "",
+    sessionName: (resumeInfo && resumeInfo.sessionName) || "",
     reportSaved: false,
     reportSaveFailed: false,
     reportSaving: false,
@@ -1295,8 +1301,14 @@ async function submitAnswer(view, p, q, userAnswer) {
 async function finishPractice(p) {
   p.finished = true;
   p.endTime = fmtNow();
-  // 答完最后一题：清除进度文件（与终端版一致）
+  // 答完最后一题：清除实时进度文件（与终端版一致）
   try { await api("DELETE", "/api/progress"); } catch (e) { /* ignore */ }
+  // 这组题做完了，对应的「已保存的进度」也一并删掉（报告已经留下了）
+  if (p.sessionId) {
+    try { await api("DELETE", `/api/sessions/${encodeURIComponent(p.sessionId)}`); } catch (e) { /* ignore */ }
+    p.sessionId = "";
+    p.sessionName = "";
+  }
   // 每组完成自动保存报告
   if (p.stats.total > 0) await savePracticeReport(p);
 }
@@ -1393,6 +1405,25 @@ function renderPracticeResult(view, p) {
 
 /* —— 中途退出：保存进度 —— */
 
+/* 退出时把当前进度写进「已保存的进度」：同一个会话反复退出只覆盖同一条 */
+async function autoSaveSession(p) {
+  const snap = practiceSnapshot(p);
+  if (!snap) return null;
+  snap.sessionId = p.sessionId || "";
+  try {
+    const res = await api("POST", "/api/sessions", {
+      id: p.sessionId || "",
+      name: p.sessionName || "",
+      progress: snap,
+    });
+    p.sessionId = res.item.id;
+    p.sessionName = res.item.name;
+    return res.item;
+  } catch (e) {
+    return null;          // 自动保存失败不打断退出
+  }
+}
+
 async function quitPractice(p) {
   if (!p || p.finished) { state.practice = null; navTo("home"); return; }
   const answeredCurrent = p.answered ? 1 : 0;
@@ -1401,33 +1432,40 @@ async function quitPractice(p) {
 
   const ok = await confirmModal({
     title: "退出练习",
-    message: `已完成 ${done} / ${p.totalBase} 题。<br>进度已经边做边存，剩余 ${remainingCount} 题随时可以「继续答题」接着做。`,
-    okText: "退出到首页",
+    message: `已完成 ${done} / ${p.totalBase} 题。<br>`
+      + `退出后会自动把进度存进「已保存的进度」，剩余 ${remainingCount} 题随时可以从那里继续。`,
+    okText: "保存并退出",
   });
   if (!ok) return;
 
   await autosaveProgress(p);   // 退出前再存一次，确保停在最新一题
+  const saved = await autoSaveSession(p);   // 同时存进「已保存的进度」
   state.practice = null;
   invalidateOverview();
+  toast(saved ? `进度已保存「${saved.name}」` : "已退出（进度已实时保存）", saved ? "ok" : "info");
   navTo("home");
 }
 
-/* —— 保存进度快照（可以存多份，开始新刷题也不会覆盖）—— */
+/* —— 手动保存进度快照（可以另存多份）—— */
 
 async function saveSessionPrompt(p) {
   const snap = practiceSnapshot(p);
   if (!snap) { toast("题目都已答完，没有可保存的进度", "info"); return; }
   const doneCount = (snap.done || []).length;
-  const defaultName = `${snap.subject || "刷题"} · 已完成 ${doneCount}/${snap.total}`;
+  const defaultName = p.sessionName || `${snap.subject || "刷题"} · 已完成 ${doneCount}/${snap.total}`;
   const name = await promptModal({
-    title: "保存这次进度",
+    title: p.sessionId ? "更新这份进度" : "保存这次进度",
     label: "给这份进度起个名字（方便以后找回）",
     value: defaultName,
     okText: "保存",
   });
   if (name === null) return;
   try {
-    const res = await api("POST", "/api/sessions", { name, progress: snap });
+    const res = await api("POST", "/api/sessions", {
+      id: p.sessionId || "", name, progress: snap,
+    });
+    p.sessionId = res.item.id;
+    p.sessionName = res.item.name;
     toast(`已保存「${res.item.name}」，可在「开始刷题」页找回`, "ok");
     invalidateOverview();
   } catch (e) { /* api 已提示 */ }
@@ -1446,7 +1484,8 @@ async function resumeSavedSession(id, name) {
   if (!ok) return;
   try {
     const res = await api("POST", `/api/sessions/${encodeURIComponent(id)}/restore`);
-    await startPracticeSession(null, { progress: res.progress });
+    // 带上这份快照的 id：之后退出会覆盖它自己，而不是又存一份新的
+    await startPracticeSession(null, { progress: res.progress, sessionId: id, sessionName: name || "" });
   } catch (e) { /* api 已提示 */ }
 }
 

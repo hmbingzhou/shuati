@@ -64,6 +64,23 @@ try:
 except ValueError as e:
     check("空进度不允许保存", "没有可保存" in str(e), str(e))
 
+# ---------- 5.5) 同一个会话反复退出：带 id 覆盖同一条，不新增 ----------
+saved_sessions._write([])
+first = saved_sessions.add(snap(done=1, remain=3), "我的进度")
+check("带 id 保存不会新增一条",
+      len(saved_sessions.load_all()) == 1
+      and saved_sessions.add(snap(done=2, remain=2), "", first["id"])["id"] == first["id"],
+      saved_sessions.load_all())
+upd = saved_sessions.get(first["id"])
+check("带 id 保存会更新内容", upd["doneCount"] == 2 and upd["remainingCount"] == 2, upd)
+check("没给名字时沿用原名", upd["name"] == "我的进度", upd["name"])
+renamed = saved_sessions.add(snap(done=3, remain=1), "改个名", first["id"])
+check("给了名字就改名", renamed["name"] == "改个名", renamed["name"])
+check("改完仍然只有一条", len(saved_sessions.load_all()) == 1, len(saved_sessions.load_all()))
+mixed = saved_sessions.add(snap(), "另存一份")
+check("不带 id 仍然新增", len(saved_sessions.load_all()) == 2, len(saved_sessions.load_all()))
+check("新存的那份排最前", saved_sessions.load_all()[0]["id"] == mixed["id"])
+
 # ---------- 6) 上限：超过 MAX_SESSIONS 删最旧的 ----------
 saved_sessions._write([])
 for i in range(saved_sessions.MAX_SESSIONS + 5):

@@ -78,6 +78,12 @@ const ctx = {
       })) };
     } else if (url === "/api/sessions/s1" && method === "DELETE") {
       data = { ok: true };
+    } else if (url.startsWith("/api/questions")) {
+      data = { ok: true, total: 1, items: [{
+        subject: "数据结构", index: 0, text: "题一", label: "单选题", type: "单选题",
+        options: [["A", "甲"], ["B", "乙"]], choice_type: "single", blankCount: null,
+        wholeString: false, flag_star: false, flag_cross: false, answerText: "A", explain: "",
+      }] };
     }
     return { ok: true, status: 200, json: async () => data };
   },
@@ -165,6 +171,36 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
   const historyAfter = vm.runInContext("JSON.stringify(state.practice.history.slice(0, 2))", ctx);
   check("已答题的作答记录按原顺序恢复",
     JSON.parse(historyAfter).map((h) => h.correct).join(",") === "true,false", historyAfter);
+
+  /* ---------- 7) 会话与「已保存的进度」联动 ---------- */
+  // 7.1 从快照恢复时继承 sessionId，之后退出会覆盖同一条
+  vm.runInContext("state.practice = null; state.practiceRestoreTried = true;", ctx);
+  await ctx.startPracticeSession(null, { progress: orderProg, sessionId: "sid-123", sessionName: "我的进度" });
+  check("从已保存进度恢复时记住 sessionId",
+    vm.runInContext("state.practice.sessionId", ctx) === "sid-123",
+    vm.runInContext("state.practice.sessionId", ctx));
+  check("同时记住名字", vm.runInContext("state.practice.sessionName", ctx) === "我的进度");
+  check("快照里也带上 sessionId（刷新续做能接上）",
+    JSON.parse(vm.runInContext("JSON.stringify(practiceSnapshot(state.practice))", ctx)).sessionId === "sid-123",
+    vm.runInContext("JSON.stringify(practiceSnapshot(state.practice))", ctx).slice(0, 120));
+
+  // 7.2 新开一局没有 sessionId
+  vm.runInContext("state.practice = null; state.practiceRestoreTried = true;", ctx);
+  await ctx.startPracticeSession({ scope: { type: "subject", name: "数据结构" }, mode: "all", wrong: false });
+  check("新开一局的 sessionId 为空", vm.runInContext("state.practice.sessionId", ctx) === "",
+    vm.runInContext("state.practice.sessionId", ctx));
+
+  // 7.3 源码级：退出自动存、做完自动删
+  const quitBody = src.slice(src.indexOf("async function autoSaveSession"),
+                             src.indexOf("async function saveSessionPrompt"));
+  check("退出时会调用自动保存", /autoSaveSession\(p\)/.test(quitBody) && /\/api\/sessions/.test(quitBody),
+    quitBody.slice(0, 200));
+  check("自动保存带上 id（覆盖同一条）", /id:\s*p\.sessionId/.test(quitBody), quitBody.slice(0, 400));
+  const finishBody = src.slice(src.indexOf("async function finishPractice"),
+                               src.indexOf("async function savePracticeReport"));
+  check("做完后删除对应的已保存进度",
+    /api\("DELETE",\s*`\/api\/sessions\//.test(finishBody), finishBody.slice(0, 400));
+  check("做完后仍会生成报告", /savePracticeReport/.test(finishBody), finishBody.slice(0, 300));
 
   console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
