@@ -139,6 +139,33 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
     { posConfirm, posRestore });
   check("确认文案提示会替换且不可找回", /替换|找不回/.test(fnBody), fnBody.slice(0, 120));
 
+  /* ---------- 6) 恢复后题目顺序与快照完全一致 ---------- */
+  const orderProg = {
+    subject: "数据结构", mode: "all", total: 6,
+    done: [
+      { subject: "数据结构", text: "题一", userAnswer: "A", correct: true, correctAnswer: "A" },
+      { subject: "数据结构", text: "题二", userAnswer: "B", correct: false, correctAnswer: "A" },
+    ],
+    remaining: [
+      { subject: "数据结构", text: "题三" },
+      { subject: "数据结构", text: "题四" },
+      { subject: "数据结构", text: "题五" },
+      { subject: "数据结构", text: "题六" },
+    ],
+  };
+  vm.runInContext("state.practice = null; state.practiceRestoreTried = true;", ctx);
+  await ctx.startPracticeSession(null, { progress: orderProg });
+  const poolOrder = JSON.parse(vm.runInContext(
+    "JSON.stringify((state.practice.pool || []).map(q => q && q.text))", ctx) || "[]");
+  check("恢复后顺序 = 快照里 done + remaining 的顺序",
+    JSON.stringify(poolOrder) === JSON.stringify(["题一", "题二", "题三", "题四", "题五", "题六"]),
+    poolOrder);
+  const posAfter = vm.runInContext("state.practice.pos", ctx);
+  check("续做位置接在已答题之后（第 3 题）", posAfter === 2, posAfter);
+  const historyAfter = vm.runInContext("JSON.stringify(state.practice.history.slice(0, 2))", ctx);
+  check("已答题的作答记录按原顺序恢复",
+    JSON.parse(historyAfter).map((h) => h.correct).join(",") === "true,false", historyAfter);
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();
