@@ -126,6 +126,19 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
   const snap = JSON.parse(saveSnap);
   check("快照带 subject/total/remaining", snap.subject === "数据结构" && snap.total === 20 && snap.remaining.length === 1, snap);
 
+  /* ---------- 5) 「继续」必须先确认再覆盖当前进度 ---------- */
+  const src = fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8");
+  const fnStart = src.indexOf("async function resumeSavedSession");
+  const fnEnd = src.indexOf("async function deleteSavedSession");
+  const fnBody = fnStart >= 0 && fnEnd > fnStart ? src.slice(fnStart, fnEnd) : "";
+  const posConfirm = fnBody.indexOf("confirmModal");
+  const posRestore = fnBody.indexOf("/restore");
+  check("找到 resumeSavedSession 函数体", fnBody.length > 0, fnBody.length);
+  check("确认弹窗在 restore 之前（点取消不会动当前进度）",
+    posConfirm >= 0 && posRestore >= 0 && posConfirm < posRestore,
+    { posConfirm, posRestore });
+  check("确认文案提示会替换且不可找回", /替换|找不回/.test(fnBody), fnBody.slice(0, 120));
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();

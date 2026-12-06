@@ -1435,15 +1435,17 @@ async function saveSessionPrompt(p) {
 
 /* 从已保存的进度恢复 */
 async function resumeSavedSession(id, name) {
+  // 先确认、再覆盖：确认前绝不能动当前进度
+  // （之前是先 restore 再确认，用户点「取消」时当前进度已经被替换掉了）
+  const ok = await confirmModal({
+    title: "继续这份进度",
+    message: `确定用「${esc(name || "已保存的进度")}」替换当前进度吗？<br>`
+      + `当前未完成的刷题进度会被这份快照替换，替换后找不回来——建议先点「保存进度」存一份再切。`,
+    okText: "替换并继续",
+  });
+  if (!ok) return;
   try {
     const res = await api("POST", `/api/sessions/${encodeURIComponent(id)}/restore`);
-    const ok = await confirmModal({
-      title: "继续这份进度",
-      message: `「${esc(name || "已保存的进度")}」已设为当前进度。<br>`
-        + `注意：如果当前有未完成的刷题，它会被这份进度替换（原来的实时进度不再保留）。`,
-      okText: "继续刷题",
-    });
-    if (!ok) { render(); return; }
     await startPracticeSession(null, { progress: res.progress });
   } catch (e) { /* api 已提示 */ }
 }

@@ -705,24 +705,45 @@ def handle_progress_clear():
     return {"ok": True}
 
 
+def _norm_question_text(s: str) -> str:
+    """比对用的归一化：空位标记统一、去空白。用于旧进度/旧快照在题干被整理后仍能找回"""
+    t = str(s or "")
+    t = re.sub(r"[（(]\s*[)）]|【\s*\d+\s*】|_{2,}", " ", t)
+    return re.sub(r"\s+", "", t)
+
+
 def handle_resolve(body):
-    """把 [{subject,text},...] 解析为题库中的序号，供「继续答题」使用"""
+    """把 [{subject,text},...] 解析为题库中的序号，供「继续答题」使用
+
+    先按题干精确匹配；匹配不到再按归一化文本匹配——这样题库里把 ____ 改成【1】
+    这类整理不会让之前的进度失效。
+    """
     bank_cache = {}
+    norm_cache = {}
     results = []
     for item in body.get("remaining") or []:
         subject = item.get("subject", "")
         text = item.get("text", "")
         if subject not in bank_cache:
             bank_cache[subject] = load_questions(subject)
+            idx = {}
+            for i, q in enumerate(bank_cache[subject]):
+                idx.setdefault(_norm_question_text(q.text), i)
+            norm_cache[subject] = idx
         qs = bank_cache[subject]
         found_q = next((q for q in qs if q.text == text), None)
+        if found_q is None:
+            hit = norm_cache[subject].get(_norm_question_text(text))
+            if hit is not None:
+                found_q = qs[hit]
         if found_q is not None:
+            real_index = qs.index(found_q)
             results.append({
                 "subject": subject,
                 "text": text,
-                "index": qs.index(found_q),
+                "index": real_index,
                 "found": True,
-                "question": _q_to_item(found_q, subject, qs.index(found_q)),
+                "question": _q_to_item(found_q, subject, real_index),
             })
         else:
             results.append({"subject": subject, "text": text, "index": -1, "found": False, "question": None})
