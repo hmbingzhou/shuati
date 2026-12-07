@@ -202,6 +202,18 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
     /api\("DELETE",\s*`\/api\/sessions\//.test(finishBody), finishBody.slice(0, 400));
   check("做完后仍会生成报告", /savePracticeReport/.test(finishBody), finishBody.slice(0, 300));
 
+  /* ---------- 8) 自动命名：科目|题目类型 ---------- */
+  const nameCases = [
+    [{ modeKey: "all", wrong: false, cfg: {} }, "数据结构", "数据结构|全部题目"],
+    [{ modeKey: "by_type_choice", wrong: false, cfg: {} }, "数据结构", "数据结构|选择题"],
+    [{ modeKey: "by_type_tf", wrong: false, cfg: {} }, "毛概", "毛概|判断题"],
+    [{ modeKey: "by_type_essay", wrong: false, cfg: {} }, "Java", "Java|简答/证明"],
+    [{ modeKey: "all", wrong: true, cfg: {} }, "计网", "计网|全部题目（错题复习）"],
+  ];
+  check("默认名字是「科目|题型」",
+    nameCases.every(([p, subj, want]) => ctx.defaultSessionName(p, { subject: subj }) === want),
+    nameCases.map(([p, subj]) => ctx.defaultSessionName(p, { subject: subj })));
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();

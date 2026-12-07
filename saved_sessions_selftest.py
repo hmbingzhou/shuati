@@ -96,6 +96,23 @@ check("文件损坏时返回空列表", saved_sessions.load_all() == [])
 saved_sessions.add(snap(), "修复后")
 check("损坏后还能继续保存", len(saved_sessions.load_all()) == 1)
 
+# ---------- 8) 自动命名格式：科目|题目类型 ----------
+check("全部题目", saved_sessions.default_name(
+    {"subject": "数据库原理", "type_label": None, "mode": "all"}) == "数据库原理|全部题目")
+check("按题型", saved_sessions.default_name(
+    {"subject": "数据结构", "type_label": "选择题", "mode": "by_type_choice"}) == "数据结构|选择题")
+check("判断题", saved_sessions.default_name(
+    {"subject": "毛概", "type_label": "判断题", "mode": "by_type_tf"}) == "毛概|判断题")
+check("简答证明的写法", saved_sessions.default_name(
+    {"subject": "Java", "type_label": "简答证明", "mode": "by_type_essay"}) == "Java|简答/证明")
+check("错题复习带后缀", saved_sessions.default_name(
+    {"subject": "计网", "type_label": None, "mode": "all_wrong"}) == "计网|全部题目（错题复习）")
+saved_sessions._write([])
+auto = saved_sessions.add(snap(type_label="填空题") if False else {
+    "subject": "操作系统", "type_label": "填空题", "mode": "by_type_fill",
+    "total": 4, "done": [], "remaining": [{"subject": "操作系统", "text": "t"}]})
+check("不带名字保存时用新格式命名", auto["name"] == "操作系统|填空题", auto["name"])
+
 shutil.rmtree(HOME, ignore_errors=True)
 print("\n" + ("保存进度自检全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)

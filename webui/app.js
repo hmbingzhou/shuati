@@ -1448,11 +1448,23 @@ async function quitPractice(p) {
 
 /* —— 手动保存进度快照（可以另存多份）—— */
 
+/* 自动命名：科目|题目类型，如「数据库原理|全部题目」「数据结构|选择题」 */
+function defaultSessionName(p, snap) {
+  const typeName = {
+    all: "全部题目", by_type_tf: "判断题", by_type_choice: "选择题",
+    by_type_fill: "填空题", by_type_essay: "简答/证明",
+  };
+  const subject = (snap && snap.subject) || "刷题";
+  const label = typeName[p.modeKey] || (p.cfg && p.cfg.typeLabel) || "全部题目";
+  const suffix = p.wrong ? "（错题复习）" : "";
+  return `${subject}|${label}${suffix}`;
+}
+
 async function saveSessionPrompt(p) {
   const snap = practiceSnapshot(p);
   if (!snap) { toast("题目都已答完，没有可保存的进度", "info"); return; }
   const doneCount = (snap.done || []).length;
-  const defaultName = p.sessionName || `${snap.subject || "刷题"} · 已完成 ${doneCount}/${snap.total}`;
+  const defaultName = p.sessionName || defaultSessionName(p, snap);
   const name = await promptModal({
     title: p.sessionId ? "更新这份进度" : "保存这次进度",
     label: "给这份进度起个名字（方便以后找回）",

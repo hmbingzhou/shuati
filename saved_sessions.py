@@ -66,6 +66,16 @@ def summary(item):
     }
 
 
+def default_name(progress: dict) -> str:
+    """自动命名的格式：科目|题目类型，如「数据库原理|全部题目」「数据结构|选择题」"""
+    subject = str(progress.get("subject") or "未命名")
+    label = progress.get("type_label") or "全部题目"
+    label = {"简答证明": "简答/证明", "简答题": "简答题"}.get(label, label)
+    mode = str(progress.get("mode") or "")
+    suffix = "（错题复习）" if mode.endswith("wrong") else ""
+    return f"{subject}|{label}{suffix}"[:60]
+
+
 def add(progress: dict, name: str = "", sid: str = ""):
     """把进度快照存一份，返回摘要
 
@@ -106,7 +116,7 @@ def add(progress: dict, name: str = "", sid: str = ""):
             return summary(it)
 
     if not name:
-        name = f"{subject} · 已完成 {done_count}/{total}"
+        name = default_name(progress)
     item = {
         "id": f"{stamp}_{uuid.uuid4().hex[:6]}",
         "name": name,
