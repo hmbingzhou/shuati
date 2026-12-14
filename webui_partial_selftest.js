@@ -135,5 +135,30 @@ function mkP() {
   check("简答回看也显示解析", html.includes("答题要点：三点"), html);
 }
 
+/* ---------- 正确率扇形图 ---------- */
+{
+  const pie = (ok, no) => ctx.accuracyPieHtml({ stats: { correct: ok, wrong: no } });
+  const pctOf = (h) => (h.match(/acc-txt[^>]*>([^<]*)</) || [])[1];
+  const dashOf = (h) => (h.match(/acc-ok[^>]*stroke-dasharray="([^"]*)"/) || [])[1];
+
+  const empty = pie(0, 0);
+  check("还没作答时显示占位而不是 0%", empty.includes("acc-pie") && pctOf(empty) === "—", pctOf(empty));
+  check("还没作答时只有底环", !empty.includes("acc-ok") && !empty.includes("acc-no"), empty);
+
+  const three = pie(3, 1);
+  check("3 对 1 错显示 75%", pctOf(three) === "75%", pctOf(three));
+  check("绿弧长度按比例（75%）", dashOf(three) === "75 25", dashOf(three));
+  check("有 tooltip 说明正确率和样本数", /正确率 75%/.test(three) && /答对 3/.test(three), three.slice(0, 120));
+
+  check("全对显示 100%", pctOf(pie(5, 0)) === "100%", pctOf(pie(5, 0)));
+  check("全错显示 0%", pctOf(pie(0, 4)) === "0%", pctOf(pie(0, 4)));
+
+  // 页面里要真的放在「答对/答错」右边
+  const src = require("fs").readFileSync(require("path").join(__dirname, "webui", "app.js"), "utf8");
+  const barIdx = src.indexOf('class="session-stats"');
+  const pieIdx = src.indexOf("${accuracyPieHtml(p)}", barIdx);
+  check("扇形图放在统计对错的右侧", barIdx > 0 && pieIdx > barIdx, { barIdx, pieIdx });
+}
+
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
 process.exit(fails ? 1 : 0);

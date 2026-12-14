@@ -992,6 +992,7 @@ function renderPracticeQuestion(view, p) {
         <span>答对 <span class="ok">${p.stats.correct}</span></span>
         <span>答错 <span class="no">${p.stats.wrong}</span></span>
       </div>
+      ${accuracyPieHtml(p)}
     </div>
     <div class="card q-card">
       <div class="q-head">
@@ -1067,6 +1068,35 @@ function stemImagesHtml(images) {
   if (!Array.isArray(images) || !images.length) return "";
   return `<div class="stem-imgs">${images.map((n) =>
     `<img class="stem-img" src="pictures/${encodeURI(n)}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div>`;
+}
+
+/* 正确率扇形图（SVG 环形）：放在「答对/答错」右边 */
+function accuracyPieHtml(p) {
+  const ok = Math.max(0, (p && p.stats && p.stats.correct) || 0);
+  const no = Math.max(0, (p && p.stats && p.stats.wrong) || 0);
+  const total = ok + no;
+  if (!total) {
+    return `<div class="acc-pie" title="还没有作答记录">
+      <svg viewBox="0 0 36 36" class="acc-ring" aria-hidden="true">
+        <circle class="acc-track" cx="18" cy="18" r="15.5" pathLength="100"></circle>
+      </svg>
+      <span class="acc-txt muted">—</span>
+    </div>`;
+  }
+  const rate = Math.round((ok / total) * 1000) / 10;      // 保留一位小数
+  const okLen = Math.max(0, Math.min(100, (ok / total) * 100));
+  const noLen = Math.max(0, Math.min(100, 100 - okLen));
+  return `<div class="acc-pie" title="正确率 ${rate}%（答对 ${ok} / 已答 ${total}）">
+    <svg viewBox="0 0 36 36" class="acc-ring" aria-hidden="true">
+      <circle class="acc-track" cx="18" cy="18" r="15.5" pathLength="100"></circle>
+      <circle class="acc-ok" cx="18" cy="18" r="15.5" pathLength="100"
+              stroke-dasharray="${okLen} ${100 - okLen}"></circle>
+      <circle class="acc-no" cx="18" cy="18" r="15.5" pathLength="100"
+              stroke-dasharray="${noLen} ${100 - noLen}"
+              stroke-dashoffset="${-okLen}"></circle>
+    </svg>
+    <span class="acc-txt">${Math.round(rate)}%</span>
+  </div>`;
 }
 
 function questionBodyHtml(q) {
