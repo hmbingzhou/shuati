@@ -160,5 +160,42 @@ function mkP() {
   check("扇形图放在统计对错的右侧", barIdx > 0 && pieIdx > barIdx, { barIdx, pieIdx });
 }
 
+/* ---------- 刷题进度条（在「第 X / Y 题」下方） ---------- */
+{
+  const barHtml = (o) => ctx.sessionProgressBarHtml(Object.assign({
+    totalBase: o.total || 100, doneBefore: 0, pos: 0, answered: false,
+    stats: { correct: o.ok || 0, wrong: o.no || 0 },
+  }, o));
+  const widths = (h) => [...h.matchAll(/class="spb-seg (spb-\w+)" style="width:([\d.]+)%"/g)]
+    .map((m) => [m[1], Number(m[2])]);
+  const titleOf = (h) => (h.match(/title="([^"]*)"/) || [])[1];
+
+  const empty = barHtml({ total: 740, pos: 0, ok: 0, no: 0 });
+  check("没作答时进度条全空", widths(empty).every(([, w]) => w === 0), widths(empty));
+  check("还没作答也有 tooltip 说明", /已答 0 \/ 740（0%）/.test(titleOf(empty)), titleOf(empty));
+
+  const mid = barHtml({ total: 740, pos: 282, ok: 189, no: 93 });
+  const segs = widths(mid);
+  const okPct = segs.find(([k]) => k === "spb-ok")[1];
+  const noPct = segs.find(([k]) => k === "spb-no")[1];
+  check("进度条按 对/错 分段（25.54% / 12.57%）",
+    Math.abs(okPct - (189 / 740) * 100) < 0.01 && Math.abs(noPct - (93 / 740) * 100) < 0.01,
+    segs);
+  check("进度条 tooltip 带已答数和百分比",
+    /已答 282 \/ 740（38.1%）/.test(titleOf(mid)) && /答对 189/.test(titleOf(mid)), titleOf(mid));
+  check("三段宽度合计不超过 100%", widths(mid).reduce((a, [, w]) => a + w, 0) <= 100.01, widths(mid));
+
+  // 简答这类没有对错的已答题，计入「其它」段而不是丢掉
+  const other = barHtml({ total: 10, doneBefore: 0, pos: 3, answered: false, ok: 1, no: 0 });
+  const otherSeg = widths(other).find(([k]) => k === "spb-other")[1];
+  check("已答但没有对错的题进「其它」段", otherSeg === 20, widths(other));
+
+  const srcPie = require("fs").readFileSync(require("path").join(__dirname, "webui", "app.js"), "utf8");
+  const lblIdx = srcPie.indexOf('class="progress-lbl"');
+  const spbIdx = srcPie.indexOf("${sessionProgressBarHtml(p)}", lblIdx);
+  check("进度条放在「第 X / Y 题」下面", lblIdx > 0 && spbIdx > lblIdx, { lblIdx, spbIdx });
+  check("进度条整条包在 progress-wrap 里", srcPie.indexOf("</div>", spbIdx) > spbIdx);
+}
+
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
 process.exit(fails ? 1 : 0);

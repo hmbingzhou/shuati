@@ -987,6 +987,7 @@ function renderPracticeQuestion(view, p) {
       <div class="progress-wrap">
         <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
         <div class="progress-lbl">第 ${idx} / ${p.totalBase} 题</div>
+        ${sessionProgressBarHtml(p)}
       </div>
       <div class="session-stats">
         <span>答对 <span class="ok">${p.stats.correct}</span></span>
@@ -1096,6 +1097,24 @@ function accuracyPieHtml(p) {
               stroke-dashoffset="${-okLen}"></circle>
     </svg>
     <span class="acc-txt">${Math.round(rate)}%</span>
+  </div>`;
+}
+
+/* 刷题进度条（在「第 X / Y 题」下面）：
+   已答部分按 对/错/其它 分段着色，剩余部分留底色 */
+function sessionProgressBarHtml(p) {
+  const total = Math.max(1, (p && p.totalBase) || 1);
+  const ok = Math.max(0, (p && p.stats && p.stats.correct) || 0);
+  const no = Math.max(0, (p && p.stats && p.stats.wrong) || 0);
+  const answered = Math.min(total,
+    Math.max(ok + no, (p.doneBefore || 0) + (p.pos || 0) + (p.answered ? 1 : 0)));
+  const other = Math.max(0, answered - ok - no);      // 简答/证明这类没有对错的
+  const pct = (n) => (n / total) * 100;
+  const donePct = Math.round((answered / total) * 1000) / 10;
+  return `<div class="spb" title="已答 ${answered} / ${total}（${donePct}%）· 答对 ${ok} · 答错 ${no}">
+    <div class="spb-seg spb-ok" style="width:${pct(ok)}%"></div>
+    <div class="spb-seg spb-no" style="width:${pct(no)}%"></div>
+    <div class="spb-seg spb-other" style="width:${pct(other)}%"></div>
   </div>`;
 }
 
