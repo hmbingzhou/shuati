@@ -175,15 +175,15 @@ body {
 .practice-bar .progress-wrap { flex: 1; min-width: 200px; }
 .progress-wrap { display: flex; flex-direction: column; }
 .progress-row { display: flex; align-items: center; gap: 8px; }
-.progress-view { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.progress-view { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
 .progress-track {
-  height: 9px; width: 190px; max-width: 100%; background: #e6eaf3; border-radius: 999px; overflow: hidden;
+  flex: 1; min-width: 80px; height: 9px; background: #e6eaf3; border-radius: 999px; overflow: hidden;
 }
 .progress-fill {
   height: 100%; background: linear-gradient(90deg, var(--primary), #7c93ff);
   border-radius: 999px; transition: width .25s;
 }
-.progress-pct { font-size: 13px; font-weight: 800; color: var(--primary); min-width: 38px; }
+.progress-pct { font-size: 13px; font-weight: 800; color: var(--primary); min-width: 38px; text-align: right; }
 .progress-toggle {
   border: 1px solid var(--line); background: #fff; color: var(--text-soft);
   border-radius: 8px; padding: 2px 8px; font-size: 12px; cursor: pointer; line-height: 1.6;
@@ -194,7 +194,7 @@ body {
 /* 100 格正确率分布 */
 .progress-grid {
   display: grid; grid-template-columns: repeat(50, 1fr); gap: 1px;
-  width: 190px; height: 12px; padding: 2px 0;
+  flex: 1; min-width: 80px; height: 12px; padding: 2px 0;
 }
 .pg-cell { display: block; border-radius: 1px; background: #e6eaf3; }
 .pg-none { background: #e6eaf3; }

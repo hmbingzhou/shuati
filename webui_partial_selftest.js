@@ -225,6 +225,14 @@ function mkP() {
     /progressStyle === "grid"[\s\S]{0,80}"bar"/.test(srcNow), "缺少切换逻辑");
   check("切换后保存设置", /saveSettings\(\)/.test(srcNow.slice(srcNow.indexOf("progressToggle"))), "未保存");
   check("progressStyle 有默认值", /progressStyle:\s*"bar"/.test(srcNow), "缺默认值");
+
+  // 进度条要占满原来的宽度（不再固定 190px）
+  const cssNow = require("fs").readFileSync(require("path").join(__dirname, "webui", "style.css"), "utf8");
+  const trackCss = (cssNow.match(/\.progress-track\s*\{[^}]*\}/) || [""])[0];
+  check("进度条用 flex 占满宽度", /flex:\s*1/.test(trackCss), trackCss);
+  check("进度条不再写死 190px", !/width:\s*190px/.test(trackCss), trackCss);
+  const gridCss = (cssNow.match(/\.progress-grid\s*\{[^}]*\}/) || [""])[0];
+  check("100 格网格同样占满宽度", /flex:\s*1/.test(gridCss) && !/width:\s*190px/.test(gridCss), gridCss);
 }
 
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
