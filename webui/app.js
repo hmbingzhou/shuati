@@ -227,13 +227,13 @@ const state = {
   libFilter: { subject: "全部科目", keyword: "", type: "全部", flags: "", page: 1 },
   wrongFilter: { subject: "全部科目", type: "全部" },
   importFlow: null,
-  settings: { choiceAutoSubmit: false },
+  settings: { choiceAutoSubmit: false, progressStyle: "bar" },
 };
 
 /* ---------------- 设置（localStorage） ---------------- */
 
 function defaultSettings() {
-  return { choiceAutoSubmit: false };
+  return { choiceAutoSubmit: false, progressStyle: "bar" };   // bar=短进度条+百分比 / grid=100格正确率
 }
 
 function loadSettings() {
@@ -971,7 +971,6 @@ function renderPracticeQuestion(view, p) {
   const isReview = cur < p.pos;   // 回看已作答的题（只读）
   const q = p.pool[cur];
   const idx = p.doneBefore + cur + 1;
-  const percent = Math.round(((p.doneBefore + cur) / Math.max(1, p.totalBase)) * 100);
   const scopeName = p.cfg.scope.type === "all" ? "全部科目混合" : (p.cfg.scope.name || "");
 
   let modeTxt = p.wrong ? "错题复习" : "刷题";
@@ -985,9 +984,11 @@ function renderPracticeQuestion(view, p) {
       <span class="badge badge-plain">${esc(modeTxt)}</span>
       <span class="small muted">${esc(scopeName)}</span>
       <div class="progress-wrap">
-        <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+        <div class="progress-row">
+          <div class="progress-view">${progressViewHtml(p)}</div>
+          <button class="progress-toggle" id="progress-toggle" title="切换进度条显示方式">⇄</button>
+        </div>
         <div class="progress-lbl">第 ${idx} / ${p.totalBase} 题</div>
-        ${sessionProgressBarHtml(p)}
       </div>
       <div class="session-stats">
         <span>答对 <span class="ok">${p.stats.correct}</span></span>
@@ -1021,6 +1022,13 @@ function renderPracticeQuestion(view, p) {
 
   const saveBtn = $("#save-progress-btn", view);
   if (saveBtn) saveBtn.addEventListener("click", () => saveSessionPrompt(p));
+
+  const progressToggle = $("#progress-toggle", view);
+  if (progressToggle) progressToggle.addEventListener("click", () => {
+    state.settings.progressStyle = (state.settings.progressStyle === "grid") ? "bar" : "grid";
+    saveSettings();
+    renderPracticeQuestion(view, p);
+  });
 
   if (isReview) {
     // 只读回看已答题目
@@ -1100,22 +1108,61 @@ function accuracyPieHtml(p) {
   </div>`;
 }
 
-/* 刷题进度条（在「第 X / Y 题」下面）：
-   已答部分按 对/错/其它 分段着色，剩余部分留底色 */
-function sessionProgressBarHtml(p) {
+/* 进度显示（两种样式，用 ⇄ 按钮切换）
+   bar  ：缩短的进度条 + 百分比
+   grid ：100 格，每格代表 1% 的题量，按该段的正确率着色
+          绿 ≥80% / 黄 ≥60% / 橙 ≥40% / 红 <40%；未答的格子是灰的 */
+function progressStats(p) {
   const total = Math.max(1, (p && p.totalBase) || 1);
   const ok = Math.max(0, (p && p.stats && p.stats.correct) || 0);
   const no = Math.max(0, (p && p.stats && p.stats.wrong) || 0);
   const answered = Math.min(total,
     Math.max(ok + no, (p.doneBefore || 0) + (p.pos || 0) + (p.answered ? 1 : 0)));
-  const other = Math.max(0, answered - ok - no);      // 简答/证明这类没有对错的
-  const pct = (n) => (n / total) * 100;
-  const donePct = Math.round((answered / total) * 1000) / 10;
-  return `<div class="spb" title="已答 ${answered} / ${total}（${donePct}%）· 答对 ${ok} · 答错 ${no}">
-    <div class="spb-seg spb-ok" style="width:${pct(ok)}%"></div>
-    <div class="spb-seg spb-no" style="width:${pct(no)}%"></div>
-    <div class="spb-seg spb-other" style="width:${pct(other)}%"></div>
-  </div>`;
+  return { total, ok, no, answered, pct: Math.round((answered / total) * 1000) / 10 };
+}
+
+function progressGridHtml(p) {
+  const N = Math.max(1, (p.pool && p.pool.length) || (p.totalBase || 1));
+  const hist = p.history || [];
+  const cells = [];
+  for (let c = 0; c < 100; c++) cells.push({ answered: 0, graded: 0, correct: 0 });
+  const from = (p.doneBefore || 0);
+  for (let i = 0; i < N; i++) {
+    const h = hist[i];
+    if (!h) continue;
+    const cell = cells[Math.min(99, Math.floor((i * 100) / N))];
+    cell.answered += 1;
+    if (h.correct === true) { cell.graded += 1; cell.correct += 1; }
+    else if (h.correct === false) { cell.graded += 1; }
+  }
+  const html = cells.map((c, idx) => {
+    let cls = "pg-none";
+    let tip = `${idx}% ～ ${idx + 1}%：还没做`;
+    if (c.answered > 0) {
+      if (!c.graded) {
+        cls = "pg-other";
+        tip = `${idx}% ～ ${idx + 1}%：已答 ${c.answered}（无对错）`;
+      } else {
+        const rate = c.correct / c.graded;
+        cls = rate >= 0.8 ? "pg-g80" : rate >= 0.6 ? "pg-g60" : rate >= 0.4 ? "pg-g40" : "pg-g0";
+        tip = `${idx}% ～ ${idx + 1}%：答对 ${c.correct} / ${c.graded}（${Math.round(rate * 100)}%）`;
+      }
+    }
+    return `<i class="pg-cell ${cls}" title="${tip}"></i>`;
+  }).join("");
+  return `<div class="progress-grid">${html}</div>`;
+}
+
+function progressViewHtml(p) {
+  const st = progressStats(p);
+  const style = (state.settings && state.settings.progressStyle) || "bar";
+  const pctText = `<span class="progress-pct">${Math.round(st.pct)}%</span>`;
+  if (style === "grid") {
+    return `${progressGridHtml(p)}${pctText}`;
+  }
+  return `<div class="progress-track" title="已答 ${st.answered} / ${st.total}（${st.pct}%）">
+      <div class="progress-fill" style="width:${st.pct}%"></div>
+    </div>${pctText}`;
 }
 
 function questionBodyHtml(q) {

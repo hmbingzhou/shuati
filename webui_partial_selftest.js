@@ -160,41 +160,71 @@ function mkP() {
   check("扇形图放在统计对错的右侧", barIdx > 0 && pieIdx > barIdx, { barIdx, pieIdx });
 }
 
-/* ---------- 刷题进度条（在「第 X / Y 题」下方） ---------- */
+/* ---------- 进度显示：短进度条+百分比 / 100 格正确率 ---------- */
 {
-  const barHtml = (o) => ctx.sessionProgressBarHtml(Object.assign({
-    totalBase: o.total || 100, doneBefore: 0, pos: 0, answered: false,
-    stats: { correct: o.ok || 0, wrong: o.no || 0 },
-  }, o));
-  const widths = (h) => [...h.matchAll(/class="spb-seg (spb-\w+)" style="width:([\d.]+)%"/g)]
-    .map((m) => [m[1], Number(m[2])]);
-  const titleOf = (h) => (h.match(/title="([^"]*)"/) || [])[1];
+  const pctOf = (h) => (h.match(/class="progress-pct">([^<]*)</) || [])[1];
+  const mkP = (o) => Object.assign({
+    totalBase: 740, doneBefore: 0, pos: 0, answered: false,
+    stats: { correct: 0, wrong: 0 },
+  }, o);
 
-  const empty = barHtml({ total: 740, pos: 0, ok: 0, no: 0 });
-  check("没作答时进度条全空", widths(empty).every(([, w]) => w === 0), widths(empty));
-  check("还没作答也有 tooltip 说明", /已答 0 \/ 740（0%）/.test(titleOf(empty)), titleOf(empty));
+  /* --- 样式一：截短的进度条 + 百分比 --- */
+  vm.runInContext('state.settings.progressStyle = "bar"', ctx);
+  const bar = ctx.progressViewHtml(mkP({ pos: 282, stats: { correct: 189, wrong: 93 } }));
+  check("样式一有进度条", bar.includes("progress-track") && bar.includes("progress-fill"), bar.slice(0, 120));
+  check("进度条后面跟着百分比", pctOf(bar) === "38%", pctOf(bar));
+  check("进度条宽度按已答比例", /width:38\.1%/.test(bar), (bar.match(/width:[\d.]+%/) || [])[0]);
+  check("样式一不再有旧的彩色分段条", !bar.includes("spb-"), bar.slice(0, 120));
+  const barEmpty = ctx.progressViewHtml(mkP({}));
+  check("没作答时百分比是 0% 且条是空的", pctOf(barEmpty) === "0%" && /width:0%/.test(barEmpty), barEmpty);
 
-  const mid = barHtml({ total: 740, pos: 282, ok: 189, no: 93 });
-  const segs = widths(mid);
-  const okPct = segs.find(([k]) => k === "spb-ok")[1];
-  const noPct = segs.find(([k]) => k === "spb-no")[1];
-  check("进度条按 对/错 分段（25.54% / 12.57%）",
-    Math.abs(okPct - (189 / 740) * 100) < 0.01 && Math.abs(noPct - (93 / 740) * 100) < 0.01,
-    segs);
-  check("进度条 tooltip 带已答数和百分比",
-    /已答 282 \/ 740（38.1%）/.test(titleOf(mid)) && /答对 189/.test(titleOf(mid)), titleOf(mid));
-  check("三段宽度合计不超过 100%", widths(mid).reduce((a, [, w]) => a + w, 0) <= 100.01, widths(mid));
+  /* --- 样式二：100 格正确率 --- */
+  vm.runInContext('state.settings.progressStyle = "grid"', ctx);
+  const runGrid = (n, maker) => {
+    const pool = Array.from({ length: n }, (_, i) => ({ text: "q" + i }));
+    const history = pool.map((_, i) => maker(i, n));
+    ctx.__gp = { totalBase: n, pool, history, doneBefore: 0, pos: n,
+      stats: { correct: 0, wrong: 0 } };
+    const h = ctx.progressGridHtml(ctx.__gp);
+    const cells = [...h.matchAll(/class="pg-cell (pg-[a-z0-9]+)"/g)].map((m) => m[1]);
+    const count = {};
+    cells.forEach((c) => { count[c] = (count[c] || 0) + 1; });
+    return { html: h, cells, count };
+  };
 
-  // 简答这类没有对错的已答题，计入「其它」段而不是丢掉
-  const other = barHtml({ total: 10, doneBefore: 0, pos: 3, answered: false, ok: 1, no: 0 });
-  const otherSeg = widths(other).find(([k]) => k === "spb-other")[1];
-  check("已答但没有对错的题进「其它」段", otherSeg === 20, widths(other));
+  const g1 = runGrid(100, (i) => ({ correct: i < 80 }));
+  check("网格固定 100 格", g1.cells.length === 100, g1.cells.length);
+  check("前 80 题全对 → 80 格绿色", g1.count["pg-g80"] === 80, g1.count);
+  check("后 20 题全错 → 20 格红色", g1.count["pg-g0"] === 20, g1.count);
+  const g2 = runGrid(100, () => null);
+  check("没作答的格子是灰的", g2.count["pg-none"] === 100, g2.count);
+  const g3 = runGrid(30, () => null);
+  check("题数不足 100 时空白格更多（仍固定 100 格）",
+    g3.cells.length === 100 && g3.count["pg-none"] === 100, g3.count);
 
-  const srcPie = require("fs").readFileSync(require("path").join(__dirname, "webui", "app.js"), "utf8");
-  const lblIdx = srcPie.indexOf('class="progress-lbl"');
-  const spbIdx = srcPie.indexOf("${sessionProgressBarHtml(p)}", lblIdx);
-  check("进度条放在「第 X / Y 题」下面", lblIdx > 0 && spbIdx > lblIdx, { lblIdx, spbIdx });
-  check("进度条整条包在 progress-wrap 里", srcPie.indexOf("</div>", spbIdx) > spbIdx);
+  // 每格 10 题，验证四个阈值档
+  const g4 = runGrid(1000, (i) => {
+    const c = Math.floor(i / 10);
+    const correctInCell = c < 10 ? 10 : c < 20 ? 8 : c < 30 ? 7 : c < 40 ? 5 : 2;
+    return { correct: (i % 10) < correctInCell };
+  });
+  check("≥80% 是绿", g4.count["pg-g80"] === 20 && g4.cells[20] === "pg-g60", [g4.count, g4.cells.slice(18, 22)]);
+  check("60%~80% 是黄", g4.count["pg-g60"] === 10, g4.count);
+  check("40%~60% 是橙", g4.count["pg-g40"] === 10, g4.count);
+  check("<40% 是红", g4.count["pg-g0"] === 60, g4.count);
+  check("每格有 tooltip 显示该段正确率", /答对 8 \/ 10（80%）/.test(g4.html), g4.html.slice(0, 200));
+
+  // 简答题（correct 是 null）单独一种颜色，不算进正确率
+  const g5 = runGrid(100, (i) => (i < 10 ? { correct: null } : null));
+  check("已答但无对错的格子单独着色", g5.count["pg-other"] === 10 && g5.count["pg-none"] === 90, g5.count);
+
+  // 切换按钮存在，且切换逻辑会写入 settings
+  const srcNow = require("fs").readFileSync(require("path").join(__dirname, "webui", "app.js"), "utf8");
+  check("练习页有切换按钮", srcNow.includes('id="progress-toggle"'), "缺少 progress-toggle");
+  check("切换按钮在两种样式间切换",
+    /progressStyle === "grid"[\s\S]{0,80}"bar"/.test(srcNow), "缺少切换逻辑");
+  check("切换后保存设置", /saveSettings\(\)/.test(srcNow.slice(srcNow.indexOf("progressToggle"))), "未保存");
+  check("progressStyle 有默认值", /progressStyle:\s*"bar"/.test(srcNow), "缺默认值");
 }
 
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));

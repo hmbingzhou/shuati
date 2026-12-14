@@ -173,25 +173,36 @@ body {
 /* ---------- 练习界面 ---------- */
 .practice-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
 .practice-bar .progress-wrap { flex: 1; min-width: 200px; }
+.progress-wrap { display: flex; flex-direction: column; }
+.progress-row { display: flex; align-items: center; gap: 8px; }
+.progress-view { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .progress-track {
-  height: 9px; background: #e6eaf3; border-radius: 999px; overflow: hidden;
+  height: 9px; width: 190px; max-width: 100%; background: #e6eaf3; border-radius: 999px; overflow: hidden;
 }
 .progress-fill {
   height: 100%; background: linear-gradient(90deg, var(--primary), #7c93ff);
   border-radius: 999px; transition: width .25s;
 }
+.progress-pct { font-size: 13px; font-weight: 800; color: var(--primary); min-width: 38px; }
+.progress-toggle {
+  border: 1px solid var(--line); background: #fff; color: var(--text-soft);
+  border-radius: 8px; padding: 2px 8px; font-size: 12px; cursor: pointer; line-height: 1.6;
+}
+.progress-toggle:hover { color: var(--primary); border-color: #c7d2fe; background: #f8faff; }
 .progress-lbl { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; }
 
-/* 刷题进度条：在「第 X / Y 题」下方，按对/错分段着色 */
-.spb {
-  display: flex; width: 100%; height: 7px; margin-top: 6px;
-  background: #e6eaf3; border-radius: 999px; overflow: hidden;
+/* 100 格正确率分布 */
+.progress-grid {
+  display: grid; grid-template-columns: repeat(50, 1fr); gap: 1px;
+  width: 190px; height: 12px; padding: 2px 0;
 }
-.spb-seg { height: 100%; transition: width .25s; }
-.spb-ok { background: var(--green); }
-.spb-no { background: var(--red); }
-.spb-other { background: #94a3b8; }
-.progress-wrap { display: flex; flex-direction: column; }
+.pg-cell { display: block; border-radius: 1px; background: #e6eaf3; }
+.pg-none { background: #e6eaf3; }
+.pg-other { background: #94a3b8; }
+.pg-g80 { background: var(--green); }
+.pg-g60 { background: #eab308; }
+.pg-g40 { background: #f97316; }
+.pg-g0 { background: var(--red); }
 
 .q-card { padding: 24px 26px; }
 .q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
