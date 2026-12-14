@@ -233,6 +233,8 @@ function mkP() {
   check("进度条不再写死 190px", !/width:\s*190px/.test(trackCss), trackCss);
   const gridCss = (cssNow.match(/\.progress-grid\s*\{[^}]*\}/) || [""])[0];
   check("100 格网格同样占满宽度", /flex:\s*1/.test(gridCss) && !/width:\s*190px/.test(gridCss), gridCss);
+  check("进度条加粗到 18px（原来 9px 的 2 倍）", /height:\s*18px/.test(trackCss), trackCss);
+  check("100 格网格高度跟着加粗", /height:\s*18px/.test(gridCss), gridCss);
 }
 
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
