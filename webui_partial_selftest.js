@@ -233,8 +233,9 @@ function mkP() {
   check("进度条不再写死 190px", !/width:\s*190px/.test(trackCss), trackCss);
   const gridCss = (cssNow.match(/\.progress-grid\s*\{[^}]*\}/) || [""])[0];
   check("100 格网格用 grid 布局", /display:\s*grid/.test(gridCss), gridCss);
-  check("小格模式长度是进度条的一半", /flex:\s*0 0 50%/.test(gridCss), gridCss);
-  check("100 格一行放下（100 列）", /grid-template-columns:\s*repeat\(100,/.test(gridCss), gridCss);
+  check("小格模式总长度和进度条一致（占满）", /flex:\s*1/.test(gridCss), gridCss);
+  check("100 格一行放下（100 列，每格是原来的一半宽）",
+    /grid-template-columns:\s*repeat\(100,/.test(gridCss), gridCss);
   check("进度条高度改回 9px", /height:\s*9px/.test(trackCss) && !/height:\s*18px/.test(trackCss), trackCss);
   check("100 格网格高度同样是 9px", /height:\s*9px/.test(gridCss), gridCss);
 }
