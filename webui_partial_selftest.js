@@ -232,9 +232,11 @@ function mkP() {
   check("进度条用 flex 占满宽度", /flex:\s*1/.test(trackCss), trackCss);
   check("进度条不再写死 190px", !/width:\s*190px/.test(trackCss), trackCss);
   const gridCss = (cssNow.match(/\.progress-grid\s*\{[^}]*\}/) || [""])[0];
-  check("100 格网格同样占满宽度", /flex:\s*1/.test(gridCss) && !/width:\s*190px/.test(gridCss), gridCss);
-  check("进度条加粗到 18px（原来 9px 的 2 倍）", /height:\s*18px/.test(trackCss), trackCss);
-  check("100 格网格高度跟着加粗", /height:\s*18px/.test(gridCss), gridCss);
+  check("100 格网格用 grid 布局", /display:\s*grid/.test(gridCss), gridCss);
+  check("小格模式长度是进度条的一半", /flex:\s*0 0 50%/.test(gridCss), gridCss);
+  check("100 格一行放下（100 列）", /grid-template-columns:\s*repeat\(100,/.test(gridCss), gridCss);
+  check("进度条高度改回 9px", /height:\s*9px/.test(trackCss) && !/height:\s*18px/.test(trackCss), trackCss);
+  check("100 格网格高度同样是 9px", /height:\s*9px/.test(gridCss), gridCss);
 }
 
 console.log("\n" + (fails ? `失败 ${fails} 项` : "部分分展示回归全部通过 ✔"));
