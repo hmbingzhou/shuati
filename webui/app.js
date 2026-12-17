@@ -1248,9 +1248,11 @@ function buildAnswerArea(view, p, q) {
 
   if (q.type === "填空题") {
     if (q.wholeString) {
-      // 整串模式：一次输入完整答案（旧数据/代码输出题）
-      area.innerHTML = `<input class="answer-input" id="fill-input" placeholder="请输入完整答案后回车提交" autocomplete="off">
-        <button class="btn btn-primary" id="text-submit">提交答案</button>`;
+      // 整串模式：一次输入完整答案（旧数据/代码输出题），支持多行
+      area.innerHTML = `<textarea class="answer-input" id="fill-input" rows="2"
+          placeholder="请输入完整答案（可换行，Ctrl+Enter 提交）" autocomplete="off"
+          style="width:100%;resize:vertical;min-height:60px"></textarea>
+        <button class="btn btn-primary" id="text-submit" style="margin-top:8px">提交答案</button>`;
       const input = $("#fill-input", area);
       const submit = $("#text-submit", area);
       const doSubmit = () => {
@@ -1259,7 +1261,9 @@ function buildAnswerArea(view, p, q) {
         submitAuto(v);
       };
       submit.addEventListener("click", doSubmit);
-      input.addEventListener("keydown", (e) => { if (e.key === "Enter") doSubmit(); });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doSubmit(); }
+      });
     } else {
       // blankCount 由接口给出；万一缺失（旧进度/旧数据）就按题干【N】标记数兜底，避免只出一个空
       const n = q.blankCount || countBlanks(q.text) || 1;
@@ -1284,8 +1288,11 @@ function buildAnswerArea(view, p, q) {
   }
 
   if (q.type === "计算题") {
-    area.innerHTML = `<input class="answer-input" id="fill-input" placeholder="请输入计算结果后回车提交" autocomplete="off">
-      <button class="btn btn-primary" id="text-submit">提交答案</button>`;
+    // 计算结果 / 代码输出都可能不止一行
+    area.innerHTML = `<textarea class="answer-input" id="fill-input" rows="2"
+        placeholder="请输入计算结果（可换行，Ctrl+Enter 提交）" autocomplete="off"
+        style="width:100%;resize:vertical;min-height:60px"></textarea>
+      <button class="btn btn-primary" id="text-submit" style="margin-top:8px">提交答案</button>`;
     const input = $("#fill-input", area);
     const submit = $("#text-submit", area);
     const doSubmit = () => {
@@ -1294,7 +1301,9 @@ function buildAnswerArea(view, p, q) {
       submitAuto(v);
     };
     submit.addEventListener("click", doSubmit);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") doSubmit(); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doSubmit(); }
+    });
     return;
   }
 
@@ -2474,7 +2483,7 @@ function dupDetailHtml(it, tag) {
     <div style="margin-bottom:6px"><span class="badge badge-${esc(it.label)}">${esc(it.label)}</span> ${tag}#${it.index + 1}</div>
     <div class="q-text" style="font-size:14.5px">${questionBodyHtml(it)}</div>
     ${optsHtml}
-    <div class="small" style="margin-top:4px">答案：<b>${esc(ansShow(it, it.answer))}</b></div>`;
+    <div class="small" style="margin-top:4px;white-space:pre-wrap">答案：<b>${esc(ansShow(it, it.answer))}</b></div>`;
 }
 
 async function openDuplicates(subject, threshold = 60) {
@@ -2654,7 +2663,7 @@ function openQuestionDetail(item) {
       <div class="q-text">${questionBodyHtml(item)}</div>
       ${optsHtml}
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-        <div class="small"><b>正确答案：</b><span style="color:var(--green);font-weight:700">${esc(ansShow(item, item.answer))}</span></div>
+        <div class="small" style="white-space:pre-wrap"><b>正确答案：</b><span style="color:var(--green);font-weight:700">${esc(ansShow(item, item.answer))}</span></div>
       </div>
     </div>
     <div class="modal-foot">

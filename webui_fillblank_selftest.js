@@ -104,6 +104,63 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
     mixed.includes("【1】") && mixed.includes("【2】") && !mixed.includes("____"), mixed);
   check("编号都包成 blank-tag 标签", (two.match(/class="blank-tag"/g) || []).length === 2, two);
 
+  /* ---------- 7) 作答框支持多行（整串填空 / 计算题） ---------- */
+  const src = fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8");
+  check("整串填空作答框是 textarea",
+    /<textarea[^>]*id="fill-input"[^>]*rows="2"[\s\S]{0,160}完整答案/.test(src), "整串填空还是 <input>");
+  check("计算题作答框是 textarea",
+    /<textarea[^>]*id="fill-input"[^>]*rows="2"[\s\S]{0,160}计算结果/.test(src), "计算题还是 <input>");
+  check("多行作答用 Ctrl+Enter 提交", /e\.key === "Enter" && \(e\.ctrlKey \|\| e\.metaKey\)/.test(src),
+    "没找到 Ctrl+Enter 提交");
+  const multiSeg = src.slice(src.indexOf("整串模式"), src.indexOf("// 兜底"));
+  check("普通 Enter 不再直接提交多行答案",
+    multiSeg.length > 0 && !/if \(e\.key === "Enter"\) doSubmit\(\)/.test(multiSeg),
+    "多行作答分支里还有 Enter 直接提交");
+
+  // 真实渲染一遍：整串填空
+  let submitted = null;
+  ctx.submitAnswer = (_v, _p, _q, val) => { submitted = val; };
+  const inEl = makeEl(), subEl = makeEl();
+  const areaWhole = {
+    innerHTML: "",
+    querySelector: (sel) => (sel === "#fill-input" ? inEl : sel === "#text-submit" ? subEl : makeEl()),
+    querySelectorAll: () => [],
+  };
+  const viewWhole = { querySelector: (sel) => (sel === "#answer-area" ? areaWhole : makeEl()) };
+  ctx.buildAnswerArea(viewWhole, { pos: 0 }, { type: "填空题", text: "输出是【1】", wholeString: true, blankCount: 1 });
+  check("整串填空渲染出多行输入框", /<textarea/.test(areaWhole.innerHTML) && /fill-input/.test(areaWhole.innerHTML),
+    areaWhole.innerHTML.slice(0, 120));
+  inEl.value = "第一行\n第二行";
+  const enterEv = { key: "Enter", ctrlKey: false, metaKey: false, preventDefault() {} };
+  (inEl._h.keydown || []).forEach((f) => f(enterEv));
+  check("只按 Enter 不提交（换行用）", submitted === null, submitted);
+  const ctrlEv = { key: "Enter", ctrlKey: true, metaKey: false, preventDefault() {} };
+  (inEl._h.keydown || []).forEach((f) => f(ctrlEv));
+  check("Ctrl+Enter 才提交", submitted === "第一行\n第二行", submitted);
+
+  // 真实渲染一遍：计算题
+  submitted = null;
+  const inEl2 = makeEl(), subEl2 = makeEl();
+  const areaCalc = {
+    innerHTML: "",
+    querySelector: (sel) => (sel === "#fill-input" ? inEl2 : sel === "#text-submit" ? subEl2 : makeEl()),
+    querySelectorAll: () => [],
+  };
+  const viewCalc = { querySelector: (sel) => (sel === "#answer-area" ? areaCalc : makeEl()) };
+  ctx.buildAnswerArea(viewCalc, { pos: 0 }, { type: "计算题", text: "算一下", blankCount: 1 });
+  check("计算题渲染出多行输入框", /<textarea/.test(areaCalc.innerHTML), areaCalc.innerHTML.slice(0, 120));
+  inEl2.value = "x=1\ny=2";
+  (inEl2._h.keydown || []).forEach((f) => f({ key: "Enter", ctrlKey: false, metaKey: false, preventDefault() {} }));
+  check("计算题按 Enter 不提交", submitted === null, submitted);
+  (inEl2._h.keydown || []).forEach((f) => f({ key: "Enter", ctrlKey: true, metaKey: false, preventDefault() {} }));
+  check("计算题 Ctrl+Enter 提交多行答案", submitted === "x=1\ny=2", submitted);
+
+  // 答案展示处保留换行
+  check("题目详情里答案保留换行",
+    /class="small" style="white-space:pre-wrap"><b>正确答案：<\/b>/.test(src), "题目详情缺 pre-wrap");
+  check("查重预览里答案保留换行",
+    /class="small" style="margin-top:4px;white-space:pre-wrap">答案：/.test(src), "查重缺 pre-wrap");
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "填空题多空渲染回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();
