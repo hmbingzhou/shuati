@@ -708,7 +708,18 @@ function practiceSnapshot(p) {
     total: p.totalBase,
     // 关联「已保存的进度」的那条；刷新/续做后仍然知道该覆盖谁
     sessionId: p.sessionId || "",
+    // 统计报告用：第一次开始的时间 + 累计已用时长（毫秒，含这一次）
+    start_time: p.startTime || "",
+    elapsed_ms: elapsedMsNow(p),
   };
+}
+
+/* 本次练习累计用时（毫秒）：之前每次刷的 + 这一次的 */
+function elapsedMsNow(p) {
+  if (!p) return 0;
+  const base = Number(p.elapsedMs) || 0;
+  const from = Number(p.stretchStart) || Date.now();
+  return base + Math.max(0, Date.now() - from);
 }
 
 /* 串行化，避免并发 POST 互相覆盖 */
@@ -832,10 +843,15 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     }
   }
 
+  const prevProg = (resumeInfo && resumeInfo.progress) || null;
   state.practice = {
     cfg: pcfg, wrong, modeKey,
     pool, pos: startPos, doneBefore, totalBase,
-    startTime: fmtNow(), endTime: null,
+    // 开始时间沿用第一次开始；已用时长 = 之前累计的 + 这一次的（不管中途退出/续做几次）
+    startTime: (prevProg && prevProg.start_time) || fmtNow(),
+    endTime: null,
+    elapsedMs: (prevProg && Number(prevProg.elapsed_ms)) || 0,
+    stretchStart: Date.now(),
     subjects: restoredSubjects,
     stats: restoredStats,
     finished: false,
@@ -1397,6 +1413,9 @@ async function submitAnswer(view, p, q, userAnswer) {
 async function finishPractice(p) {
   p.finished = true;
   p.endTime = fmtNow();
+  // 累计用时定格：之后再刷新结果页/重试保存报告都不会继续涨
+  p.elapsedMs = elapsedMsNow(p);
+  p.stretchStart = Date.now();
   // 答完最后一题：清除实时进度文件（与终端版一致）
   try { await api("DELETE", "/api/progress"); } catch (e) { /* ignore */ }
   // 这组题做完了，对应的「已保存的进度」也一并删掉（报告已经留下了）
@@ -1414,7 +1433,10 @@ async function savePracticeReport(p) {
   p.reportSaving = true;
   try {
     const subjects = Object.entries(p.subjects).map(([name, s]) => ({ name, total: s.total, correct: s.correct, wrong: s.wrong }));
-    const res = await api("POST", "/api/reports", { start_time: p.startTime, end_time: p.endTime, subjects });
+    const res = await api("POST", "/api/reports", {
+      start_time: p.startTime, end_time: p.endTime, subjects,
+      elapsed_seconds: Math.round(elapsedMsNow(p) / 1000),   // 每次刷题累加的时长
+    });
     p.reportSaved = true;
     p.reportName = res.path || "";
     p.reportSaveFailed = false;
@@ -1459,8 +1481,13 @@ function renderPracticeResult(view, p) {
       ? `<div class="feedback wrong">自动保存报告失败，可点下方「重试保存报告」。</div>`
       : `<div class="small muted">正在自动保存本次报告…</div>`;
 
+  const totalMin = Math.round(elapsedMsNow(p) / 60000);
+  const spentTxt = totalMin >= 60
+    ? `${Math.floor(totalMin / 60)} 小时 ${totalMin % 60} 分钟`
+    : `${Math.max(1, totalMin)} 分钟`;
+
   view.innerHTML = `
-    <div class="page-head"><h2>本次练习完成 🎉</h2><div class="sub">${esc(p.startTime)} ～ ${esc(p.endTime)}</div></div>
+    <div class="page-head"><h2>本次练习完成 🎉</h2><div class="sub">${esc(p.startTime)} ～ ${esc(p.endTime)} · 累计用时 ${spentTxt}</div></div>
     <div class="card" style="padding:22px 26px">
       <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap">
         <div style="text-align:center">

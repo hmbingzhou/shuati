@@ -214,6 +214,34 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
     nameCases.every(([p, subj, want]) => ctx.defaultSessionName(p, { subject: subj }) === want),
     nameCases.map(([p, subj]) => ctx.defaultSessionName(p, { subject: subj })));
 
+  /* ---------- 9) 统计报告里的时长 = 每次刷题累加 ---------- */
+  vm.runInContext("state.practice = null; state.practiceRestoreTried = true;", ctx);
+  await ctx.startPracticeSession(null, {
+    progress: {
+      subject: "数据结构", mode: "all", total: 2, sessionId: "s1",
+      start_time: "2026-01-01 09:00:00", elapsed_ms: 600000,   // 之前累计 10 分钟
+      done: [], remaining: [{ subject: "数据结构", text: "题一" }],
+    },
+  });
+  check("续做时沿用第一次的开始时间",
+    vm.runInContext("state.practice.startTime", ctx) === "2026-01-01 09:00:00",
+    vm.runInContext("state.practice.startTime", ctx));
+  check("续做时带上之前累计的时长",
+    vm.runInContext("state.practice.elapsedMs", ctx) === 600000,
+    vm.runInContext("state.practice.elapsedMs", ctx));
+
+  vm.runInContext("state.practice.stretchStart = Date.now() - 5000", ctx);   // 这一次刷了 5 秒
+  const totalMs = vm.runInContext("elapsedMsNow(state.practice)", ctx);
+  check("累计时长 = 之前 + 这一次", totalMs >= 604000 && totalMs < 620000, totalMs);
+
+  const snapTime = JSON.parse(vm.runInContext("JSON.stringify(practiceSnapshot(state.practice))", ctx));
+  check("快照带 start_time", snapTime.start_time === "2026-01-01 09:00:00", snapTime.start_time);
+  check("快照带 elapsed_ms（含这一次）", snapTime.elapsed_ms >= 604000, snapTime.elapsed_ms);
+
+  // 生成报告时要把累加秒数传给后端
+  check("报告请求带上 elapsed_seconds",
+    /elapsed_seconds:\s*Math\.round\(elapsedMsNow\(p\)/.test(src), "缺少 elapsed_seconds");
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "保存/找回刷题进度回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();

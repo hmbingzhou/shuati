@@ -755,7 +755,11 @@ def handle_resolve(body):
 
 
 def handle_report_generate(body):
-    """根据前端提供的本次会话统计数据生成刷题报告 txt（格式与终端版一致）"""
+    """根据前端提供的本次会话统计数据生成刷题报告 txt（格式与终端版一致）
+
+    总耗时优先用前端传来的 elapsed_seconds（每次刷题累加的净时长）；
+    没有传才退回「结束时间 - 开始时间」的老算法。
+    """
     start_time = (body.get("start_time") or "").strip()
     end_time = (body.get("end_time") or "").strip() or datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     subjects = body.get("subjects") or []
@@ -769,7 +773,11 @@ def handle_report_generate(body):
     lines.append(f"开始时间：{start_time}")
     lines.append(f"结束时间：{end_time}")
 
-    if start_time:
+    elapsed = body.get("elapsed_seconds")
+    if isinstance(elapsed, (int, float)) and elapsed >= 0:
+        total_sec = int(elapsed)
+        lines.append(f"总耗时：{total_sec // 3600}小时{(total_sec % 3600) // 60}分钟")
+    elif start_time:
         try:
             start_dt = datetime.datetime.strptime(start_time, "%Y-%m-%d %H:%M:%S")
             end_dt = datetime.datetime.strptime(end_time, "%Y-%m-%d %H:%M:%S")
