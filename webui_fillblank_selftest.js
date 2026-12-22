@@ -161,6 +161,20 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
   check("查重预览里答案保留换行",
     /class="small" style="margin-top:4px;white-space:pre-wrap">答案：/.test(src), "查重缺 pre-wrap");
 
+  /* ---------- 8) 题库编辑：填空每空 / 多选题的答案框也支持多行 ---------- */
+  check("填空每空答案框是 textarea",
+    /<textarea class="answer-input fe-accept"[^>]*rows="1"/.test(src), "填空每空还是 <input>");
+  check("多选题答案框是 textarea",
+    /<textarea class="answer-input" id="q-ans" rows="2" placeholder="如：ABD">/.test(src), "多选题还是 <input>");
+  check("填空答案框随内容自动长高", /ta\.scrollHeight/.test(src), "缺少自动长高");
+  check("重画空答案行前会把已填内容收回", /syncBlanksFromDom\(\)/.test(src), "缺少 syncBlanksFromDom");
+
+  // 渲染一遍 blanksEditorHtml
+  const rowsHtml = ctx.blanksEditorHtml([{ accept: ["4", "四"], group: 0 }], 1);
+  check("每空渲染成 textarea 且值已填好",
+    rowsHtml.includes("<textarea") && rowsHtml.includes(">4 | 四</textarea>"), rowsHtml.slice(0, 200));
+  check("每空 textarea 保留 data-i 属性", /class="answer-input fe-accept" data-i="0"/.test(rowsHtml), rowsHtml.slice(0, 200));
+
   console.log("\n" + (fails ? `失败 ${fails} 项` : "填空题多空渲染回归全部通过 ✔"));
   process.exit(fails ? 1 : 0);
 })();

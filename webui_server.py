@@ -408,20 +408,22 @@ def handle_wrong_list(query):
     subject = query.get("subject", [""])[0]
     type_filter = query.get("type", [""])[0].strip()
     records = load_wrong_records()
+    # 先带上原始下标再过滤：index 必须始终指向错题本文件中的原始位置，
+    # 否则筛选后前端按 index 删除/定位会删到别的条目
+    pairs = list(enumerate(records))
     if subject and subject not in ("全部", "全部科目", "所有科目"):
-        records = [r for r in records if r.subject == subject]
+        pairs = [(i, r) for i, r in pairs if r.subject == subject]
     if type_filter and type_filter not in ("全部", ""):
-        records = [r for r in records if r.question_type == type_filter]
+        pairs = [(i, r) for i, r in pairs if r.question_type == type_filter]
 
-    # 按时间倒序展示（最新在前），但 index 必须指向错题本文件中的原始顺序，
-    # 这样前端按 index 删除时才能删对条目。
-    order = sorted(range(len(records)), key=lambda i: records[i].timestamp or "", reverse=True)
+    # 按时间倒序展示（最新在前）
+    order = sorted(range(len(pairs)), key=lambda k: pairs[k][1].timestamp or "", reverse=True)
 
     # 为每条记录尝试在题库中解析题目（found=False 表示题目已不存在）
     bank_cache = {}
     items = []
-    for raw_idx in order:
-        r = records[raw_idx]
+    for k in order:
+        raw_idx, r = pairs[k]
         if r.subject not in bank_cache:
             bank_cache[r.subject] = load_questions(r.subject)
         qs = bank_cache[r.subject]

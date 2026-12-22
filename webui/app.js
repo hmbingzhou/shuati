@@ -331,6 +331,7 @@ async function render() {
   state.routeChanged = route !== state._prevRoute;
   $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === route));
   const view = $("#view");
+  view.onclick = null;      // 清掉上一页挂在 view 上的点击监听（改用 onclick 赋值，避免 addEventListener 越绑越多）
   view.innerHTML = '<div class="loading">加载中…</div>';
   try {
     if (route === "home") await renderHome(view);
@@ -528,7 +529,7 @@ async function renderHome(view) {
    练习
    ============================================================ */
 
-async function openPracticeConfig({ scope = null, wrong = false } = {}) {
+async function openPracticeConfig({ scope = null, wrong = false, mode = "all" } = {}) {
   const ov = await getOverview();
   const allSubjects = ov.grades.flatMap((g) => g.subjects);
 
@@ -566,11 +567,11 @@ async function openPracticeConfig({ scope = null, wrong = false } = {}) {
       <div class="form-group">
         <label>刷题模式（按题型以选项卡切换）</label>
         <div class="mode-tabs">
-          <button type="button" class="mode-tab active" data-mode="all">全部题目</button>
-          <button type="button" class="mode-tab" data-mode="by_type_tf">判断题</button>
-          <button type="button" class="mode-tab" data-mode="by_type_choice">选择题</button>
-          <button type="button" class="mode-tab" data-mode="by_type_fill">填空题</button>
-          <button type="button" class="mode-tab" data-mode="by_type_essay">简答/证明</button>
+          <button type="button" class="mode-tab${mode === "all" ? " active" : ""}" data-mode="all">全部题目</button>
+          <button type="button" class="mode-tab${mode === "by_type_tf" ? " active" : ""}" data-mode="by_type_tf">判断题</button>
+          <button type="button" class="mode-tab${mode === "by_type_choice" ? " active" : ""}" data-mode="by_type_choice">选择题</button>
+          <button type="button" class="mode-tab${mode === "by_type_fill" ? " active" : ""}" data-mode="by_type_fill">填空题</button>
+          <button type="button" class="mode-tab${mode === "by_type_essay" ? " active" : ""}" data-mode="by_type_essay">简答/证明</button>
         </div>
       </div>
       ${wrongLine}
@@ -616,7 +617,16 @@ async function buildPool(cfg) {
     const wrongData = await api("GET", "/api/wrong");
     let records = wrongData.items.filter((r) => r.found);
     if (cfg.scope.type === "subject") records = records.filter((r) => r.subject === cfg.scope.name);
-    if (typeLabel) records = records.filter((r) => r.question_type === typeLabel);
+    if (typeLabel) {
+      // TYPE_OF_MODE 里「选择题」= 单选+多选、「简答证明」= 简答+证明，错题记录存的是具体题型
+      if (typeLabel === "选择题") {
+        records = records.filter((r) => r.question_type === "单选题" || r.question_type === "多选题");
+      } else if (typeLabel === "简答证明") {
+        records = records.filter((r) => r.question_type === "简答题" || r.question_type === "证明题");
+      } else {
+        records = records.filter((r) => r.question_type === typeLabel);
+      }
+    }
     return records.map((r) => ({
       subject: r.subject,
       index: r.question.index,
@@ -627,6 +637,10 @@ async function buildPool(cfg) {
       choice_type: r.question.choice_type,
       flag_star: !!r.question.flag_star,
       flag_cross: !!r.question.flag_cross,
+      blankCount: r.question.blankCount,      // 错题复习同样要带，否则填空只出 1 个空
+      wholeString: !!r.question.wholeString,
+      answerText: r.question.answerText,      // 简答/证明的「查看答案」要用
+      explain: r.question.explain,
     }));
   }
 
@@ -936,7 +950,7 @@ async function renderPractice(view) {
     if (resume) resume.addEventListener("click", () => startResumeSession());
     const openCfg = $("#open-cfg", view);
     if (openCfg) openCfg.addEventListener("click", () => openPracticeConfig());
-    view.addEventListener("click", (e) => {
+    view.onclick = (e) => {
       const btn = e.target && e.target.closest ? e.target.closest(".saved-item button") : null;
       if (!btn) return;
       const item = btn.closest(".saved-item");
@@ -944,7 +958,7 @@ async function renderPractice(view) {
       if (!s) return;
       if (btn.dataset.act === "resume") resumeSavedSession(s.id, s.name);
       else if (btn.dataset.act === "del") deleteSavedSession(s.id, s.name);
-    });
+    };
     return;
   }
 
@@ -1731,7 +1745,7 @@ async function renderWrong(view) {
     render();
   }));
 
-  view.addEventListener("click", async (e) => {
+  view.onclick = async (e) => {
     const expandEl = e.target.closest("[data-a='expand']");
     if (expandEl) { expandEl.classList.toggle("clamped"); return; }
 
@@ -1754,10 +1768,18 @@ async function renderWrong(view) {
     } else if (a === "review") {
       await openPracticeConfig({ scope: { type: "subject", name: rec.subject }, wrong: true });
     }
-  });
+  };
 
   $("#btn-review-all", view).addEventListener("click", () => {
-    openPracticeConfig({ scope: { type: "all" }, wrong: true });
+    // 按当前筛选的科目/题型复习，而不是一律「全部错题」
+    const scope = f.subject && f.subject !== "全部科目"
+      ? { type: "subject", name: f.subject }
+      : { type: "all" };
+    const modeMap = {
+      "判断题": "by_type_tf", "单选题": "by_type_choice", "多选题": "by_type_choice",
+      "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_essay",
+    };
+    openPracticeConfig({ scope, wrong: true, mode: modeMap[f.type] || "all" });
   });
 
   const exportWrongBtn = $("#btn-export-wrong", view);
@@ -2410,7 +2432,7 @@ async function openImportModal(ov, currentSubject) {
   pgInput.addEventListener("keydown", (e) => { if (e.key === "Enter") jumpGo(); });
   setSelUI();
 
-  view.addEventListener("click", async (e) => {
+  view.onclick = async (e) => {
     const t = e.target.closest("[data-a]");
     if (!t) return;
     const a = t.dataset.a;
@@ -2436,7 +2458,7 @@ async function openImportModal(ov, currentSubject) {
         render();
       }
     }
-  });
+  };
 
   $("#btn-add", view).addEventListener("click", () => openQuestionEditor(null, async () => { toast("题目已录入", "ok"); invalidateOverview(); render(); }));
 
@@ -2776,7 +2798,9 @@ function blanksEditorHtml(items, n) {
     rows += `
       <div class="fill-editor-row">
         <span class="fill-idx">第${i + 1}空</span>
-        <input class="answer-input fe-accept" data-i="${i}" placeholder="可接受答案，多个用 | 分隔，如：4 | 四" value="${esc(accept)}" style="flex:1">
+        <textarea class="answer-input fe-accept" data-i="${i}" rows="1"
+          placeholder="可接受答案，多个用 | 分隔，如：4 | 四（可换行）"
+          style="flex:1;resize:vertical;min-height:34px">${esc(accept)}</textarea>
         <input class="answer-input fe-group" data-i="${i}" type="number" min="0" value="${it.group ? it.group : 0}" title="可互换组号：给可互换的空填相同组号（0=按位）" style="width:110px">
         <span class="small muted">组号(可互换)</span>
       </div>`;
@@ -2905,12 +2929,41 @@ async function openQuestionEditor(item, onSaved) {
   function refreshBlankRows() {
     const t = typeSel.value;
     if (t !== "填空题") return;
+    // 重画前先把已经填的空答案收回来，否则改题干会把刚填的答案冲掉
+    syncBlanksFromDom();
     const n = countBlanks(textTa.value);
     textHint.textContent = n ? `已识别 ${n} 个空位。每个空的答案填写在下方。` : "还没有空位：请把光标放到要填空的位置，点「＋插入空位」。";
     $("#q-blanks", m.mask).innerHTML = n ? blanksEditorHtml(blankItems, n) : "";
     if (n === 0) $("#q-blanks-group", m.mask).style.display = "none";
     else $("#q-blanks-group", m.mask).style.display = "";
     if (blankItems.length !== n) blankItems = Array.from({ length: n }, (_, i) => blankItems[i] || { accept: [], group: 0 });
+    // 多行答案框随内容自动长高
+    $$(".fe-accept", m.mask).forEach((ta) => {
+      const fit = () => {
+        ta.style.height = "auto";
+        ta.style.height = Math.max(34, Number(ta.scrollHeight) || 0) + "px";
+      };
+      ta.addEventListener("input", fit);
+      fit();
+    });
+  }
+
+  /* 把空格答案框里已经输入的内容同步回 blankItems */
+  function syncBlanksFromDom() {
+    const rows = $$(".fill-editor-row", m.mask);
+    if (!rows.length) return;
+    rows.forEach((row) => {
+      const acc = $(".fe-accept", row);
+      const grp = $(".fe-group", row);
+      if (!acc) return;
+      const i = Number(acc.dataset.i);
+      if (!Number.isFinite(i)) return;
+      const accept = String(acc.value || "").split("|").map((s) => s.trim()).filter(Boolean);
+      const it = { accept };
+      const g = Number((grp || {}).value) || 0;
+      if (g > 0) it.group = g;
+      blankItems[i] = it;
+    });
   }
 
   const insertBlank = () => {
@@ -2959,8 +3012,8 @@ async function openQuestionEditor(item, onSaved) {
       tip.textContent = lines.length ? `有效选项：${letters.join(" / ")}` : "请先在上方输入选项";
       ansWrap.innerHTML = `<select class="answer-input" id="q-ans" style="width:auto">${letters.map((l) => `<option value="${l}">${l}</option>`).join("")}</select>`;
     } else if (t === "多选题") {
-      tip.textContent = "输入正确选项字母，如 ABD（至少 2 个）";
-      ansWrap.innerHTML = `<input class="answer-input" id="q-ans" placeholder="如：ABD">`;
+      tip.textContent = "输入正确选项字母，如 ABD（至少 2 个，可换行）";
+      ansWrap.innerHTML = `<textarea class="answer-input" id="q-ans" rows="2" placeholder="如：ABD"></textarea>`;
     } else if (t === "简答题" || t === "证明题" || t === "计算题") {
       tip.textContent = "";
       ansWrap.innerHTML = `<textarea class="answer-input" id="q-ans" rows="3" placeholder="参考答案"></textarea>`;
@@ -3474,7 +3527,7 @@ async function renderRecycle(view) {
     setSelUI();
   }));
 
-  view.addEventListener("click", async (e) => {
+  view.onclick = async (e) => {
     const btn = e.target.closest("[data-a]");
     if (!btn) return;
     const row = btn.closest(".q-row");
@@ -3494,7 +3547,7 @@ async function renderRecycle(view) {
         render();
       }
     }
-  });
+  };
 
   $("#re-restore-sel", view).addEventListener("click", async () => {
     if (!sel.size) return;
