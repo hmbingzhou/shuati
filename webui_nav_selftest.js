@@ -12,8 +12,8 @@ function check(name, cond, detail) {
   if (!cond) fails++;
 }
 
-const EXPECTED = ["home", "practice", "wrong", "recycle", "library", "import", "reports", "settings", "help"];
-const PRIMARY = ["home", "practice", "wrong", "library"];
+const EXPECTED = ["home", "practice", "wrong", "fav", "recycle", "library", "import", "reports", "settings", "help"];
+const PRIMARY = ["home", "practice", "wrong", "fav", "library"];
 function makeEl(tag) {
   const el = {
     tagName: (tag || "div").toUpperCase(),
@@ -92,11 +92,11 @@ check("renderNav 可用", typeof ctx.renderNav === "function");
 ctx.renderNav();
 const navHtml = stable("#nav").innerHTML;
 const navRoutes = [...navHtml.matchAll(/data-nav="([^"]+)"/g)].map((m) => m[1]);
-check("顶部导航覆盖全部 9 个路由", JSON.stringify(navRoutes) === JSON.stringify(EXPECTED), navRoutes);
+check("顶部导航覆盖全部 10 个路由", JSON.stringify(navRoutes) === JSON.stringify(EXPECTED), navRoutes);
 
 const bnHtml = stable("#bottom-nav").innerHTML;
 const bnRoutes = [...bnHtml.matchAll(/data-nav="([^"]+)"/g)].map((m) => m[1]);
-check("底部导航只放 4 个主入口", JSON.stringify(bnRoutes) === JSON.stringify(PRIMARY), bnRoutes);
+check("底部导航只放 5 个主入口", JSON.stringify(bnRoutes) === JSON.stringify(PRIMARY), bnRoutes);
 check("底部导航含“更多”按钮", bnHtml.includes('id="bn-more"'));
 
 /* 2) “更多”菜单列出其余 5 项 */

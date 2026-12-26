@@ -139,7 +139,7 @@ vm.runInContext(src, ctx, { filename: "app.js" });
     /const scope = f\.subject && f\.subject !== "全部科目"\s*\n\s*\? \{ type: "subject", name: f\.subject \}\s*\n\s*: \{ type: "all" \}/.test(src),
     "复习全部错题还是固定 all");
   check("复习全部错题带上题型 mode", /modeMap\[f\.type\] \|\| "all"/.test(src), "缺题型映射");
-  check("openPracticeConfig 支持初始 mode", /async function openPracticeConfig\(\{ scope = null, wrong = false, mode = "all" \} = \{\}\)/.test(src));
+  check("openPracticeConfig 支持初始 mode", /async function openPracticeConfig\(\{ scope = null, wrong = false, mode = "all"(?:, fav = false)? \} = \{\}\)/.test(src));
 
   /* ---------- 4) 点击监听不再累积 ---------- */
   check("render() 每次先清空 view.onclick", /view\.onclick = null;/.test(src), "render 里没清理");

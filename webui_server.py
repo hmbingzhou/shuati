@@ -145,12 +145,14 @@ def handle_overview(query=None):
         return {"total": 0, "correct": 0, "wrong": 0, "accuracy": None, "types": []}
 
     total_q = 0
+    total_star = 0
     grades = []
     for grade in GRADE_ORDER:
         gsubs = []
         for subj in get_subjects_by_grade(grade):
             qs = questions_map.get(subj, [])
             total_q += len(qs)
+            total_star += sum(1 for q in qs if getattr(q, "flag_star", False))
             rec = rec_map.get(subj, _empty_subj_records())
             gsubs.append({
                 "name": subj,
@@ -167,6 +169,7 @@ def handle_overview(query=None):
         "grades": grades,
         "totalQuestions": total_q,
         "totalWrong": total_wrong,
+        "totalStar": total_star,      # 收藏（⭐ 黄星）题数
         "hasProgress": has_brush_progress(),
         "progress": _load_progress_summary(),
     }
