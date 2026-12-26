@@ -84,6 +84,7 @@ import exam_config  # noqa: E402
 import random as _random  # noqa: E402
 import archive_manager  # noqa: E402
 import sync_bank  # noqa: E402
+import favorites  # noqa: E402
 
 
 # ---------------------------------------------------------------- 工具函数 ----------------------------------------------------------------
@@ -352,6 +353,7 @@ def _delete_questions(items):
         save_questions(subject, bank)
         for it in recycle_items:
             remove_wrong_record(subject, it["item"]["text"])  # 同步清理错题本记录
+            favorites.remove_question(subject, it["item"]["text"])  # 同步清理收藏夹
         if recycle_items:
             recycled += len(recycle_items)
             recycle_bin.add(recycle_items)
@@ -482,6 +484,143 @@ def _fmt_user_answer(user_answer) -> str:
     if isinstance(user_answer, (list, tuple)):
         return " | ".join(str(x) if str(x) else "（空）" for x in user_answer)
     return str(user_answer or "")
+
+
+# ---------------------------------------------------------------- 收藏夹（可多个） --------
+
+def _favorite_detail_rows(folder):
+    """把收藏夹里的条目解析成题目（found=False 表示题目已不在题库）"""
+    bank_cache = {}
+    rows = []
+    for it in (folder.get("items") or []):
+        subject = it.get("subject") or ""
+        text = it.get("text") or ""
+        if subject not in bank_cache:
+            bank_cache[subject] = load_questions(subject)
+        qs = bank_cache[subject]
+        found_q = next((q for q in qs if q.text == text), None)
+        idx = qs.index(found_q) if found_q is not None else -1
+        rows.append({
+            "subject": subject,
+            "text": text,
+            "found": found_q is not None,
+            "index": idx,
+            "question": _q_to_item(found_q, subject, idx) if found_q is not None else None,
+            "added_at": it.get("added_at"),
+        })
+    return rows
+
+
+def _sync_favorite_star(subject, index):
+    """收藏夹增删后，把题目上的 flag_star 同步为「是否在任意收藏夹中」"""
+    questions = load_questions(subject)
+    if index < 0 or index >= len(questions):
+        return False
+    q = questions[index]
+    want = bool(favorites.folders_of(subject, q.text))
+    if bool(q.flag_star) != want:
+        q.flag_star = want
+        save_questions(subject, questions)
+    return want
+
+
+def handle_favorites_list():
+    _migrate_star_to_favorites()
+    folders = favorites.load_all()
+    return {"folders": [favorites.summary(f) for f in folders],
+            "total": len(favorites.all_items())}
+
+
+def _migrate_star_to_favorites():
+    """老版本只有题目上的 ⭐（flag_star），首次打开收藏夹时把它们收进「我的收藏」。
+
+    只做一次：favorites.json 落盘后（含空列表）就不再扫描。"""
+    if os.path.isfile(os.path.join(DATA_DIR, favorites.FILE_NAME)):
+        return
+    star_items = []
+    for subject in get_subject_list():
+        for q in load_questions(subject):
+            if getattr(q, "flag_star", False):
+                star_items.append((subject, q.text))
+    if star_items:
+        folder = favorites.create("我的收藏")
+        for subject, text in star_items:
+            favorites.add_item(folder["id"], subject, text)
+    else:
+        favorites._write([])
+
+
+def handle_favorite_detail(fid):
+    folder = favorites.get(fid)
+    if not folder:
+        raise ValueError("收藏夹不存在")
+    rows = _favorite_detail_rows(folder)
+    return {"folder": favorites.summary(folder), "total": len(rows), "items": rows}
+
+
+def handle_favorite_create(body):
+    return {"ok": True, "folder": favorites.create(body.get("name") or "")}
+
+
+def handle_favorite_rename(body):
+    return {"ok": True, "folder": favorites.rename(body.get("id") or "", body.get("name") or "")}
+
+
+def handle_favorite_delete(query):
+    fid = query.get("id", [""])[0]
+    folder = favorites.get(fid)
+    if not folder:
+        raise ValueError("收藏夹不存在")
+    items = list(folder.get("items") or [])
+    favorites.remove(fid)
+    for it in items:
+        subject = it.get("subject") or ""
+        questions = load_questions(subject)
+        idx = next((i for i, q in enumerate(questions) if q.text == it.get("text")), None)
+        if idx is not None:
+            _sync_favorite_star(subject, idx)
+    return {"ok": True}
+
+
+def handle_favorite_assign(body):
+    """把一道题设为属于哪些收藏夹：{subject, index, folderIds:[...]}"""
+    subject = (body.get("subject") or "").strip()
+    try:
+        index = int(body.get("index", -1))
+    except (TypeError, ValueError):
+        raise ValueError("无效的题目序号")
+    questions = load_questions(subject)
+    if index < 0 or index >= len(questions):
+        raise ValueError("题目序号超出范围")
+    q = questions[index]
+    folder_ids = body.get("folderIds")
+    if not isinstance(folder_ids, list):
+        raise ValueError("folderIds 必须是列表")
+    want = {str(x) for x in folder_ids}
+    for f in favorites.load_all():
+        fid = f.get("id")
+        in_folder = any(it.get("subject") == subject and it.get("text") == q.text
+                        for it in (f.get("items") or []))
+        if fid in want and not in_folder:
+            favorites.add_item(fid, subject, q.text)
+        elif fid not in want and in_folder:
+            favorites.remove_item(fid, subject, q.text)
+    flag = _sync_favorite_star(subject, index)
+    return {"ok": True, "flag_star": flag, "folderIds": favorites.folders_of(subject, q.text)}
+
+
+def handle_favorite_of(query):
+    """这道题在哪些收藏夹里"""
+    subject = query.get("subject", [""])[0]
+    try:
+        index = int(query.get("index", ["-1"])[0])
+    except ValueError:
+        raise ValueError("无效的题目序号")
+    questions = load_questions(subject)
+    if index < 0 or index >= len(questions):
+        raise ValueError("题目序号超出范围")
+    q = questions[index]
+    return {"folderIds": favorites.folders_of(subject, q.text)}
 
 
 def _bookkeeping(subject: str, q, correct: bool, user_answer, mode: str, exam: bool, owner: str):
@@ -1738,6 +1877,12 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._send_json(handle_questions(query))
                 elif path == "/api/wrong":
                     self._send_json(handle_wrong_list(query))
+                elif path == "/api/favorites":
+                    self._send_json(handle_favorites_list())
+                elif path == "/api/favorites/of":
+                    self._send_json(handle_favorite_of(query))
+                elif path.startswith("/api/favorites/"):
+                    self._send_json(handle_favorite_detail(path[len("/api/favorites/"):]))
                 elif path == "/api/duplicates":
                     self._send_json(handle_duplicates(query))
                 elif path == "/api/duplicates/progress":
@@ -1808,6 +1953,12 @@ class ApiHandler(BaseHTTPRequestHandler):
                 body = self._read_body()
                 if path == "/api/questions":
                     self._send_json(handle_add_question(body))
+                elif path == "/api/favorites":
+                    self._send_json(handle_favorite_create(body))
+                elif path == "/api/favorites/rename":
+                    self._send_json(handle_favorite_rename(body))
+                elif path == "/api/favorites/assign":
+                    self._send_json(handle_favorite_assign(body))
                 elif path == "/api/subjects":
                     self._send_json(handle_add_subject(body))
                 elif path == "/api/questions/flag":
@@ -1870,6 +2021,8 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._send_json(handle_report_delete(query))
                 elif path == "/api/wrong":
                     self._send_json(handle_wrong_delete(query))
+                elif path == "/api/favorites":
+                    self._send_json(handle_favorite_delete(query))
                 elif path == "/api/progress":
                     self._send_json(handle_progress_clear())
                 elif path.startswith("/api/sessions/"):

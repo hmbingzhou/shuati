@@ -189,19 +189,101 @@ async function api(method, path, body) {
   return data;
 }
 
-/* ---------------- 题目标记（⭐ 黄星 / ❌ 红叉） ---------------- */
+/* ---------------- 题目标记（⭐ 收藏夹 / ❌ 红叉） ---------------- */
 
 function flagHtml(it) {
   return `<span class="flag-group">
-    <button class="flag-btn flag-star ${it.flag_star ? "on" : ""}" data-flag="star" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="加入收藏夹 / 取消收藏">⭐</button>
+    <button class="flag-btn flag-star ${it.flag_star ? "on" : ""}" data-fav-pick="1" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="加入收藏夹（可多选）">⭐</button>
     <button class="flag-btn flag-cross ${it.flag_cross ? "on" : ""}" data-flag="cross" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="标记/取消 红叉">❌</button>
   </span>`;
+}
+
+/* 点 ⭐ 打开「选择收藏夹」弹窗：可勾选多个收藏夹，也可当场新建 */
+async function openFavoritePicker(subject, index, btn) {
+  let data, mine;
+  try {
+    data = await api("GET", "/api/favorites");
+    mine = await api("GET", `/api/favorites/of?subject=${encodeURIComponent(subject)}&index=${index}`);
+  } catch (e) { return; }
+  const folders = (data && data.folders) || [];
+  const inFolders = new Set((mine && mine.folderIds) || []);
+
+  const listHtml = folders.length
+    ? folders.map((f) => `
+        <label class="opt" style="cursor:pointer">
+          <input type="checkbox" class="fav-check" value="${esc(f.id)}" ${inFolders.has(f.id) ? "checked" : ""}>
+          <span class="opt-text"><b>${esc(f.name)}</b>（${f.count} 题）</span>
+        </label>`).join("")
+    : `<p class="small muted">还没有收藏夹，先新建一个吧。</p>`;
+
+  const m = openModal(`
+    <div class="modal-head"><h3>加入收藏夹</h3><button class="modal-close">✕</button></div>
+    <div class="modal-body">
+      <p class="small muted" style="margin-bottom:8px">可同时勾选多个收藏夹</p>
+      <div class="form-group" id="fav-pick-list">${listHtml}</div>
+      <div class="form-group">
+        <label>新建收藏夹</label>
+        <div style="display:flex;gap:8px">
+          <input class="answer-input" id="fav-new-name" placeholder="收藏夹名称（如：数据库重点）" maxlength="30" style="flex:1" autocomplete="off">
+          <button type="button" class="btn btn-ghost" data-act="new-folder">＋ 新建</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-act="cancel">取消</button>
+      <button class="btn btn-primary" data-act="save">保存</button>
+    </div>`);
+
+  $(".modal-close", m.mask).addEventListener("click", () => m.close());
+  m.mask.addEventListener("click", async (e) => {
+    const act = e.target && e.target.dataset && e.target.dataset.act;
+    if (act === "cancel") { m.close(); return; }
+    if (act === "new-folder") {
+      const nameEl = $("#fav-new-name", m.mask);
+      const name = String(nameEl.value || "").trim();
+      if (!name) { toast("请输入收藏夹名称", "info"); return; }
+      let created;
+      try { created = await api("POST", "/api/favorites", { name }); } catch (err) { return; }
+      const nf = created.folder;
+      nameEl.value = "";
+      const box = $("#fav-pick-list", m.mask);
+      box.insertAdjacentHTML("beforeend", `
+        <label class="opt" style="cursor:pointer">
+          <input type="checkbox" class="fav-check" value="${esc(nf.id)}" checked>
+          <span class="opt-text"><b>${esc(nf.name)}</b>（0 题）</span>
+        </label>`);
+      toast(`已新建收藏夹「${nf.name}」`, "ok");
+      return;
+    }
+    if (act === "save") {
+      const ids = $$(".fav-check:checked", m.mask).map((x) => x.value);
+      let res;
+      try {
+        res = await api("POST", "/api/favorites/assign", { subject, index, folderIds: ids });
+      } catch (err) { return; }
+      const on = !!res.flag_star;
+      if (btn) btn.classList.toggle("on", on);
+      if (state.practice) {
+        const q = state.practice.pool.find((x) => x.subject === subject && x.index === index);
+        if (q) q.flag_star = on;
+      }
+      toast(ids.length ? `已保存到 ${ids.length} 个收藏夹` : "已从所有收藏夹移出", "ok");
+      m.close();
+      invalidateOverview();
+      // 练习中不重渲染（避免打断答题）；其他页面刷新以更新 ⭐ 状态
+      if (!state.practice) render();
+    }
+  });
 }
 
 async function toggleQuestionFlag(btn) {
   const flag = btn.dataset.flag;
   const subject = btn.dataset.subj;
   const index = Number(btn.dataset.idx);
+  if (flag === "star") {
+    openFavoritePicker(subject, index, btn);
+    return;
+  }
   const next = !btn.classList.contains("on");
   try {
     await api("POST", "/api/questions/flag", { subject, index, flag, value: next });
@@ -226,7 +308,7 @@ const state = {
   practice: null,
   libFilter: { subject: "全部科目", keyword: "", type: "全部", flags: "", page: 1 },
   wrongFilter: { subject: "全部科目", type: "全部" },
-  favFilter: { subject: "全部科目", type: "全部" },
+  favFilter: { subject: "全部科目", type: "全部", folder: "all" },
   importFlow: null,
   settings: { choiceAutoSubmit: false, progressStyle: "bar" },
 };
@@ -558,10 +640,22 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
       </div>`;
   }
 
+  // 收藏夹列表（供「仅刷收藏夹」选具体收藏夹；fav 已指定时只用于提示名）
+  let folders = [];
+  if (!wrong) {
+    try { folders = ((await api("GET", "/api/favorites")).folders) || []; } catch (e) { folders = []; }
+  }
+  const favFolderName = (typeof fav === "string" && fav)
+    ? ((folders.find((x) => x.id === fav) || {}).name || "收藏夹") : "";
+  const favOptions = `<select class="answer-input" id="p-fav-folder" style="display:none;width:auto;margin-top:6px">`
+    + `<option value="__all__">全部收藏夹（${ov.totalStar || 0} 题）</option>`
+    + folders.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}（${x.count} 题）</option>`).join("")
+    + `</select>`;
+
   const wrongLine = wrong
     ? `<p class="small muted">本次为<b>错题复习</b>：答对会自动移出错题本，仍答错的会更新时间戳继续保留。</p>`
     : fav
-      ? `<p class="small muted">本次为<b>收藏夹刷题</b>：只刷你加入收藏夹（⭐）的题目。</p>`
+      ? `<p class="small muted">本次为<b>收藏夹刷题</b>：${favFolderName ? `只刷收藏夹「<b>${esc(favFolderName)}</b>」里的题目。` : "只刷你加入收藏夹（⭐）的题目。"}</p>`
       : `<div class="form-group">
           <label style="display:flex;align-items:center;gap:8px;font-weight:400">
             <input type="checkbox" id="p-wrong"> 仅刷错题（从错题本抽取）
@@ -569,6 +663,7 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
           <label style="display:flex;align-items:center;gap:8px;font-weight:400">
             <input type="checkbox" id="p-fav"> 仅刷收藏夹（从收藏夹抽取）
           </label>
+          ${favOptions}
         </div>`;
 
   const m = openModal(`
@@ -596,12 +691,18 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
   $$(".mode-tab", m.mask).forEach((t) => t.addEventListener("click", () => {
     $$(".mode-tab", m.mask).forEach((x) => x.classList.toggle("active", x === t));
   }));
-  // 「仅刷错题」和「仅刷收藏夹」互斥
+  // 「仅刷错题」和「仅刷收藏夹」互斥；勾上收藏夹时显示选收藏夹的下拉
   const cbWrong = m.mask.querySelector("#p-wrong");
   const cbFav = m.mask.querySelector("#p-fav");
+  const favSel = m.mask.querySelector("#p-fav-folder");
   if (cbWrong && cbFav) {
-    cbWrong.addEventListener("change", () => { if (cbWrong.checked) cbFav.checked = false; });
-    cbFav.addEventListener("change", () => { if (cbFav.checked) cbWrong.checked = false; });
+    cbWrong.addEventListener("change", () => {
+      if (cbWrong.checked) { cbFav.checked = false; if (favSel) favSel.style.display = "none"; }
+    });
+    cbFav.addEventListener("change", () => {
+      if (cbFav.checked) cbWrong.checked = false;
+      if (favSel) favSel.style.display = cbFav.checked ? "" : "none";
+    });
   }
   m.mask.addEventListener("click", async (e) => {
     const act = e.target && e.target.dataset && e.target.dataset.act;
@@ -617,7 +718,16 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
     const modeTab = $(".mode-tab.active", m.mask);
     const modeVal = modeTab ? modeTab.dataset.mode : "all";
     const wrongChecked = wrong ? true : !!(m.mask.querySelector("#p-wrong") && m.mask.querySelector("#p-wrong").checked);
-    const favChecked = fav ? true : !!(m.mask.querySelector("#p-fav") && m.mask.querySelector("#p-fav").checked);
+    let favChecked;
+    if (fav) {
+      favChecked = fav;   // 指定了收藏夹（true=全部 / id=某个）
+    } else if (m.mask.querySelector("#p-fav") && m.mask.querySelector("#p-fav").checked) {
+      const sel = m.mask.querySelector("#p-fav-folder");
+      const v = sel ? sel.value : "__all__";
+      favChecked = (!v || v === "__all__") ? true : v;
+    } else {
+      favChecked = false;
+    }
     m.close();
     await startPracticeSession({ scope: selScope, mode: modeVal, wrong: wrongChecked, fav: favChecked });
   });
@@ -668,9 +778,22 @@ async function buildPool(cfg) {
     ? (state.overview ? state.overview.grades.flatMap((g) => g.subjects).map((s) => s.name) : null)
     : [cfg.scope.name];
   // 收藏夹刷题：只取 ⭐ 收藏的题（服务端 flags=star 过滤），其余逻辑与题库一致
-  const favQuery = cfg.fav ? "&flags=star" : "";
+  // 收藏夹刷题：
+  //   cfg.fav === true / "all" → 全部收藏夹（服务端 flags=star 过滤）
+  //   cfg.fav === 收藏夹 id → 只取这个收藏夹里的题
+  const favId = (typeof cfg.fav === "string" && cfg.fav && cfg.fav !== "all") ? cfg.fav : "";
+  const favQuery = (cfg.fav && !favId) ? "&flags=star" : "";
   let items = [];
-  if (subjectNames) {
+  if (favId) {
+    const d = await api("GET", `/api/favorites/${encodeURIComponent(favId)}`);
+    items = ((d && d.items) || []).filter((r) => r.found && r.question).map((r) => r.question);
+    if (cfg.scope.type === "subject") items = items.filter((it) => it.subject === cfg.scope.name);
+    if (cfg.scope.type === "all") {
+      const names = state.overview
+        ? state.overview.grades.flatMap((g) => g.subjects).map((s) => s.name) : null;
+      if (names) items = items.filter((it) => names.includes(it.subject));
+    }
+  } else if (subjectNames) {
     for (const s of subjectNames) {
       const data = await api("GET", `/api/questions?subject=${encodeURIComponent(s)}&pageSize=2000${favQuery}`);
       items = items.concat(data.items);
@@ -877,7 +1000,7 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     pcfg = { scope: cfg.scope, typeLabel: TYPE_OF_MODE[cfg.mode] || null };
     modeKey = cfg.mode;
     wrong = !!cfg.wrong;
-    fav = !!cfg.fav;
+    fav = cfg.fav || false;   // 可能是 true（全部收藏夹）或某个收藏夹 id
     if (pool.length === 0) {
       toast(cfg.wrong ? "所选范围内没有可复习的错题"
         : cfg.fav ? "所选范围内没有已收藏的题目"
@@ -1837,18 +1960,30 @@ async function renderWrong(view) {
 }
 
 /* ============================================================
-   收藏夹（题目上点 ⭐ 收藏的题）
+   收藏夹（可以建多个；同一道题可同时属于多个收藏夹）
    ============================================================ */
 
 async function renderFavorites(view) {
   const f = state.favFilter;
-  // 收藏题可能分散在各科目；分页拉全（服务端按 flags=star 过滤）
-  const all = [];
-  for (let page = 1; page <= 50; page++) {
-    const data = await api("GET", `/api/questions?flags=star&pageSize=2000&page=${page}`);
-    const got = (data && data.items) || [];
-    all.push(...got);
-    if (!got.length || all.length >= (data.total || 0)) break;
+  if (!f.folder) f.folder = "all";
+  const favList = await api("GET", "/api/favorites");
+  const folders = (favList && favList.folders) || [];
+  if (f.folder !== "all" && !folders.some((x) => x.id === f.folder)) f.folder = "all";
+  const curFolder = f.folder === "all" ? null : folders.find((x) => x.id === f.folder);
+
+  // 取当前收藏夹（或全部收藏）的题目
+  let all = [];
+  if (f.folder === "all") {
+    // 全部收藏 = 所有收藏夹里题目的并集（flag_star 与收藏夹同步）
+    for (let page = 1; page <= 50; page++) {
+      const data = await api("GET", `/api/questions?flags=star&pageSize=2000&page=${page}`);
+      const got = (data && data.items) || [];
+      all.push(...got);
+      if (!got.length || all.length >= (data.total || 0)) break;
+    }
+  } else {
+    const d = await api("GET", `/api/favorites/${encodeURIComponent(f.folder)}`);
+    all = ((d && d.items) || []).filter((r) => r.found && r.question).map((r) => r.question);
   }
 
   const subjectCounts = {};
@@ -1862,13 +1997,19 @@ async function renderFavorites(view) {
   if (f.subject !== "全部科目") shown = shown.filter((it) => it.subject === f.subject);
   if (f.type !== "全部") shown = shown.filter((it) => it.label === f.type);
 
+  const folderChips = `
+    <button class="chip ${f.folder === "all" ? "active" : ""}" data-k="folder" data-v="all">全部收藏 (${favList.total || 0})</button>` +
+    folders.map((x) => `<button class="chip ${f.folder === x.id ? "active" : ""}" data-k="folder" data-v="${esc(x.id)}">${esc(x.name)} (${x.count})</button>`).join("") +
+    `<button class="chip" data-k="new-folder" data-v="1">＋ 新建收藏夹</button>`;
   const chipSubject = `<button class="chip ${f.subject === "全部科目" ? "active" : ""}" data-k="subject" data-v="全部科目">全部科目 (${all.length})</button>` +
     subjects.map((s) => `<button class="chip ${f.subject === s ? "active" : ""}" data-k="subject" data-v="${esc(s)}">${esc(s)} (${subjectCounts[s]})</button>`).join("");
   const chipType = `<button class="chip ${f.type === "全部" ? "active" : ""}" data-k="type" data-v="全部">全部题型</button>` +
     types.map((t) => `<button class="chip ${f.type === t ? "active" : ""}" data-k="type" data-v="${esc(t)}">${esc(t)} (${typeCounts[t]})</button>`).join("");
 
   const rows = shown.length === 0
-    ? `<div class="empty"><div class="big">${all.length === 0 ? "⭐" : "🔍"}</div>${all.length === 0 ? "收藏夹是空的：在题目右上角点 ⭐ 即可加入收藏夹。" : "没有符合条件的收藏题目。"}</div>`
+    ? `<div class="empty"><div class="big">${all.length === 0 ? "⭐" : "🔍"}</div>${all.length === 0
+        ? (f.folder === "all" ? "还没有收藏的题目：在题目上点 ⭐ 即可选收藏夹加入。" : "这个收藏夹还是空的：在题目上点 ⭐ 选它即可加入。")
+        : "没有符合条件的收藏题目。"}</div>`
     : shown.map((it) => `
       <div class="wrong-item" data-subj="${esc(it.subject)}" data-idx="${it.index}">
         <div class="wrong-head">
@@ -1877,7 +2018,8 @@ async function renderFavorites(view) {
           <span class="q-count">题库第 ${it.index + 1} 题</span>
           <div class="wrong-actions">
             <button class="btn btn-sm btn-ghost" data-a="review">复习本题</button>
-            <button class="btn btn-sm btn-red-ghost" data-a="unstar">取消收藏</button>
+            <button class="btn btn-sm btn-ghost" data-a="pick">收藏夹…</button>
+            <button class="btn btn-sm btn-red-ghost" data-a="unstar">${curFolder ? "移出本收藏夹" : "取消收藏"}</button>
           </div>
         </div>
         <div class="wrong-text">${questionBodyHtml(it)}</div>
@@ -1889,18 +2031,38 @@ async function renderFavorites(view) {
   view.innerHTML = `
     <div class="page-head">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <div><h2>收藏夹</h2><div class="sub">共 ${all.length} 题已收藏（在题目上点 ⭐ 加入或取消收藏）</div></div>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-primary" id="btn-fav-review-all" ${all.length === 0 ? "disabled" : ""}>▶ 复习全部收藏</button>
+        <div>
+          <h2>收藏夹</h2>
+          <div class="sub">共 ${folders.length} 个收藏夹 · 已收藏 ${favList.total || 0} 题（同一题可加入多个收藏夹）</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${curFolder ? `<button class="btn btn-ghost" id="btn-fav-rename">✎ 重命名</button>` : ""}
+          ${curFolder ? `<button class="btn btn-red-ghost" id="btn-fav-delete">删除收藏夹</button>` : ""}
+          <button class="btn btn-primary" id="btn-fav-review-all" ${all.length === 0 ? "disabled" : ""}>▶ 复习${curFolder ? "本收藏夹" : "全部收藏"}</button>
         </div>
       </div>
     </div>
+    <div class="filter-chips">${folderChips}</div>
     <div class="filter-chips">${chipSubject}</div>
     <div class="filter-chips">${chipType}</div>
     ${rows}`;
 
-  $$(".chip", view).forEach((c) => c.addEventListener("click", () => {
+  $$(".chip", view).forEach((c) => c.addEventListener("click", async () => {
     const k = c.dataset.k, v = c.dataset.v;
+    if (k === "new-folder") {
+      const name = await promptModal({
+        title: "新建收藏夹", label: "收藏夹名称", value: "",
+        okText: "新建",
+      });
+      if (name === null) return;
+      let res;
+      try { res = await api("POST", "/api/favorites", { name }); } catch (e) { return; }
+      f.folder = res.folder.id;
+      toast(`已新建收藏夹「${res.folder.name}」`, "ok");
+      render();
+      return;
+    }
+    if (k === "folder") { f.folder = v; f.subject = "全部科目"; f.type = "全部"; }
     if (k === "subject") f.subject = v;
     if (k === "type") f.type = v;
     render();
@@ -1913,17 +2075,66 @@ async function renderFavorites(view) {
     if (!itemEl) return;
     const subj = itemEl.dataset.subj;
     const idx = Number(itemEl.dataset.idx);
-    const it = all.find((x) => x.subject === subj && x.index === idx);
-    if (!it) return;
+    if (btn.dataset.a === "pick") {
+      openFavoritePicker(subj, idx, null);
+      return;
+    }
     if (btn.dataset.a === "unstar") {
-      await api("POST", "/api/questions/flag", { subject: subj, index: idx, flag: "star", value: false });
-      toast("已取消收藏", "ok");
+      if (curFolder) {
+        // 只从当前收藏夹移出
+        let of;
+        try { of = await api("GET", `/api/favorites/of?subject=${encodeURIComponent(subj)}&index=${idx}`); }
+        catch (err) { return; }
+        const ids = ((of && of.folderIds) || []).filter((x) => x !== curFolder.id);
+        try {
+          await api("POST", "/api/favorites/assign", { subject: subj, index: idx, folderIds: ids });
+        } catch (err) { return; }
+        toast(`已移出「${curFolder.name}」`, "ok");
+      } else {
+        try {
+          await api("POST", "/api/favorites/assign", { subject: subj, index: idx, folderIds: [] });
+        } catch (err) { return; }
+        toast("已从所有收藏夹移出", "ok");
+      }
       invalidateOverview();
       render();
-    } else if (btn.dataset.a === "review") {
-      await openPracticeConfig({ scope: { type: "subject", name: subj }, fav: true });
+      return;
+    }
+    if (btn.dataset.a === "review") {
+      if (curFolder) {
+        await openPracticeConfig({ scope: { type: "subject", name: subj }, fav: curFolder.id });
+      } else {
+        await openPracticeConfig({ scope: { type: "subject", name: subj }, fav: true });
+      }
     }
   };
+
+  const renameBtn = $("#btn-fav-rename", view);
+  if (renameBtn && curFolder) renameBtn.addEventListener("click", async () => {
+    const name = await promptModal({
+      title: "重命名收藏夹", label: "新的名称", value: curFolder.name,
+      okText: "保存",
+    });
+    if (name === null) return;
+    try { await api("POST", "/api/favorites/rename", { id: curFolder.id, name }); } catch (e) { return; }
+    toast("已重命名", "ok");
+    render();
+  });
+
+  const delBtn = $("#btn-fav-delete", view);
+  if (delBtn && curFolder) delBtn.addEventListener("click", async () => {
+    const ok = await confirmModal({
+      title: "删除收藏夹",
+      message: `确定删除收藏夹「${esc(curFolder.name)}」吗？<br>只删这个收藏夹，题目本身和其他收藏夹都不受影响。`,
+      okText: "删除", danger: true,
+    });
+    if (!ok) return;
+    try { await api("DELETE", `/api/favorites?id=${encodeURIComponent(curFolder.id)}`); } catch (e) { return; }
+    toast("收藏夹已删除", "ok");
+    f.folder = "all";
+    invalidateOverview();
+    render();
+  });
 
   $("#btn-fav-review-all", view).addEventListener("click", () => {
     const scope = f.subject && f.subject !== "全部科目"
@@ -1933,7 +2144,7 @@ async function renderFavorites(view) {
       "判断题": "by_type_tf", "单选题": "by_type_choice", "多选题": "by_type_choice",
       "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_essay",
     };
-    openPracticeConfig({ scope, fav: true, mode: modeMap[f.type] || "all" });
+    openPracticeConfig({ scope, fav: curFolder ? curFolder.id : true, mode: modeMap[f.type] || "all" });
   });
 }
 
@@ -2829,17 +3040,8 @@ function openQuestionDetail(item) {
     const act = e.target && e.target.dataset && e.target.dataset.act;
     if (act === "close") m.close();
     else if (act === "fav") {
-      const next = !item.flag_star;
-      try {
-        await api("POST", "/api/questions/flag", {
-          subject: item.subject, index: item.index, flag: "star", value: next,
-        });
-      } catch (err) { return; }
-      item.flag_star = next;
-      e.target.textContent = next ? "⭐ 已收藏" : "⭐ 收藏";
-      toast(next ? "已加入收藏夹" : "已取消收藏", "ok");
-      invalidateOverview();
-      render();
+      m.close();
+      openFavoritePicker(item.subject, item.index);
     } else if (act === "edit") {
       m.close();
       openQuestionEditor(item, async () => { toast("题目已更新", "ok"); invalidateOverview(); render(); });
@@ -4252,6 +4454,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
 /* ⭐/❌ 题目标记（全局点击委托，题库管理行与刷题页通用） */
 document.addEventListener("click", (e) => {
+  const pick = e.target.closest("[data-fav-pick]");
+  if (pick) { e.preventDefault(); openFavoritePicker(pick.dataset.subj, Number(pick.dataset.idx), pick); return; }
   const btn = e.target.closest("[data-flag]");
   if (btn) { e.preventDefault(); toggleQuestionFlag(btn); }
 });

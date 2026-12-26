@@ -127,19 +127,33 @@ vm.runInContext(src, ctx, { filename: "app.js" });
   check("导航有收藏夹", /route: "fav", label: "收藏夹"/.test(src), "缺导航项");
   check("路由表有 fav", /KNOWN_ROUTES = \[[^\]]*"fav"/.test(src));
   check("render() 分派到 renderFavorites", /route === "fav"\) await renderFavorites\(view\)/.test(src));
-  check("⭐ 按钮提示是收藏", /title="加入收藏夹 \/ 取消收藏"/.test(src));
+  check("⭐ 按钮打开收藏夹选择器", /data-fav-pick="1"/.test(src) && /title="加入收藏夹（可多选）"/.test(src));
   check("题库筛选有已收藏选项", /<option value="star">⭐ 已收藏<\/option>/.test(src));
-  check("题目详情弹窗有收藏按钮", /data-act="fav"/.test(src) && /已加入收藏夹/.test(src));
+  check("题目详情弹窗有收藏按钮", /data-act="fav"/.test(src) && /openFavoritePicker\(item\.subject, item\.index\)/.test(src));
+  check("收藏夹选择器支持多选保存", /folderIds: ids/.test(src) && /POST", "\/api\/favorites\/assign"/.test(src));
+  check("收藏夹选择器可新建收藏夹", /data-act="new-folder"/.test(src) && /POST", "\/api\/favorites", \{ name \}/.test(src));
   check("开始刷题弹窗有仅刷收藏夹选项", /id="p-fav"/.test(src));
-  check("两个复选框互斥", /cbWrong\.addEventListener\("change"[\s\S]{0,120}cbFav\.checked = false/.test(src)
-    && /cbFav\.addEventListener\("change"[\s\S]{0,120}cbWrong\.checked = false/.test(src));
+  check("开始刷题弹窗能选具体收藏夹", /id="p-fav-folder"/.test(src) && /仅刷收藏夹（从收藏夹抽取）/.test(src));
+  check("两个复选框互斥", /cbWrong\.addEventListener\("change"[\s\S]{0,160}cbFav\.checked = false/.test(src)
+    && /cbFav\.addEventListener\("change"[\s\S]{0,160}cbWrong\.checked = false/.test(src));
   check("首页混合刷题有仅收藏按钮", /id="btn-mix-fav"/.test(src));
-  check("收藏夹页面有复习全部收藏", /id="btn-fav-review-all"/.test(src));
-  check("收藏夹页面有取消收藏", /data-a="unstar"/.test(src));
+  check("收藏夹页面有新建收藏夹入口", /data-k="new-folder"/.test(src) && /新建收藏夹/.test(src));
+  check("收藏夹页面有重命名/删除按钮", /id="btn-fav-rename"/.test(src) && /id="btn-fav-delete"/.test(src));
+  check("收藏夹页面有复习收藏按钮", /id="btn-fav-review-all"/.test(src));
+  check("收藏夹页面有移出按钮", /data-a="unstar"/.test(src) && /移出本收藏夹/.test(src));
+  check("收藏夹页面按收藏夹筛选", /data-k="folder"/.test(src) && /全部收藏 \(/.test(src));
+  check("buildPool 支持按收藏夹 id 取题", /\/api\/favorites\/\$\{encodeURIComponent\(favId\)\}/.test(src));
   check("收藏夹模式显示为收藏夹刷题", /"收藏夹刷题"/.test(src));
   check("答题 mode 传 fav", /p\.wrong \? "wrong" : \(p\.fav \? "fav" : "all"\)/.test(src));
   check("进度命名收藏夹后缀", /p\.fav \? "（收藏夹）"/.test(src));
-  check("overview 算收藏总数", fs.readFileSync(path.join(__dirname, "webui_server.py"), "utf8").includes('"totalStar"'));
+  // 服务端：多收藏夹模块与接口
+  const srv = fs.readFileSync(path.join(__dirname, "webui_server.py"), "utf8");
+  check("overview 算收藏总数", srv.includes('"totalStar"'));
+  check("服务端有收藏夹接口", /def handle_favorites_list/.test(srv) && /def handle_favorite_assign/.test(srv)
+    && /def handle_favorite_detail/.test(srv) && /def handle_favorite_delete/.test(srv));
+  check("删题时同步清理收藏夹", /favorites\.remove_question/.test(srv));
+  check("flag_star 与收藏夹同步", /def _sync_favorite_star/.test(srv));
+  check("收藏夹模块存在", fs.existsSync(path.join(__dirname, "favorites.py")));
 
   console.log(fails ? `\n失败 ${fails} 项` : "\n收藏夹回归全部通过 ✔");
   process.exit(fails ? 1 : 0);
