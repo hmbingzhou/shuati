@@ -306,9 +306,9 @@ const state = {
   overview: null,
   overviewTs: 0,
   practice: null,
-  libFilter: { subject: "全部科目", keyword: "", type: "全部", flags: "", page: 1 },
+  libFilter: { subject: "全部科目", keyword: "", type: "全部", flags: "", page: 1, folder: "" },
   wrongFilter: { subject: "全部科目", type: "全部" },
-  favFilter: { subject: "全部科目", type: "全部", folder: "all" },
+  favFilter: { subject: "全部科目", type: "全部", folder: "all", keyword: "", cross: false },
   importFlow: null,
   settings: { choiceAutoSubmit: false, progressStyle: "bar" },
 };
@@ -642,29 +642,27 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
 
   // 收藏夹列表（供「仅刷收藏夹」选具体收藏夹；fav 已指定时只用于提示名）
   let folders = [];
-  if (!wrong) {
-    try { folders = ((await api("GET", "/api/favorites")).folders) || []; } catch (e) { folders = []; }
-  }
+  try { folders = ((await api("GET", "/api/favorites")).folders) || []; } catch (e) { folders = []; }
   const favFolderName = (typeof fav === "string" && fav)
     ? ((folders.find((x) => x.id === fav) || {}).name || "收藏夹") : "";
-  const favOptions = `<select class="answer-input" id="p-fav-folder" style="display:none;width:auto;margin-top:6px">`
+  const favSelId = (typeof fav === "string" && fav) ? fav : "__all__";
+  const favOptions = `<select class="answer-input" id="p-fav-folder" style="display:${fav ? "" : "none"};width:auto;margin-top:6px">`
     + `<option value="__all__">全部收藏夹（${ov.totalStar || 0} 题）</option>`
-    + folders.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}（${x.count} 题）</option>`).join("")
+    + folders.map((x) => `<option value="${esc(x.id)}"${x.id === favSelId ? " selected" : ""}>${esc(x.name)}（${x.count} 题）</option>`).join("")
     + `</select>`;
 
-  const wrongLine = wrong
-    ? `<p class="small muted">本次为<b>错题复习</b>：答对会自动移出错题本，仍答错的会更新时间戳继续保留。</p>`
-    : fav
-      ? `<p class="small muted">本次为<b>收藏夹刷题</b>：${favFolderName ? `只刷收藏夹「<b>${esc(favFolderName)}</b>」里的题目。` : "只刷你加入收藏夹（⭐）的题目。"}</p>`
-      : `<div class="form-group">
-          <label style="display:flex;align-items:center;gap:8px;font-weight:400">
-            <input type="checkbox" id="p-wrong"> 仅刷错题（从错题本抽取）
-          </label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:400">
-            <input type="checkbox" id="p-fav"> 仅刷收藏夹（从收藏夹抽取）
-          </label>
-          ${favOptions}
-        </div>`;
+  const wrongLine = `<div class="form-group">
+      ${wrong ? `<p class="small muted">本次为<b>错题复习</b>：答对会自动移出错题本，仍答错的会更新时间戳继续保留。</p>` : ""}
+      ${fav ? `<p class="small muted">本次为<b>收藏夹刷题</b>：${favFolderName ? `只刷收藏夹「<b>${esc(favFolderName)}</b>」里的题目。` : "只刷你加入收藏夹（⭐）的题目。"}</p>` : ""}
+      <label style="display:flex;align-items:center;gap:8px;font-weight:400">
+        <input type="checkbox" id="p-wrong"${wrong ? " checked" : ""}> 仅刷错题（从错题本抽取）
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:400">
+        <input type="checkbox" id="p-fav"${fav ? " checked" : ""}> 仅刷收藏夹（从收藏夹抽取）
+      </label>
+      ${favOptions}
+      <p class="small muted">两个都勾 = 只刷收藏夹里的错题。</p>
+    </div>`;
 
   const m = openModal(`
     <div class="modal-head"><h3>开始刷题</h3><button class="modal-close">✕</button></div>
@@ -691,17 +689,13 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
   $$(".mode-tab", m.mask).forEach((t) => t.addEventListener("click", () => {
     $$(".mode-tab", m.mask).forEach((x) => x.classList.toggle("active", x === t));
   }));
-  // 「仅刷错题」和「仅刷收藏夹」互斥；勾上收藏夹时显示选收藏夹的下拉
-  const cbWrong = m.mask.querySelector("#p-wrong");
-  const cbFav = m.mask.querySelector("#p-fav");
+  // 「仅刷错题」和「仅刷收藏夹」可同时勾选（= 收藏夹错题）；勾上收藏夹时显示选收藏夹的下拉
+  const cbW = m.mask.querySelector("#p-wrong");
+  const cbF = m.mask.querySelector("#p-fav");
   const favSel = m.mask.querySelector("#p-fav-folder");
-  if (cbWrong && cbFav) {
-    cbWrong.addEventListener("change", () => {
-      if (cbWrong.checked) { cbFav.checked = false; if (favSel) favSel.style.display = "none"; }
-    });
-    cbFav.addEventListener("change", () => {
-      if (cbFav.checked) cbWrong.checked = false;
-      if (favSel) favSel.style.display = cbFav.checked ? "" : "none";
+  if (cbF) {
+    cbF.addEventListener("change", () => {
+      if (favSel) favSel.style.display = cbF.checked ? "" : "none";
     });
   }
   m.mask.addEventListener("click", async (e) => {
@@ -719,8 +713,8 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
     const modeVal = modeTab ? modeTab.dataset.mode : "all";
     const wrongChecked = wrong ? true : !!(m.mask.querySelector("#p-wrong") && m.mask.querySelector("#p-wrong").checked);
     let favChecked;
-    if (fav) {
-      favChecked = fav;   // 指定了收藏夹（true=全部 / id=某个）
+    if (typeof fav === "string" && fav) {
+      favChecked = fav;   // 指定了某个收藏夹
     } else if (m.mask.querySelector("#p-fav") && m.mask.querySelector("#p-fav").checked) {
       const sel = m.mask.querySelector("#p-fav-folder");
       const v = sel ? sel.value : "__all__";
@@ -754,6 +748,18 @@ async function buildPool(cfg) {
         records = records.filter((r) => r.question_type === "简答题" || r.question_type === "证明题");
       } else {
         records = records.filter((r) => r.question_type === typeLabel);
+      }
+    }
+    if (cfg.fav) {
+      /* 收藏夹 + 错题：只保留收藏夹里的错题 */
+      const favId = (typeof cfg.fav === "string" && cfg.fav && cfg.fav !== "all") ? cfg.fav : "";
+      if (favId) {
+        const fd = await api("GET", `/api/favorites/${encodeURIComponent(favId)}`);
+        const keys = new Set(((fd && fd.items) || []).filter((r) => r.found && r.question)
+          .map((r) => r.subject + "\u0001" + r.question.text));
+        records = records.filter((r) => keys.has(r.subject + "\u0001" + r.question.text));
+      } else {
+        records = records.filter((r) => r.question && r.question.flag_star);
       }
     }
     return records.map((r) => ({
@@ -974,8 +980,8 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     startPos = restoredHistory.length;
     // 老格式（只有 remaining、没有 done）仍按「从第 N 题续做」显示
     doneBefore = doneRaw.length ? 0 : Math.max(0, totalBase - pool.length);
-    wrong = String(pr.mode || "").endsWith("wrong");
-    fav = String(pr.mode || "").endsWith("fav");
+    wrong = String(pr.mode || "").includes("wrong");
+    fav = String(pr.mode || "").includes("fav");
     // 只有进度里真的记成「所有科目」才算混合；mode 为 "all" 只是「全部题目」模式，
     // 拿 mode.startsWith("all") 判断会把单科进度误标成混合科目
     const mixed = !pr.subject || pr.subject === "所有科目";
@@ -1002,7 +1008,8 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     wrong = !!cfg.wrong;
     fav = cfg.fav || false;   // 可能是 true（全部收藏夹）或某个收藏夹 id
     if (pool.length === 0) {
-      toast(cfg.wrong ? "所选范围内没有可复习的错题"
+      toast(cfg.wrong && cfg.fav ? "所选范围内没有收藏夹里的错题"
+        : cfg.wrong ? "所选范围内没有可复习的错题"
         : cfg.fav ? "所选范围内没有已收藏的题目"
         : "所选范围内没有符合条件的题目", "info");
       return;
@@ -1155,7 +1162,7 @@ function renderPracticeQuestion(view, p) {
   const idx = p.doneBefore + cur + 1;
   const scopeName = p.cfg.scope.type === "all" ? "全部科目混合" : (p.cfg.scope.name || "");
 
-  let modeTxt = p.wrong ? "错题复习" : (p.fav ? "收藏夹刷题" : "刷题");
+  let modeTxt = (p.wrong && p.fav) ? "收藏夹错题" : (p.wrong ? "错题复习" : (p.fav ? "收藏夹刷题" : "刷题"));
   if (p.cfg.typeLabel) modeTxt += ` · ${p.cfg.typeLabel}`;
 
   const canPrev = cur > 0 && !!p.history[cur - 1];
@@ -1671,7 +1678,7 @@ function renderPracticeResult(view, p) {
           <div class="small muted">正确率</div>
         </div>
         <div style="flex:1;min-width:200px">
-          <div style="font-weight:700;font-size:17px">${esc(scopeName)} · ${p.wrong ? "错题复习" : (p.fav ? "收藏夹刷题" : "刷题")}</div>
+          <div style="font-weight:700;font-size:17px">${esc(scopeName)} · ${(p.wrong && p.fav) ? "收藏夹错题" : (p.wrong ? "错题复习" : (p.fav ? "收藏夹刷题" : "刷题"))}</div>
           <div class="small muted">共 ${p.stats.total} 题，答对 ${p.stats.correct} 题，答错 ${p.stats.wrong} 题</div>
         </div>
       </div>
@@ -1755,7 +1762,7 @@ function defaultSessionName(p, snap) {
   };
   const subject = (snap && snap.subject) || "刷题";
   const label = typeName[p.modeKey] || (p.cfg && p.cfg.typeLabel) || "全部题目";
-  const suffix = p.wrong ? "（错题复习）" : (p.fav ? "（收藏夹）" : "");
+  const suffix = (p.wrong && p.fav) ? "（收藏夹错题）" : (p.wrong ? "（错题复习）" : (p.fav ? "（收藏夹）" : ""));
   return `${subject}|${label}${suffix}`;
 }
 
@@ -1963,6 +1970,11 @@ async function renderWrong(view) {
    收藏夹（可以建多个；同一道题可同时属于多个收藏夹）
    ============================================================ */
 
+/* 搜索归一化：去掉所有空白并转小写（与后端 keyword_matches 一致，多行题干也能跨行搜） */
+function normSearchText(s) {
+  return String(s == null ? "" : s).replace(/[\s\u3000\u00a0\u200b]+/g, "").toLowerCase();
+}
+
 async function renderFavorites(view) {
   const f = state.favFilter;
   if (!f.folder) f.folder = "all";
@@ -1996,6 +2008,11 @@ async function renderFavorites(view) {
   let shown = all;
   if (f.subject !== "全部科目") shown = shown.filter((it) => it.subject === f.subject);
   if (f.type !== "全部") shown = shown.filter((it) => it.label === f.type);
+  if (f.keyword) {
+    const kw = normSearchText(f.keyword);
+    if (kw) shown = shown.filter((it) => normSearchText(it.text).includes(kw));
+  }
+  if (f.cross) shown = shown.filter((it) => it.flag_cross);
 
   const folderChips = `
     <button class="chip ${f.folder === "all" ? "active" : ""}" data-k="folder" data-v="all">全部收藏 (${favList.total || 0})</button>` +
@@ -2006,16 +2023,20 @@ async function renderFavorites(view) {
   const chipType = `<button class="chip ${f.type === "全部" ? "active" : ""}" data-k="type" data-v="全部">全部题型</button>` +
     types.map((t) => `<button class="chip ${f.type === t ? "active" : ""}" data-k="type" data-v="${esc(t)}">${esc(t)} (${typeCounts[t]})</button>`).join("");
 
+  const crossCount = all.filter((it) => it.flag_cross).length;
+  const chipFlag = `<button class="chip ${!f.cross ? "active" : ""}" data-k="cross" data-v="">全部标记</button>` +
+    `<button class="chip ${f.cross ? "active" : ""}" data-k="cross" data-v="1">❌ 带红叉 (${crossCount})</button>`;
   const rows = shown.length === 0
     ? `<div class="empty"><div class="big">${all.length === 0 ? "⭐" : "🔍"}</div>${all.length === 0
         ? (f.folder === "all" ? "还没有收藏的题目：在题目上点 ⭐ 即可选收藏夹加入。" : "这个收藏夹还是空的：在题目上点 ⭐ 选它即可加入。")
-        : "没有符合条件的收藏题目。"}</div>`
+        : (f.keyword ? `没搜到含「${esc(f.keyword)}」的收藏题目。` : "没有符合条件的收藏题目。")}</div>`
     : shown.map((it) => `
       <div class="wrong-item" data-subj="${esc(it.subject)}" data-idx="${it.index}">
         <div class="wrong-head">
           ${badgeHtml(it.label)}
           <span class="q-subject">${esc(it.subject)}</span>
           <span class="q-count">题库第 ${it.index + 1} 题</span>
+          ${flagHtml(it)}
           <div class="wrong-actions">
             <button class="btn btn-sm btn-ghost" data-a="review">复习本题</button>
             <button class="btn btn-sm btn-ghost" data-a="pick">收藏夹…</button>
@@ -2033,7 +2054,7 @@ async function renderFavorites(view) {
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <div>
           <h2>收藏夹</h2>
-          <div class="sub">共 ${folders.length} 个收藏夹 · 已收藏 ${favList.total || 0} 题（同一题可加入多个收藏夹）</div>
+          <div class="sub">共 ${folders.length} 个收藏夹 · 已收藏 ${favList.total || 0} 题${shown.length !== all.length ? ` · 当前显示 ${shown.length} 题` : ""}（同一题可加入多个收藏夹）</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${curFolder ? `<button class="btn btn-ghost" id="btn-fav-rename">✎ 重命名</button>` : ""}
@@ -2042,9 +2063,15 @@ async function renderFavorites(view) {
         </div>
       </div>
     </div>
+    <div class="search-bar">
+      <input class="search-input" id="fav-kw" placeholder="搜索收藏题目…（忽略空格与换行，多行题干可跨行搜）" value="${esc(f.keyword)}">
+      <button class="btn btn-primary" id="btn-fav-search">搜索</button>
+      ${f.keyword ? `<button class="btn btn-ghost" id="btn-fav-search-clear">清除搜索</button>` : ""}
+    </div>
     <div class="filter-chips">${folderChips}</div>
     <div class="filter-chips">${chipSubject}</div>
     <div class="filter-chips">${chipType}</div>
+    <div class="filter-chips">${chipFlag}</div>
     ${rows}`;
 
   $$(".chip", view).forEach((c) => c.addEventListener("click", async () => {
@@ -2062,11 +2089,22 @@ async function renderFavorites(view) {
       render();
       return;
     }
-    if (k === "folder") { f.folder = v; f.subject = "全部科目"; f.type = "全部"; }
+    if (k === "folder") { f.folder = v; f.subject = "全部科目"; f.type = "全部"; f.keyword = ""; f.cross = false; }
     if (k === "subject") f.subject = v;
     if (k === "type") f.type = v;
+    if (k === "cross") f.cross = v === "1";
     render();
   }));
+
+  const favKw = $("#fav-kw", view);
+  if (favKw) {
+    const doFavSearch = () => { f.keyword = favKw.value.trim(); render(); };
+    const btnFavSearch = $("#btn-fav-search", view);
+    if (btnFavSearch) btnFavSearch.addEventListener("click", doFavSearch);
+    favKw.addEventListener("keydown", (e) => { if (e.key === "Enter") doFavSearch(); });
+    const btnFavClear = $("#btn-fav-search-clear", view);
+    if (btnFavClear) btnFavClear.addEventListener("click", () => { f.keyword = ""; render(); });
+  }
 
   view.onclick = async (e) => {
     const btn = e.target.closest("[data-a]");
@@ -2156,12 +2194,16 @@ async function renderLibrary(view) {
   const f = state.libFilter;
   const ov = await getOverview();
   const allSubjects = ov.grades.flatMap((g) => g.subjects);
+  const favList = await api("GET", "/api/favorites");
+  const folders = (favList && favList.folders) || [];
+  if (f.folder && !folders.some((x) => x.id === f.folder)) f.folder = "";
 
   const params = new URLSearchParams();
   if (f.subject !== "全部科目") params.set("subject", f.subject);
   if (f.keyword) params.set("keyword", f.keyword);
   if (f.type && f.type !== "全部") params.set("type", f.type);
   if (f.flags) params.set("flags", f.flags);
+  if (f.folder) params.set("folder", f.folder);
   params.set("page", String(f.page));
   params.set("pageSize", "20");
   const data = await api("GET", `/api/questions?${params.toString()}`);
@@ -2666,6 +2708,10 @@ async function openImportModal(ov, currentSubject) {
             <option value="cross">❌ 红叉标记</option>
             <option value="any">星或叉标记</option>
           </select>
+          <select class="answer-input" id="fav-sel" style="width:auto" title="按收藏夹筛选">
+            <option value="">全部收藏夹</option>
+            ${folders.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}（${x.count}）</option>`).join("")}
+          </select>
           <button class="btn btn-primary" id="btn-search">搜索</button>
         </div>
         <div class="muted small" style="margin-bottom:10px">共 <b>${data.total}</b> 条结果</div>
@@ -2696,9 +2742,11 @@ async function openImportModal(ov, currentSubject) {
 
   $("#type-sel", view).value = f.type;
   $("#flag-sel", view).value = f.flags || "";
+  const favSelEl = $("#fav-sel", view);
+  if (favSelEl) favSelEl.value = f.folder || "";
 
   $$(".subj-item", view).forEach((b) => b.addEventListener("click", () => {
-    f.subject = b.dataset.subj; f.keyword = ""; f.flags = ""; f.page = 1; render();
+    f.subject = b.dataset.subj; f.keyword = ""; f.flags = ""; f.folder = ""; f.page = 1; render();
   }));
 
   /* 侧栏下方：查重（当前科目） */
@@ -2761,6 +2809,7 @@ async function openImportModal(ov, currentSubject) {
   kw.addEventListener("keydown", (e) => { if (e.key === "Enter") doSearch(); });
   $("#type-sel", view).addEventListener("change", (e) => { f.type = e.target.value; f.page = 1; render(); });
   $("#flag-sel", view).addEventListener("change", (e) => { f.flags = e.target.value; f.page = 1; render(); });
+  $("#fav-sel", view).addEventListener("change", (e) => { f.folder = e.target.value; f.page = 1; render(); });
   const goPage = (p) => { const np = Math.max(1, Math.min(pages, Math.floor(p) || 1)); if (np !== f.page) { f.page = np; render(); } };
   $("#pg-first", view).addEventListener("click", () => goPage(1));
   $("#pg-last", view).addEventListener("click", () => goPage(pages));

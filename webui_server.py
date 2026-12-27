@@ -194,12 +194,20 @@ def _load_progress_summary():
 def handle_questions(query):
     """
     题目列表/搜索
-    参数: subject(空=全部科目)  keyword  type/label  flags(star|cross|any)  page  pageSize
+    参数: subject(空=全部科目)  keyword  type/label  flags(star|cross|any)  folder(收藏夹id)  page  pageSize
     """
     subject = query.get("subject", [""])[0]
     keyword = query.get("keyword", [""])[0].strip()
     type_filter = query.get("type", [""])[0].strip()
     flags_filter = query.get("flags", [""])[0].strip()
+    folder_filter = query.get("folder", [""])[0].strip()
+    folder_keys = None
+    if folder_filter:
+        folder = favorites.get(folder_filter)
+        if folder is None:
+            folder_keys = set()      # 收藏夹不存在：筛不出任何题
+        else:
+            folder_keys = {(it.get("subject"), it.get("text")) for it in (folder.get("items") or [])}
     try:
         page = max(1, int(query.get("page", ["1"])[0]))
         page_size = min(2000, max(1, int(query.get("pageSize", ["50"])[0])))
@@ -216,6 +224,8 @@ def handle_questions(query):
         questions = load_questions(s)
         for i, q in enumerate(questions):
             if not keyword_matches(q.text, keyword):
+                continue
+            if folder_keys is not None and (s, q.text) not in folder_keys:
                 continue
             if type_filter and not _match_label(q, type_filter):
                 continue
@@ -278,6 +288,60 @@ def handle_add_question(body):
     return {"ok": True, "index": len(questions) - 1, "item": _q_to_item(q, subject, len(questions) - 1)}
 
 
+def _rename_progress_refs(progress, subject, old_text, new_text):
+    """把进度快照里引用旧题干的条目改成新题干（done / remaining）。返回改动条数"""
+    n = 0
+    for key in ("done", "remaining"):
+        for it in (progress.get(key) or []):
+            if isinstance(it, dict) and it.get("subject") == subject and it.get("text") == old_text:
+                it["text"] = new_text
+                n += 1
+    return n
+
+
+def _sync_question_text_refs(subject, old_text, new_text):
+    """题目题干被修改后，同步收藏夹 / 错题本 / 刷题进度 / 存档会话里对旧题干的引用。
+
+    这些数据都按「科目 + 题干」认题，题干变了不同步就会变成找不到的孤儿条目。
+    """
+    if not old_text or old_text == new_text:
+        return {}
+    res = {}
+    res["favorites"] = favorites.rename_question(subject, old_text, new_text)
+
+    records = load_wrong_records()
+    n = 0
+    for r in records:
+        if r.subject == subject and r.question_text == old_text:
+            r.question_text = new_text
+            n += 1
+    if n:
+        save_wrong_records(records)
+    res["wrong"] = n
+
+    prog = load_brush_progress()
+    if isinstance(prog, dict):
+        n = _rename_progress_refs(prog, subject, old_text, new_text)
+        if n:
+            save_brush_progress(prog)
+        res["progress"] = n
+
+    try:
+        import saved_sessions
+        sessions = saved_sessions.load_all()
+        n = 0
+        for it in sessions:
+            p = it.get("progress")
+            if isinstance(p, dict):
+                n += _rename_progress_refs(p, subject, old_text, new_text)
+        if n:
+            saved_sessions._write(sessions)
+        res["sessions"] = n
+    except Exception:
+        res["sessions"] = 0
+    return res
+
+
 def handle_update_question(body):
     """修改题目 body: {subject, index, question:{...}}"""
     subject = (body.get("subject") or "").strip()
@@ -294,8 +358,11 @@ def handle_update_question(body):
     except Exception as e:
         raise ValueError(f"题目数据不合法: {e}")
     q.subject = subject
+    old_text = questions[index].text
     questions[index] = q
     save_questions(subject, questions)
+    if old_text != q.text:
+        _sync_question_text_refs(subject, old_text, q.text)   # 题干变了：同步收藏夹/错题本/进度里的引用
     return {"ok": True, "item": _q_to_item(q, subject, index)}
 
 

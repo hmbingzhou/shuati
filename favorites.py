@@ -202,3 +202,31 @@ def remove_question(subject, text):
     if removed:
         _write(folders)
     return removed
+
+
+def rename_question(subject, old_text, new_text):
+    """题目题干被修改后，把收藏夹里引用旧题干的条目同步成新题干（返回改动条数）。
+
+    同一收藏夹里若已存在新题干的条目，则把旧条目丢掉（避免重复）。"""
+    if not old_text or old_text == new_text:
+        return 0
+    folders = load_all()
+    changed = 0
+    for f in folders:
+        items = f.get("items") or []
+        has_new = any(it.get("subject") == subject and it.get("text") == new_text for it in items)
+        out = []
+        for it in items:
+            if it.get("subject") == subject and it.get("text") == old_text:
+                changed += 1
+                if has_new:
+                    continue          # 已有新题干条目：直接删掉旧条目
+                it["text"] = new_text
+                has_new = True
+                out.append(it)
+            else:
+                out.append(it)
+        f["items"] = out
+    if changed:
+        _write(folders)
+    return changed

@@ -134,6 +134,29 @@ favorites._write([{
 det = S.handle_favorite_detail("f_stale")
 check("找不到的题 found=False 但仍列出", len(det["items"]) == 1 and det["items"][0]["found"] is False, det["items"])
 
+# ---------- 8) 题干被修改：收藏夹同步（可筛选到、计数不变、旧条目去重） ----------
+f9 = favorites.create("改题干测试")
+favorites.add_item(f9["id"], "Python", "PY 题0")
+qs = QM.load_questions("Python")
+d = qs[0].to_dict(); d["text"] = "PY 题0（改）"
+res = S.handle_update_question({"subject": "Python", "index": 0, "question": d})
+check("改题干成功", res.get("ok") is True, res)
+names = [it["text"] for it in favorites.items_of(f9["id"])]
+check("收藏夹条目跟着改成新题干", "PY 题0（改）" in names and "PY 题0" not in names, names)
+det = S.handle_favorite_detail(f9["id"])
+check("改题干后收藏夹仍能解析到题", bool(det["items"]) and det["items"][0]["found"] is True, det["items"])
+q = S.handle_questions({"folder": [f9["id"]]})
+check("按收藏夹筛选能找到改后的题", q["total"] == 1, q["total"])
+
+f10 = favorites.create("改题干去重")
+favorites.add_item(f10["id"], "Python", "PY 题0（改）")
+favorites.add_item(f10["id"], "Python", "PY 题0（新）")   # 新题干条目已存在
+qn = QM.load_questions("Python")
+d2 = qn[0].to_dict(); d2["text"] = "PY 题0（新）"
+S.handle_update_question({"subject": "Python", "index": 0, "question": d2})
+names2 = [it["text"] for it in favorites.items_of(f10["id"])]
+check("新题干已在收藏夹时旧条目被去重", names2.count("PY 题0（新）") == 1 and "PY 题0（改）" not in names2, names2)
+
 shutil.rmtree(HOME, ignore_errors=True)
 print("\n" + ("收藏夹自检全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)

@@ -134,14 +134,22 @@ vm.runInContext(src, ctx, { filename: "app.js" });
   check("收藏夹选择器可新建收藏夹", /data-act="new-folder"/.test(src) && /POST", "\/api\/favorites", \{ name \}/.test(src));
   check("开始刷题弹窗有仅刷收藏夹选项", /id="p-fav"/.test(src));
   check("开始刷题弹窗能选具体收藏夹", /id="p-fav-folder"/.test(src) && /仅刷收藏夹（从收藏夹抽取）/.test(src));
-  check("两个复选框互斥", /cbWrong\.addEventListener\("change"[\s\S]{0,160}cbFav\.checked = false/.test(src)
-    && /cbFav\.addEventListener\("change"[\s\S]{0,160}cbWrong\.checked = false/.test(src));
+  check("错题和收藏夹可同时勾选（不再互斥）", !/cbFav\.checked = false/.test(src) && !/cbWrong\.checked = false/.test(src));
+  check("收藏夹错题：错题池按收藏夹过滤", /if \(cfg\.fav\) \{[\s\S]{0,600}flag_star/.test(src));
+  check("收藏夹错题模式文案", /"收藏夹错题"/.test(src));
   check("首页混合刷题有仅收藏按钮", /id="btn-mix-fav"/.test(src));
   check("收藏夹页面有新建收藏夹入口", /data-k="new-folder"/.test(src) && /新建收藏夹/.test(src));
   check("收藏夹页面有重命名/删除按钮", /id="btn-fav-rename"/.test(src) && /id="btn-fav-delete"/.test(src));
   check("收藏夹页面有复习收藏按钮", /id="btn-fav-review-all"/.test(src));
   check("收藏夹页面有移出按钮", /data-a="unstar"/.test(src) && /移出本收藏夹/.test(src));
   check("收藏夹页面按收藏夹筛选", /data-k="folder"/.test(src) && /全部收藏 \(/.test(src));
+  check("收藏夹页面有搜索框", /id="fav-kw"/.test(src) && /id="btn-fav-search"/.test(src));
+  check("收藏夹搜索归一化（忽略空白大小写）", /function normSearchText/.test(src) && /normSearchText\(it\.text\)\.includes\(kw\)/.test(src));
+  check("收藏夹搜索按回车触发", /favKw\.addEventListener\("keydown"/.test(src));
+  check("收藏夹页面可按红叉筛选", /data-k="cross"/.test(src) && /if \(f\.cross\) shown = shown\.filter\(\(it\) => it\.flag_cross\)/.test(src));
+  check("收藏夹卡片带 ⭐/❌ 标记按钮", /\$\{flagHtml\(it\)\}/.test(src));
+  check("题库管理可按收藏夹筛选", /id="fav-sel"/.test(src) && /params\.set\("folder", f\.folder\)/.test(src));
+  check("服务端 /api/questions 支持 folder", /folder_filter = query\.get\("folder"/.test(fs.readFileSync(path.join(__dirname, "webui_server.py"), "utf8")));
   check("buildPool 支持按收藏夹 id 取题", /\/api\/favorites\/\$\{encodeURIComponent\(favId\)\}/.test(src));
   check("收藏夹模式显示为收藏夹刷题", /"收藏夹刷题"/.test(src));
   check("答题 mode 传 fav", /p\.wrong \? "wrong" : \(p\.fav \? "fav" : "all"\)/.test(src));
@@ -154,6 +162,8 @@ vm.runInContext(src, ctx, { filename: "app.js" });
   check("删题时同步清理收藏夹", /favorites\.remove_question/.test(srv));
   check("flag_star 与收藏夹同步", /def _sync_favorite_star/.test(srv));
   check("收藏夹模块存在", fs.existsSync(path.join(__dirname, "favorites.py")));
+  check("改题干会同步收藏夹", /favorites\.rename_question\(subject, old_text, new_text\)/.test(srv)
+    && /def rename_question/.test(fs.readFileSync(path.join(__dirname, "favorites.py"), "utf8")));
 
   console.log(fails ? `\n失败 ${fails} 项` : "\n收藏夹回归全部通过 ✔");
   process.exit(fails ? 1 : 0);
