@@ -119,6 +119,12 @@ v1fn = {"type": "填空题", "text": "public class 【1】 { public static 【2�
 qfn = Question.from_dict(v1fn)
 check("v1 填空【N】多空拆解", qfn.blank_count() == 2 and qfn.check_answer(["A", "B"]) and not qfn.check_answer(["A", "C"]))
 
+v1fm = {"type": "填空题", "text": "已知【1】和（ ）还有（  ）。", "answer": "甲 乙", "subject": "旧"}
+qfm = Question.from_dict(v1fm)
+check("v1 填空：已有【N】时括号不再算空位（按【N】拆成 1 空整串）",
+      qfm.blank_count() == 1 and len(qfm.answer) == 1 and qfm.answer[0].get("accept") == ["甲 乙"],
+      qfm.answer)
+
 # ---- 填空整串模式(whole:true) 往返与判分 ----
 wraw = {"type": "填空题", "text": "写出程序输出（整串比对）", "answer": {"whole": True, "items": [{"accept": ["Hello 1"]}]}, "subject": "Java"}
 qw = Question.from_dict(wraw)

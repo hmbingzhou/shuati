@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from file_import import parse_file, parse_text  # noqa: E402
+from file_import import parse_file, parse_text, _number_blanks  # noqa: E402
 
 fails = []
 
@@ -257,6 +257,37 @@ check("填空：____ 编号成【1】", len(ds8) >= 1 and "【1】" in ds8[0]["t
 check("填空：多个 ____ 依次编号", len(ds8) >= 2 and "【1】" in ds8[1]["text"] and "【2】" in ds8[1]["text"],
       ds8[1]["text"] if len(ds8) >= 2 else None)
 check("填空：空括号也编号", len(ds8) >= 3 and "【1】" in ds8[2]["text"], ds8[2]["text"] if len(ds8) >= 3 else None)
+
+# ---------- 12.8) 题干已有【N】编号空位时，不再把 () / ____ 当空位 ----------
+check("已有【1】时不再把 ____ 编号成空位",
+      _number_blanks("已知【1】与____") == "已知【1】与____", _number_blanks("已知【1】与____"))
+check("已有【2】时不再把（ ）编号成空位",
+      _number_blanks("已知【2】与（ ）") == "已知【2】与（ ）", _number_blanks("已知【2】与（ ）"))
+check("已有【1】时不再把空括号 () 编号成空位",
+      _number_blanks("f() 的结果是【1】") == "f() 的结果是【1】", _number_blanks("f() 的结果是【1】"))
+check("没有编号时仍把括号/下划线编号（原有行为）",
+      _number_blanks("前____与（ ）后") == "前【1】与【2】后", _number_blanks("前____与（ ）后"))
+t9 = """1. 已知【1】表示总数，且题干里还有 ____ 与（ ）这些记号。
+答案：甲
+"""
+ds9 = parse_text(t9)
+check("解析：已有【1】的题干不再多出空位",
+      len(ds9) >= 1 and "【1】" in ds9[0]["text"] and "【2】" not in ds9[0]["text"]
+      and "____" in ds9[0]["text"] and "（ ）" in ds9[0]["text"],
+      ds9[0]["text"] if ds9 else None)
+
+# ---------- 12.9) 迁移工具同样：已有【N】编号空位时不再识别括号/下划线 ----------
+import migrate_questions  # noqa: E402
+
+check("迁移：已有【N】时不再把 ____ 当空位",
+      migrate_questions.canonicalize_fill_text("已知【1】与____")[0] == "已知【1】与____",
+      migrate_questions.canonicalize_fill_text("已知【1】与____"))
+check("迁移：已有【N】时不再把（ ）当空位",
+      migrate_questions.canonicalize_fill_text("已知【1】与（ ）")[0] == "已知【1】与（ ）",
+      migrate_questions.canonicalize_fill_text("已知【1】与（ ）"))
+check("迁移：没有编号时仍把 ____ 编号成【1】",
+      migrate_questions.canonicalize_fill_text("已知____")[0] == "已知【1】",
+      migrate_questions.canonicalize_fill_text("已知____"))
 
 # ---------- 13) 真 .doc 且无转换工具 → 明确报错 ----------
 import doc_convert  # noqa: E402

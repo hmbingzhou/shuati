@@ -100,8 +100,14 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
   const brackets = vm.runInContext('blankTagHtml("用（  ）实现参照完整性。")', ctx);
   check("空括号也编号成【1】", brackets.includes("【1】"), brackets);
   const mixed = vm.runInContext('blankTagHtml("已有【1】和____")', ctx);
-  check("已有【N】时不重复编号（接着编成【2】）",
-    mixed.includes("【1】") && mixed.includes("【2】") && !mixed.includes("____"), mixed);
+  check("已有【N】时不再把 ____ 当空位（原样保留）",
+    mixed.includes("【1】") && !mixed.includes("【2】") && mixed.includes("____"), mixed);
+  const mixedParen = vm.runInContext('blankTagHtml("已有【1】和（ ）")', ctx);
+  check("已有【N】时不再把（ ）当空位（原样保留）",
+    mixedParen.includes("【1】") && !mixedParen.includes("【2】") && mixedParen.includes("（ ）"), mixedParen);
+  const mixedCall = vm.runInContext('blankTagHtml("已知【1】，调用 f() 即可")', ctx);
+  check("已有【N】时不再把空括号 f() 当空位",
+    mixedCall.includes("【1】") && !mixedCall.includes("【2】") && mixedCall.includes("f()"), mixedCall);
   check("编号都包成 blank-tag 标签", (two.match(/class="blank-tag"/g) || []).length === 2, two);
 
   /* ---------- 7) 作答框支持多行（整串填空 / 计算题） ---------- */

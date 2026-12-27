@@ -385,8 +385,11 @@ class FillBlankQuestion(Question):
         s = str(raw or "").strip()
         nums = [int(x) for x in BLANK_MARK_RE.findall(self.text or "")]
         n_marks = max(nums, default=0)
-        n_paren = len(re.findall(r"[（(]\s{1,}[）)]", self.text or ""))
-        n = max(n_marks, n_paren, 1)
+        if n_marks:
+            n = n_marks   # 题干已有【N】编号空位：不再把括号当空位
+        else:
+            n_paren = len(re.findall(r"[（(]\s{1,}[）)]", self.text or ""))
+            n = max(n_paren, 1)
         tokens = re.split(r"\s+", s) if s else []
         if len(tokens) >= n:
             items = [{"accept": [t]} for t in tokens[:max(n - 1, 0)]]

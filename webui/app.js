@@ -1247,10 +1247,12 @@ function fmtUserAnswer(val) {
 
 function blankTagHtml(text) {
   /* 题干静态展示：把空位标记 【N】 渲染成占位标签；
-     若题干里还有未编号的 ____ / （ ），按出现顺序自动补上编号 */
-  let s = String(text == null ? "" : text);
-  s = s.replace(/(【\s*\d+\s*】)/g, (m) => `<span class="blank-tag">${esc(m)}</span>`);
-  const used = new Set((s.match(/【\s*(\d+)\s*】/g) || []).map((x) => parseInt(String(x).replace(/\D/g, ""), 10)));
+     题干里没有【N】编号时，才把未编号的 ____ / （ ） 按出现顺序自动补编号 */
+  const raw = String(text == null ? "" : text);
+  let s = raw.replace(/(【\s*\d+\s*】)/g, (m) => `<span class="blank-tag">${esc(m)}</span>`);
+  // 题干已有【N】编号空位时，不再把 () / （ ） / ____ 这些符号当成额外空位
+  if (/【\s*\d+\s*】/.test(raw)) return s;
+  const used = new Set();
   let next = 1;
   s = s.replace(/（\s*）|\(\s*\)|_{2,}/g, () => {
     while (used.has(next)) next++;

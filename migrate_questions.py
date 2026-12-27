@@ -67,14 +67,17 @@ def _write(path, obj):
 # ---------------------------------------------------------------- 填空迁移 ----------------------------------------------------------------
 
 def _find_blank_spans(text):
-    """返回 [(start, end, kind, number_or_None)]，按文本顺序"""
+    """返回 [(start, end, kind, number_or_None)]，按文本顺序
+
+    题干里已有【N】编号空位时只认这些编号，不再把 () / ____ 当空位。"""
     spans = []
     for m in MARK_RE.finditer(text):
         spans.append((m.start(), m.end(), "mark", int(m.group(1))))
-    for m in PAREN_RE.finditer(text):
-        spans.append((m.start(), m.end(), "paren", None))
-    for m in UNDER_RE.finditer(text):
-        spans.append((m.start(), m.end(), "under", None))
+    if not spans:
+        for m in PAREN_RE.finditer(text):
+            spans.append((m.start(), m.end(), "paren", None))
+        for m in UNDER_RE.finditer(text):
+            spans.append((m.start(), m.end(), "under", None))
     spans.sort(key=lambda s: (s[0], s[1]))
     return spans
 
