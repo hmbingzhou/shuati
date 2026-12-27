@@ -18,6 +18,10 @@ check("不再有旧的单个选项 textarea", !/id="q-options"/.test(src) && !/o
 check("选项区是列表容器", /id="q-options-list"/.test(src) && /id="q-opt-add"/.test(src));
 check("每个选项一个 textarea", /<textarea class="answer-input q-opt-text"/.test(src));
 check("选项有删除按钮", /class="btn btn-ghost btn-sm q-opt-del"/.test(src));
+check("选项行用独立类 .q-opt-row（不与填空行 .fill-editor-row 共用）",
+  /<div class="q-opt-row">/.test(src) && !/fill-editor-row q-opt-row/.test(src));
+check("填空收集跳过不是填空的行（不会对 null 读 dataset）",
+  /const acc = \$\("\.fe-accept", row\);\s*\n\s*if \(!acc\) return;/.test(src));
 check("编辑时逐项载入选项（保留选项内换行）",
   /item\.options\.map\(\(\[, txt\]\) => txt\)/.test(src) && !/item\.options\.map\(\(\[, txt\]\) => txt\)\.join\("\\n"\)/.test(src),
   "仍在 join(\"\\n\")");

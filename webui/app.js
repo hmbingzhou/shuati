@@ -3290,7 +3290,7 @@ async function openQuestionEditor(item, onSaved) {
   /* 选项编辑：每个选项一个可多行的输入框（选项文本里的换行原样保留） */
   function optRowHtml(text, i) {
     const key = LETTERS[i] || "";
-    return `<div class="fill-editor-row q-opt-row">
+    return `<div class="q-opt-row">
       <span class="fill-idx q-opt-key">${esc(key)}</span>
       <textarea class="answer-input q-opt-text" rows="1" placeholder="选项 ${esc(key)} 内容（可多行）"
         style="flex:1;min-width:120px;min-height:34px;resize:vertical">${esc(text || "")}</textarea>
@@ -3519,9 +3519,12 @@ async function openQuestionEditor(item, onSaved) {
     const rows = $$(".fill-editor-row", m.mask);
     const items = [];
     rows.forEach((row) => {
-      const i = Number($(".fe-accept", row).dataset.i);
-      const acceptRaw = $(".fe-accept", row).value;
-      const groupRaw = Number($(".fe-group", row).value) || 0;
+      const acc = $(".fe-accept", row);
+      if (!acc) return;   // 不是填空行（防御：其它编辑行不许带 .fill-editor-row）
+      const i = Number(acc.dataset.i);
+      const acceptRaw = acc.value;
+      const grp = $(".fe-group", row);
+      const groupRaw = Number(grp ? grp.value : 0) || 0;
       const accept = acceptRaw.split("|").map((s) => s.trim()).filter(Boolean);
       const it = { accept };
       if (groupRaw > 0) it.group = groupRaw;
