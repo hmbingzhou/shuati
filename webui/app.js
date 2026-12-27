@@ -1078,14 +1078,22 @@ async function renderPractice(view) {
         </div>` : ""}
       ${sessions.length ? `
         <div class="card" style="padding:14px 18px;margin-bottom:18px">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
             <span style="font-size:20px">💾</span>
             <div style="font-weight:700">已保存的进度（${sessions.length}）</div>
             <div class="small muted">开始新的刷题也不会被覆盖</div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <label class="small" style="display:flex;align-items:center;gap:4px;cursor:pointer">
+                <input type="checkbox" id="saved-check-all"> 全选
+              </label>
+              <button class="btn btn-sm btn-red-ghost" id="saved-del-checked" disabled>删除所选</button>
+            </div>
           </div>
           <div class="saved-list">
             ${sessions.map((s) => `
               <div class="saved-item" data-id="${esc(s.id)}">
+                <input type="checkbox" class="saved-check" data-id="${esc(s.id)}" title="选中后可批量删除"
+                  style="flex:0 0 auto;width:16px;height:16px;cursor:pointer">
                 <div style="flex:1;min-width:180px">
                   <div style="font-weight:600">${esc(s.name)}</div>
                   <div class="small muted">
@@ -1109,7 +1117,45 @@ async function renderPractice(view) {
     if (resume) resume.addEventListener("click", () => startResumeSession());
     const openCfg = $("#open-cfg", view);
     if (openCfg) openCfg.addEventListener("click", () => openPracticeConfig());
+
+    /* 已保存的进度：多选删除 */
+    const savedChecks = () => $$(".saved-check", view);
+    const syncSavedSel = () => {
+      const checks = savedChecks();
+      const n = checks.filter((c) => c.checked).length;
+      const delBtn = $("#saved-del-checked", view);
+      if (delBtn) {
+        delBtn.disabled = n === 0;
+        delBtn.textContent = n ? `删除所选（${n}）` : "删除所选";
+      }
+      const chkAll = $("#saved-check-all", view);
+      if (chkAll) chkAll.checked = checks.length > 0 && n === checks.length;
+    };
+    const chkAllEl = $("#saved-check-all", view);
+    if (chkAllEl) chkAllEl.addEventListener("change", () => {
+      savedChecks().forEach((c) => { c.checked = chkAllEl.checked; });
+      syncSavedSel();
+    });
+    const delCheckedEl = $("#saved-del-checked", view);
+    if (delCheckedEl) delCheckedEl.addEventListener("click", async () => {
+      const ids = savedChecks().filter((c) => c.checked).map((c) => c.dataset.id);
+      if (!ids.length) return;
+      const ok = await confirmModal({
+        title: "删除选中的进度",
+        message: `确定删除选中的 <b>${ids.length}</b> 份进度吗？删除后无法找回。`,
+        okText: "删除", danger: true,
+      });
+      if (!ok) return;
+      let removed = 0;
+      for (const id of ids) {
+        try { await api("DELETE", `/api/sessions/${encodeURIComponent(id)}`); removed++; } catch (e) { /* api 已提示 */ }
+      }
+      if (removed) toast(`已删除 ${removed} 份进度`, "ok");
+      render();
+    });
     view.onclick = (e) => {
+      const chk = e.target && e.target.closest ? e.target.closest(".saved-check") : null;
+      if (chk) { syncSavedSel(); return; }
       const btn = e.target && e.target.closest ? e.target.closest(".saved-item button") : null;
       if (!btn) return;
       const item = btn.closest(".saved-item");

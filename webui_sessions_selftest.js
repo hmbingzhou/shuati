@@ -103,6 +103,20 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
   check("每项有「继续」和「删除」按钮",
     (home.match(/>▶ 继续</g) || []).length === 2 && (home.match(/>删除</g) || []).length === 2, home.slice(0, 400));
   check("提示开始新刷题不会覆盖", home.includes("开始新的刷题也不会被覆盖"));
+  /* 多选删除 */
+  check("已保存进度每项带多选复选框",
+    (home.match(/class="saved-check"/g) || []).length === 2, home.slice(0, 600));
+  check("有全选复选框", home.includes('id="saved-check-all"'));
+  check("有删除所选按钮（初始禁用）",
+    home.includes('id="saved-del-checked"') && /id="saved-del-checked"[^>]*disabled/.test(home), home.slice(0, 600));
+  const srcAll = fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8");
+  check("多选删除：确认后逐个 DELETE /api/sessions/<id>",
+    /savedChecks\(\)\.filter\(\(c\) => c\.checked\)/.test(srcAll)
+    && /for \(const id of ids\)[\s\S]{0,220}DELETE", `\/api\/sessions\/\$\{encodeURIComponent\(id\)\}`/.test(srcAll));
+  check("全选会勾选全部进度", /savedChecks\(\)\.forEach\(\(c\) => \{ c\.checked = chkAllEl\.checked; \}\)/.test(srcAll));
+  check("勾选变化同步按钮计数与全选状态",
+    /delBtn\.disabled = n === 0/.test(srcAll) && /删除所选（\$\{n\}）/.test(srcAll)
+    && /chkAll\.checked = checks\.length > 0 && n === checks\.length/.test(srcAll));
 
   /* ---------- 2) 没有保存时，不显示这一块 ---------- */
   sessions.length = 0;
