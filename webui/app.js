@@ -3241,9 +3241,12 @@ async function openQuestionEditor(item, onSaved) {
         </div>
       </div>
       <div class="form-group" id="q-options-group" style="display:none">
-        <label>选项（每行一个选项，自动编号 A/B/C…；选项文本可含图片名）</label>
-        <div style="margin-bottom:6px"><button type="button" class="btn btn-ghost q-tool-btn" data-tool="optimg">🖼 在选项区插入图片行</button></div>
-        <textarea class="answer-input" id="q-options" rows="4" placeholder="选项内容1&#10;选项内容2&#10;选项内容3"></textarea>
+        <label>选项（每个选项一个输入框，可多行；自动编号 A/B/C…；选项文本可含图片名）</label>
+        <div style="margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost q-tool-btn" data-tool="optimg">🖼 插入图片选项</button>
+          <button type="button" class="btn btn-ghost q-tool-btn" id="q-opt-add">＋ 添加选项</button>
+        </div>
+        <div id="q-options-list"></div>
       </div>
       <div class="form-group" id="q-blanks-group" style="display:none">
         <label>填空答案（每空：可接受答案用 | 分隔；组号相同的空可互换顺序）</label>
@@ -3281,15 +3284,53 @@ async function openQuestionEditor(item, onSaved) {
   const ansLabel = $("#q-answer-label", m.mask);
   const tip = $("#q-tip", m.mask);
   const textTa = $("#q-text", m.mask);
-  const optTa = $("#q-options", m.mask);
+  const optList = $("#q-options-list", m.mask);
   const textHint = $("#q-text-hint", m.mask);
 
-  /* 初始填入选项 */
-  if (isEdit && Array.isArray(item.options)) {
-    optTa.value = item.options.map(([, txt]) => txt).join("\n");
+  /* 选项编辑：每个选项一个可多行的输入框（选项文本里的换行原样保留） */
+  function optRowHtml(text, i) {
+    const key = LETTERS[i] || "";
+    return `<div class="fill-editor-row q-opt-row">
+      <span class="fill-idx q-opt-key">${esc(key)}</span>
+      <textarea class="answer-input q-opt-text" rows="1" placeholder="选项 ${esc(key)} 内容（可多行）"
+        style="flex:1;min-width:120px;min-height:34px;resize:vertical">${esc(text || "")}</textarea>
+      <button type="button" class="btn btn-ghost btn-sm q-opt-del" title="删除这个选项">✕</button>
+    </div>`;
+  }
+  function fitOptTextareas() {
+    $$(".q-opt-text", m.mask).forEach((ta) => {
+      ta.style.height = "auto";
+      ta.style.height = Math.max(34, Number(ta.scrollHeight) || 0) + "px";
+    });
+  }
+  function renumberOptRows() {
+    $$(".q-opt-row", m.mask).forEach((row, i) => {
+      const key = LETTERS[i] || "";
+      const k = $(".q-opt-key", row);
+      if (k) k.textContent = key;
+      const ta = $(".q-opt-text", row);
+      if (ta) ta.placeholder = `选项 ${key} 内容（可多行）`;
+    });
+  }
+  function renderOptionRows(values) {
+    const vals = (Array.isArray(values) && values.length) ? values : ["", "", "", ""];
+    optList.innerHTML = vals.map((v, i) => optRowHtml(v, i)).join("");
+    renumberOptRows();
+    fitOptTextareas();
+  }
+  function addOptionRow(text) {
+    optList.insertAdjacentHTML("beforeend", optRowHtml(text || "", $$(".q-opt-row", m.mask).length));
+    renumberOptRows();
+    fitOptTextareas();
   }
 
-  const currentOptionLines = () => optTa.value.split("\n").map((s) => s.trim()).filter(Boolean);
+  /* 初始填入选项（编辑时把每个选项原样放回各自的输入框，换行不丢） */
+  renderOptionRows(isEdit && Array.isArray(item.options) && item.options.length
+    ? item.options.map(([, txt]) => txt) : null);
+
+  const currentOptionLines = () => $$(".q-opt-text", m.mask)
+    .map((ta) => String(ta.value || "").trim())
+    .filter(Boolean);
 
   /* 填空编辑器（随题干空位数刷新） */
   let blankItems = [];
@@ -3373,8 +3414,8 @@ async function openQuestionEditor(item, onSaved) {
     if (tool === "blank") insertBlank();
     else if (tool === "img") openImagePicker((name) => insertAtCursor(textTa, `[${name}]`), curSubject);
     else if (tool === "optimg") openImagePicker((name) => {
-      optTa.value = optTa.value ? optTa.value.replace(/\s*$/, "") + "\n" + `[${name}]` : `[${name}]`;
-      refreshAnswerUI();
+      addOptionRow(`[${name}]`);
+      refreshAnswerUI(true);
     }, curSubject);
     /* 题后配图按钮在“题后配图”区块内动态生成，统一由下面的遮罩委托处理，避免重复绑定 */
   }));
@@ -3389,7 +3430,7 @@ async function openQuestionEditor(item, onSaved) {
     if (addBtn) openStemPick();
   });
 
-  function refreshAnswerUI() {
+  function refreshAnswerUI(keepAns) {
     const t = typeSel.value;
     const isChoice = t === "单选题" || t === "多选题";
     optGroup.style.display = isChoice ? "" : "none";
@@ -3399,6 +3440,9 @@ async function openQuestionEditor(item, onSaved) {
     ansLabel.textContent = (t === "简答题" || t === "证明题") ? "参考答案" : (t === "计算题" ? "参考答案（计算结果）" : "答案");
     const lines = isChoice ? currentOptionLines() : [];
     const letters = LETTERS.slice(0, lines.length);
+    // 选项变动时保留用户已填的答案（重建答案框会清掉它）
+    const prevAnsEl = $("#q-ans", m.mask);
+    const keepVal = keepAns && prevAnsEl ? prevAnsEl.value : null;
 
     if (t === "判断题") {
       tip.textContent = "";
@@ -3414,8 +3458,11 @@ async function openQuestionEditor(item, onSaved) {
       ansWrap.innerHTML = `<textarea class="answer-input" id="q-ans" rows="3" placeholder="参考答案"></textarea>`;
     }
 
-    /* 回填已有答案 */
-    if (isEdit && itemAnswer !== undefined && itemAnswer !== null) {
+    /* 回填已有答案：选项变动时保留用户当前输入，其余情况用题目原答案 */
+    if (keepVal !== null) {
+      const el = $("#q-ans", m.mask);
+      if (el) el.value = keepVal;
+    } else if (isEdit && itemAnswer !== undefined && itemAnswer !== null) {
       if (t === "判断题") { const el = $("#q-ans", m.mask); if (el) el.value = itemAnswer === "错误" ? "错误" : "正确"; }
       else if (t === "单选题") { const el = $("#q-ans", m.mask); if (el && typeof itemAnswer === "string") el.value = itemAnswer.trim().toUpperCase(); }
       else if (t === "多选题") { const el = $("#q-ans", m.mask); if (el) el.value = typeof itemAnswer === "string" ? itemAnswer : (itemAnswer && itemAnswer.items ? "" : String(itemAnswer)); }
@@ -3445,7 +3492,26 @@ async function openQuestionEditor(item, onSaved) {
     if (t !== "填空题") textHint.textContent = t === "填空题" ? textHint.textContent : "";
   }
   typeSel.addEventListener("change", refreshAnswerUI);
-  optTa.addEventListener("input", refreshAnswerUI);
+  // 选项输入：自动长高 + 刷新「有效选项」提示（保留正在填的答案）
+  optList.addEventListener("input", (e) => {
+    if (!e.target || !e.target.closest || !e.target.closest(".q-opt-text")) return;
+    fitOptTextareas();
+    refreshAnswerUI(true);
+  });
+  // 删除选项
+  optList.addEventListener("click", (e) => {
+    const del = e.target && e.target.closest && e.target.closest(".q-opt-del");
+    if (!del) return;
+    const row = del.closest(".q-opt-row");
+    if (row) row.remove();
+    renumberOptRows();
+    refreshAnswerUI(true);
+  });
+  const addOptBtn = $("#q-opt-add", m.mask);
+  if (addOptBtn) addOptBtn.addEventListener("click", () => {
+    addOptionRow("");
+    refreshAnswerUI(true);
+  });
   textTa.addEventListener("input", refreshBlankRows);
   refreshAnswerUI();
 
@@ -3501,7 +3567,8 @@ async function openQuestionEditor(item, onSaved) {
     if (t === "单选题" || t === "多选题") {
       const lines = currentOptionLines();
       if (lines.length === 0) throw new Error("请至少输入一个选项");
-      const options = lines.map((ln, i) => [LETTERS[i], ln.replace(/^[A-Za-z][.)、．．\s]+/, "").trim()]);
+      // 只去掉明确的「A.」「B)」这类选项编号前缀；不能把 "y = x + 1" 里的首字母+空格当编号剥掉
+      const options = lines.map((ln, i) => [LETTERS[i], ln.replace(/^[A-Za-z][.)、．]\s*/, "").trim()]);
       if (t === "多选题" && options.length < 2) throw new Error("多选题至少需要两个选项");
       const valid = options.map(([l]) => l);
       let answer = String(ansEl.value).trim().toUpperCase().replace(/\s/g, "");
@@ -3544,7 +3611,7 @@ async function openQuestionEditor(item, onSaved) {
       if (await doSave()) {
         onSaved();
         textTa.value = "";
-        optTa.value = "";
+        renderOptionRows(null);
         blankItems = [];
         stemImgs = [];
         refreshStemImgs();
