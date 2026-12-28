@@ -772,6 +772,7 @@ async function buildPool(cfg) {
       choice_type: r.question.choice_type,
       flag_star: !!r.question.flag_star,
       flag_cross: !!r.question.flag_cross,
+      images: Array.isArray(r.question.images) ? r.question.images.slice() : [],  // 题后配图：不带上刷题时图片就不显示
       blankCount: r.question.blankCount,      // 错题复习同样要带，否则填空只出 1 个空
       wholeString: !!r.question.wholeString,
       answerText: r.question.answerText,      // 简答/证明的「查看答案」要用
@@ -823,6 +824,7 @@ async function buildPool(cfg) {
     choice_type: it.choice_type,
     flag_star: !!it.flag_star,
     flag_cross: !!it.flag_cross,
+    images: Array.isArray(it.images) ? it.images.slice() : [],  // 题后配图：不带上刷题时图片就不显示
     blankCount: it.blankCount,        // 填空题空位数：不带上就只渲染 1 个输入框
     wholeString: !!it.wholeString,    // 整串比对模式：单输入 + 整串提交
     answerText: it.answerText,        // 参考答案：简答/证明的「查看答案」要用
@@ -936,6 +938,7 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     choice_type: r.question ? r.question.choice_type : null,
     flag_star: r.question ? !!r.question.flag_star : false,
     flag_cross: r.question ? !!r.question.flag_cross : false,
+    images: r.question && Array.isArray(r.question.images) ? r.question.images.slice() : [],  // 题后配图
     blankCount: r.question ? r.question.blankCount : 0,
     wholeString: r.question ? !!r.question.wholeString : false,
     // 参考答案：简答/证明的「查看答案」靠它；不带上，续做后就会显示「无参考答案」
