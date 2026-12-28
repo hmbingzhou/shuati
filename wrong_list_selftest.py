@@ -79,6 +79,33 @@ res = S.handle_wrong_list({"subject": ["数据库原理"], "type": ["单选题"]
 check("科目+题型同时筛选", sorted(it["index"] for it in res["items"]) == [1, 2],
       [(it["index"], it["question_text"]) for it in res["items"]])
 
+# ---------- 5) 多选删除：?indexes=... 按原始下标批量删 ----------
+QM.save_wrong_records(records)
+res = S.handle_wrong_delete({"indexes": ["0,2"]})
+left = [r.question_text for r in QM.load_wrong_records()]
+check("indexes 批量删除两条", res.get("removed") == 2, res)
+check("批量删除删对条目（留下 db 1、mao 1）", left == ["db 1", "mao 1"], left)
+
+QM.save_wrong_records(records)
+res = S.handle_wrong_delete({"indexes": ["3,1,1"]})
+left = [r.question_text for r in QM.load_wrong_records()]
+check("indexes 乱序/重复也能删对（去重后剩 py 1、db 2）",
+      res.get("removed") == 2 and left == ["py 1", "db 2"], (res, left))
+
+QM.save_wrong_records(records)
+try:
+    S.handle_wrong_delete({"indexes": ["0,9"]})
+    check("indexes 越界时报错", False)
+except ValueError as e:
+    check("indexes 越界时报错", "超出范围" in str(e), str(e))
+check("越界报错时数据没被改", len(QM.load_wrong_records()) == 4, len(QM.load_wrong_records()))
+
+try:
+    S.handle_wrong_delete({"indexes": [""]})
+    check("indexes 为空时报错", False)
+except ValueError as e:
+    check("indexes 为空时报错", "未选择" in str(e), str(e))
+
 shutil.rmtree(HOME, ignore_errors=True)
 print("\n" + ("错题本列表 index 自检全部通过 ✔" if not fails else f"失败 {len(fails)} 项: {fails}"))
 sys.exit(1 if fails else 0)

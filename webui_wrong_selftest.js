@@ -62,6 +62,7 @@ const ctx = {
   setTimeout, clearTimeout, setInterval, clearInterval,
   Math, JSON, Date, Promise, Set, Map, Array, Object, String, Number, Boolean, RegExp, Error,
   encodeURIComponent, decodeURIComponent, encodeURI, isNaN, parseInt, parseFloat,
+  URLSearchParams, URL,
   toast() {}, Blob: class {}, navigator: { sendBeacon: () => true },
   fetch: async (url, opts) => {
     const method = (opts && opts.method) || "GET";
@@ -145,7 +146,23 @@ vm.runInContext(src, ctx, { filename: "app.js" });
   check("render() 每次先清空 view.onclick", /view\.onclick = null;/.test(src), "render 里没清理");
   check("不再往 #view 上 addEventListener(\"click\")", !/view\.addEventListener\("click"/.test(src),
     "还有 view.addEventListener click（会越绑越多）");
-  check("错题本点击处理改用 view.onclick", /view\.onclick = async \(e\) => \{\s*\n\s*const expandEl/.test(src));
+  check("错题本点击处理改用 view.onclick", /view\.onclick = async \(e\) => \{\s*\n\s*const chk =/.test(src));
+
+  /* ---------- 5) 错题本支持多选删除 ---------- */
+  await ctx.renderWrong(viewEl);
+  const whtml = viewEl.innerHTML;
+  check("错题本每条渲染出复选框", (whtml.match(/class="wrong-check"/g) || []).length === 2, whtml.slice(0, 400));
+  check("错题本页面有全选复选框", whtml.includes('id="wrong-check-all"'));
+  check("错题本页面有删除所选按钮", whtml.includes('id="btn-del-checked"'));
+  check("错题本 checkbox 带原始错题下标", /class="wrong-check" data-idx="7"/.test(whtml) && /class="wrong-check" data-idx="8"/.test(whtml),
+    whtml.match(/class="wrong-check"[^>]*/g));
+  check("多选删除：拿到勾选的下标", /wrongChecks\(\)\.filter\(\(c\) => c\.checked\)\.map\(\(c\) => Number\(c\.dataset\.idx\)\)/.test(src));
+  check("多选删除走 DELETE /api/wrong?indexes=...",
+    /DELETE", `\/api\/wrong\?indexes=\$\{idxs\.join\(","\)\}`/.test(src));
+  check("全选会勾选全部错题", /wrongChecks\(\)\.forEach\(\(c\) => \{ c\.checked = wrongChkAll\.checked; \}\)/.test(src));
+  check("勾选变化同步按钮计数与全选状态",
+    /delBtn\.textContent = n \? `删除所选（\$\{n\}）` : "删除所选"/.test(src)
+    && /chkAll\.checked = checks\.length > 0 && n === checks\.length/.test(src));
 
   console.log(fails ? `\n失败 ${fails} 项` : "\n错题复习回归全部通过 ✔");
   process.exit(fails ? 1 : 0);

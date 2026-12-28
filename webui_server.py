@@ -516,14 +516,33 @@ def handle_wrong_list(query):
 
 def handle_wrong_delete(query):
     """
-    删除错题记录（二选一）：
+    删除错题记录：
       ?all=1                          -> 清空错题本
       ?index=N                        -> 删除第 N 条（文件中的顺序）
+      ?indexes=N,M,...                -> 批量删除多条（原文件下标，内部按倒序删避免下标漂移）
       ?subject=&question_text=        -> 删除该题的所有错题记录
     """
     if query.get("all", [""])[0] == "1":
         save_wrong_records([])
         return {"ok": True, "message": "错题本已清空"}
+
+    if "indexes" in query:
+        raw = query.get("indexes", [""])[0]
+        try:
+            idxs = sorted({int(x) for x in raw.split(",") if x.strip() != ""})
+        except ValueError:
+            raise ValueError("无效序号")
+        if not idxs:
+            raise ValueError("未选择要删除的错题记录")
+        if idxs[0] < 0:
+            raise ValueError("无效序号")
+        records = load_wrong_records()
+        if idxs[-1] >= len(records):
+            raise ValueError("错题记录序号超出范围")
+        for i in sorted(idxs, reverse=True):
+            records.pop(i)
+        save_wrong_records(records)
+        return {"ok": True, "removed": len(idxs), "message": f"已删除 {len(idxs)} 条错题记录"}
 
     if "index" in query:
         try:

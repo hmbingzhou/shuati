@@ -1918,6 +1918,8 @@ async function renderWrong(view) {
     : shown.map((r) => `
       <div class="wrong-item" data-idx="${r.index}">
         <div class="wrong-head">
+          <input type="checkbox" class="wrong-check" data-idx="${r.index}" title="选中后可批量删除"
+            style="flex:0 0 auto;width:16px;height:16px;cursor:pointer">
           ${badgeHtml(r.question_type)}
           <span class="q-subject">${esc(r.subject)}</span>
           ${r.found ? "" : '<span class="stale-tip">题目已不在题库中</span>'}
@@ -1938,7 +1940,11 @@ async function renderWrong(view) {
     <div class="page-head">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <div><h2>错题本</h2><div class="sub">共 ${all.length} 条错题记录（复习中答对会自动移除）</div></div>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label class="small" style="display:flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="wrong-check-all"> 全选
+          </label>
+          <button class="btn btn-red-ghost" id="btn-del-checked" ${shown.length === 0 ? "disabled" : ""}>删除所选</button>
           <button class="btn btn-ghost" id="btn-export-wrong" ${all.length === 0 ? "disabled" : ""}>⬇ 导出</button>
           <button class="btn btn-primary" id="btn-review-all" ${all.length === 0 ? "disabled" : ""}>▶ 复习全部错题</button>
           <button class="btn btn-red-ghost" id="btn-clear-all" ${all.length === 0 ? "disabled" : ""}>清空错题本</button>
@@ -1956,7 +1962,45 @@ async function renderWrong(view) {
     render();
   }));
 
+  /* 错题本：多选删除 */
+  const wrongChecks = () => $$(".wrong-check", view);
+  const syncWrongSel = () => {
+    const checks = wrongChecks();
+    const n = checks.filter((c) => c.checked).length;
+    const delBtn = $("#btn-del-checked", view);
+    if (delBtn) {
+      delBtn.disabled = n === 0;
+      delBtn.textContent = n ? `删除所选（${n}）` : "删除所选";
+    }
+    const chkAll = $("#wrong-check-all", view);
+    if (chkAll) chkAll.checked = checks.length > 0 && n === checks.length;
+  };
+  const wrongChkAll = $("#wrong-check-all", view);
+  if (wrongChkAll) wrongChkAll.addEventListener("change", () => {
+    wrongChecks().forEach((c) => { c.checked = wrongChkAll.checked; });
+    syncWrongSel();
+  });
+  const wrongDelChecked = $("#btn-del-checked", view);
+  if (wrongDelChecked) wrongDelChecked.addEventListener("click", async () => {
+    const idxs = wrongChecks().filter((c) => c.checked).map((c) => Number(c.dataset.idx));
+    if (!idxs.length) return;
+    const ok = await confirmModal({
+      title: "删除选中的错题记录",
+      message: `确定删除选中的 <b>${idxs.length}</b> 条错题记录吗？删除后无法找回。`,
+      okText: "删除", danger: true,
+    });
+    if (!ok) return;
+    try {
+      await api("DELETE", `/api/wrong?indexes=${idxs.join(",")}`);
+    } catch (err) { return; }
+    toast(`已删除 ${idxs.length} 条错题记录`, "ok");
+    invalidateOverview();
+    render();
+  });
+
   view.onclick = async (e) => {
+    const chk = e.target && e.target.closest ? e.target.closest(".wrong-check") : null;
+    if (chk) { syncWrongSel(); return; }
     const expandEl = e.target.closest("[data-a='expand']");
     if (expandEl) { expandEl.classList.toggle("clamped"); return; }
 
