@@ -103,5 +103,29 @@ const q3 = { type: "判断题", text: "1+1=2", answer: "正确", label: "判断�
 const r3 = run(q3);
 check("判断题仍是选项按钮", r3.area.innerHTML.includes("tf-btn"));
 
+/* ---------- 答案/解析可插入图片（简答/证明/计算题 + 题目解析） ---------- */
+const src = fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8");
+check("简答/证明/计算题答案区有「在答案里插入图片」按钮",
+  /data-tool="ansimg"[\s\S]{0,40}在答案里插入图片/.test(src));
+check("题目解析区有「在解析里插入图片」按钮",
+  /data-tool="explainimg"[\s\S]{0,40}在解析里插入图片/.test(src));
+check("插入答案图片：选中图片后把 [图名] 插到 #q-ans",
+  /data-tool="ansimg"[\s\S]{0,600}insertAtCursor\(el, `\[\$\{name\}\]`\)/.test(src));
+check("插入解析图片：选中图片后把 [图名] 插到 #q-explain",
+  /data-tool="explainimg"[\s\S]{0,600}insertAtCursor\(el, `\[\$\{name\}\]`\)/.test(src));
+check("参考答案展示用 renderRichText（支持 [图名] 渲染成图片）",
+  /renderRichText\(h\.correctAnswer \|\| "（无参考答案）"\)/.test(src)
+  && /renderRichText\(ansTxt \|\| "（无参考答案）"\)/.test(src));
+check("题目详情/查重/错题本/收藏夹的答案改用 renderRichText",
+  /font-weight:700">\$\{renderRichText\(ansShow\(item, item\.answer\)\)\}/.test(src)
+  && /答案：<b>\$\{renderRichText\(ansShow\(it, it\.answer\)\)\}<\/b>/.test(src)
+  && /wa-correct">\$\{renderRichText\(r\.correct_answer \|\| "（空）"\)\}/.test(src)
+  && /wa-correct">\$\{renderRichText\(ansShow\(it, it\.answer\)\)\}/.test(src));
+check("解析本身用 renderRichText 显示",
+  /<div class="q-explain-body">\$\{renderRichText\(t\)\}<\/div>/.test(src));
+const rendered = ctx.renderRichText("如右图 [数据结构/1.png]\n第二行");
+check("renderRichText 把 [图名] 渲染成图片并保留换行",
+  rendered.includes('src="pictures/' + encodeURI("数据结构/1.png") + '"') && rendered.includes("\n"), rendered);
+
 console.log("\n" + (fails ? `失败 ${fails} 项` : "简答/证明「查看答案」模式回归全部通过 ✔"));
 process.exit(fails ? 1 : 0);

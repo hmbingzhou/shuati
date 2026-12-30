@@ -1202,7 +1202,7 @@ function reviewHtmlFor(q, h, cur) {
   return `
     <div class="feedback ${h.correct ? "correct" : "wrong"}">
       <div class="fb-title">${title}</div>
-      <div class="fb-line">正确答案：<b>${esc(ansShow(q, h.correctAnswer))}</b></div>
+      <div class="fb-line">正确答案：<b>${renderRichText(ansShow(q, h.correctAnswer))}</b></div>
       <div class="fb-line">你的答案：${esc(h.userAnswer || "（未作答）")}</div>
     </div>${explainHtml(q)}`;
 }
@@ -1606,7 +1606,7 @@ function finishAnsweredResult(view, p, q, userAnswer, correct, correctText, fbEl
     fbEl.innerHTML = `
       <div class="feedback ${correct ? "correct" : (partial ? "neutral" : "wrong")}">
         <div class="fb-title">${correct ? "✅ 回答正确！" : (partial ? `🟡 部分正确（本题得 ${Math.round(got * 100)}%）` : "❌ 回答错误！")}</div>
-        ${correct ? "" : `<div class="fb-line">正确答案：<b>${esc(correctText)}</b></div>
+        ${correct ? "" : `<div class="fb-line">正确答案：<b>${renderRichText(correctText)}</b></div>
         <div class="fb-line">你的答案：${esc(fmtUserAnswer(userAnswer))}</div>`}
         ${partial ? `<div class="hint">漏选按比例给分，错选零容忍；本题仍计入错题本。</div>` : ""}
       </div>${explainHtml(q)}`;
@@ -1934,7 +1934,7 @@ async function renderWrong(view) {
         <div class="wrong-text clamped" data-a="expand">${renderRichText(r.question_text)}</div>
         <div class="wrong-answer-line">
           <span>我的答案 <span class="wa-wrong">${esc(r.wrong_answer || "（空）")}</span></span>
-          <span>正确答案 <span class="wa-correct">${esc(r.correct_answer || "（空）")}</span></span>
+          <span>正确答案 <span class="wa-correct">${renderRichText(r.correct_answer || "（空）")}</span></span>
           <span class="wa-time">🕐 ${esc(r.timestamp || "")}</span>
         </div>
       </div>`).join("");
@@ -2143,7 +2143,7 @@ async function renderFavorites(view) {
         </div>
         <div class="wrong-text">${questionBodyHtml(it)}</div>
         <div class="wrong-answer-line">
-          <span>正确答案 <span class="wa-correct">${esc(ansShow(it, it.answer))}</span></span>
+          <span>正确答案 <span class="wa-correct">${renderRichText(ansShow(it, it.answer))}</span></span>
         </div>
       </div>`).join("");
 
@@ -2994,7 +2994,7 @@ function dupDetailHtml(it, tag) {
     <div style="margin-bottom:6px"><span class="badge badge-${esc(it.label)}">${esc(it.label)}</span> ${tag}#${it.index + 1}</div>
     <div class="q-text" style="font-size:14.5px">${questionBodyHtml(it)}</div>
     ${optsHtml}
-    <div class="small" style="margin-top:4px;white-space:pre-wrap">答案：<b>${esc(ansShow(it, it.answer))}</b></div>`;
+    <div class="small" style="margin-top:4px;white-space:pre-wrap">答案：<b>${renderRichText(ansShow(it, it.answer))}</b></div>`;
 }
 
 async function openDuplicates(subject, threshold = 60) {
@@ -3174,7 +3174,7 @@ function openQuestionDetail(item) {
       <div class="q-text">${questionBodyHtml(item)}</div>
       ${optsHtml}
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-        <div class="small" style="white-space:pre-wrap"><b>正确答案：</b><span style="color:var(--green);font-weight:700">${esc(ansShow(item, item.answer))}</span></div>
+        <div class="small" style="white-space:pre-wrap"><b>正确答案：</b><span style="color:var(--green);font-weight:700">${renderRichText(ansShow(item, item.answer))}</span></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -3361,6 +3361,9 @@ async function openQuestionEditor(item, onSaved) {
       </div>
       <div class="form-group">
         <label>题目解析（可选；答完题后显示在下方，留空则不显示任何东西）</label>
+        <div style="margin-bottom:6px">
+          <button type="button" class="btn btn-ghost btn-sm" data-tool="explainimg">🖼 在解析里插入图片</button>
+        </div>
         <textarea class="answer-input" id="q-explain" rows="3"
                   placeholder="为什么选这个、考点是什么、易错点在哪…">${isEdit ? esc(item.explain || "") : ""}</textarea>
       </div>
@@ -3525,7 +3528,26 @@ async function openQuestionEditor(item, onSaved) {
       return;
     }
     const addBtn = e.target && e.target.closest && e.target.closest('[data-tool="stemimg"]');
-    if (addBtn) openStemPick();
+    if (addBtn) { openStemPick(); return; }
+    // 在「参考答案」（简答/证明/计算）里插入图片
+    const ansImgBtn = e.target && e.target.closest && e.target.closest('[data-tool="ansimg"]');
+    if (ansImgBtn) {
+      const cs = String((isEdit ? item.subject : "") || (($("#q-subject", m.mask) || {}).value || "")).trim();
+      openImagePicker((name) => {
+        const el = $("#q-ans", m.mask);
+        if (el) insertAtCursor(el, `[${name}]`);
+      }, cs);
+      return;
+    }
+    // 在「题目解析」里插入图片
+    const explainImgBtn = e.target && e.target.closest && e.target.closest('[data-tool="explainimg"]');
+    if (explainImgBtn) {
+      const cs = String((isEdit ? item.subject : "") || (($("#q-subject", m.mask) || {}).value || "")).trim();
+      openImagePicker((name) => {
+        const el = $("#q-explain", m.mask);
+        if (el) insertAtCursor(el, `[${name}]`);
+      }, cs);
+    }
   });
 
   function refreshAnswerUI(keepAns) {
@@ -3553,7 +3575,10 @@ async function openQuestionEditor(item, onSaved) {
       ansWrap.innerHTML = `<textarea class="answer-input" id="q-ans" rows="2" placeholder="如：ABD"></textarea>`;
     } else if (t === "简答题" || t === "证明题" || t === "计算题") {
       tip.textContent = "";
-      ansWrap.innerHTML = `<textarea class="answer-input" id="q-ans" rows="3" placeholder="参考答案"></textarea>`;
+      ansWrap.innerHTML = `<div style="margin-bottom:6px">
+          <button type="button" class="btn btn-ghost btn-sm" data-tool="ansimg">🖼 在答案里插入图片</button>
+        </div>
+        <textarea class="answer-input" id="q-ans" rows="3" placeholder="参考答案"></textarea>`;
     }
 
     /* 回填已有答案：选项变动时保留用户当前输入，其余情况用题目原答案 */
