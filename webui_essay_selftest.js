@@ -127,5 +127,29 @@ const rendered = ctx.renderRichText("如右图 [数据结构/1.png]\n第二行")
 check("renderRichText 把 [图名] 渲染成图片并保留换行",
   rendered.includes('src="pictures/' + encodeURI("数据结构/1.png") + '"') && rendered.includes("\n"), rendered);
 
+/* ---------- 按题型拆开：简答/证明/计算 各自独立模式 ---------- */
+check("按题型有简答题/证明题/计算题三个选项按钮",
+  /data-mode="by_type_essay">简答题</.test(src)
+  && /data-mode="by_type_proof">证明题</.test(src)
+  && /data-mode="by_type_calc">计算题</.test(src));
+check("TYPE_OF_MODE 三种题型分别映射",
+  /by_type_essay: "简答题", by_type_proof: "证明题", by_type_calc: "计算题"/.test(src));
+check("不再有「简答证明」合并模式", !/简答证明/.test(src));
+check("错题/收藏夹「复习全部」的题型映射带计算题",
+  (src.match(/"计算题": "by_type_calc"/g) || []).length >= 2);
+
+/* ---------- 编辑题目：简答/证明/计算可相互转换 ---------- */
+check("编辑时简答/证明/计算题型可改",
+  /CONVERTIBLE_TYPES = \["简答题", "证明题", "计算题"\]/.test(src)
+  && /const typeChoices = \(isEdit && CONVERTIBLE_TYPES\.includes\(initType\)\) \? CONVERTIBLE_TYPES : Q_TYPE_NAMES;/.test(src));
+check("题型下拉编辑时按可转换条件决定是否禁用",
+  /id="q-type" \$\{canEditType \? "" : "disabled"\}/.test(src));
+check("切换题型时保留已填答案", /typeSel\.addEventListener\("change", \(\) => refreshAnswerUI\(true\)\)/.test(src));
+
+/* ---------- 证明/计算题型标签有颜色 ---------- */
+const cssSrc = fs.readFileSync(path.join(__dirname, "webui", "style.css"), "utf8");
+check("证明题 badge 有颜色", /\.badge-证明题 \{ background: #[0-9a-fA-F]{6}; color: #[0-9a-fA-F]{6}; \}/.test(cssSrc));
+check("计算题 badge 有颜色", /\.badge-计算题 \{ background: #[0-9a-fA-F]{6}; color: #[0-9a-fA-F]{6}; \}/.test(cssSrc));
+
 console.log("\n" + (fails ? `失败 ${fails} 项` : "简答/证明「查看答案」模式回归全部通过 ✔"));
 process.exit(fails ? 1 : 0);

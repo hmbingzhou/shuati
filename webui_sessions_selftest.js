@@ -221,7 +221,9 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8")
     [{ modeKey: "all", wrong: false, cfg: {} }, "数据结构", "数据结构|全部题目"],
     [{ modeKey: "by_type_choice", wrong: false, cfg: {} }, "数据结构", "数据结构|选择题"],
     [{ modeKey: "by_type_tf", wrong: false, cfg: {} }, "毛概", "毛概|判断题"],
-    [{ modeKey: "by_type_essay", wrong: false, cfg: {} }, "Java", "Java|简答/证明"],
+    [{ modeKey: "by_type_essay", wrong: false, cfg: {} }, "Java", "Java|简答题"],
+    [{ modeKey: "by_type_proof", wrong: false, cfg: {} }, "Java", "Java|证明题"],
+    [{ modeKey: "by_type_calc", wrong: false, cfg: {} }, "Java", "Java|计算题"],
     [{ modeKey: "all", wrong: true, cfg: {} }, "计网", "计网|全部题目（错题复习）"],
   ];
   check("默认名字是「科目|题型」",

@@ -678,7 +678,9 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
           <button type="button" class="mode-tab${mode === "by_type_tf" ? " active" : ""}" data-mode="by_type_tf">判断题</button>
           <button type="button" class="mode-tab${mode === "by_type_choice" ? " active" : ""}" data-mode="by_type_choice">选择题</button>
           <button type="button" class="mode-tab${mode === "by_type_fill" ? " active" : ""}" data-mode="by_type_fill">填空题</button>
-          <button type="button" class="mode-tab${mode === "by_type_essay" ? " active" : ""}" data-mode="by_type_essay">简答/证明</button>
+          <button type="button" class="mode-tab${mode === "by_type_essay" ? " active" : ""}" data-mode="by_type_essay">简答题</button>
+          <button type="button" class="mode-tab${mode === "by_type_proof" ? " active" : ""}" data-mode="by_type_proof">证明题</button>
+          <button type="button" class="mode-tab${mode === "by_type_calc" ? " active" : ""}" data-mode="by_type_calc">计算题</button>
         </div>
       </div>
       ${wrongLine}
@@ -732,7 +734,7 @@ async function openPracticeConfig({ scope = null, wrong = false, mode = "all", f
 
 const TYPE_OF_MODE = {
   all: null, by_type_tf: "判断题", by_type_choice: "选择题", by_type_fill: "填空题",
-  by_type_essay: "简答证明",   // 简答题 + 证明题（只看答案，不作答）
+  by_type_essay: "简答题", by_type_proof: "证明题", by_type_calc: "计算题",
 };
 
 async function buildPool(cfg) {
@@ -744,11 +746,9 @@ async function buildPool(cfg) {
     let records = wrongData.items.filter((r) => r.found);
     if (cfg.scope.type === "subject") records = records.filter((r) => r.subject === cfg.scope.name);
     if (typeLabel) {
-      // TYPE_OF_MODE 里「选择题」= 单选+多选、「简答证明」= 简答+证明，错题记录存的是具体题型
+      // TYPE_OF_MODE 里「选择题」= 单选+多选，错题记录存的是具体题型
       if (typeLabel === "选择题") {
         records = records.filter((r) => r.question_type === "单选题" || r.question_type === "多选题");
-      } else if (typeLabel === "简答证明") {
-        records = records.filter((r) => r.question_type === "简答题" || r.question_type === "证明题");
       } else {
         records = records.filter((r) => r.question_type === typeLabel);
       }
@@ -814,7 +814,6 @@ async function buildPool(cfg) {
   }
   if (typeLabel) {
     if (typeLabel === "选择题") items = items.filter((it) => it.label === "单选题" || it.label === "多选题");
-    else if (typeLabel === "简答证明") items = items.filter((it) => it.label === "简答题" || it.label === "证明题");
     else items = items.filter((it) => it.label === typeLabel);
   }
   return items.map((it) => ({
@@ -1792,7 +1791,7 @@ async function quitPractice(p) {
 function defaultSessionName(p, snap) {
   const typeName = {
     all: "全部题目", by_type_tf: "判断题", by_type_choice: "选择题",
-    by_type_fill: "填空题", by_type_essay: "简答/证明",
+    by_type_fill: "填空题", by_type_essay: "简答题", by_type_proof: "证明题", by_type_calc: "计算题",
   };
   const subject = (snap && snap.subject) || "刷题";
   const label = typeName[p.modeKey] || (p.cfg && p.cfg.typeLabel) || "全部题目";
@@ -2015,7 +2014,8 @@ async function renderWrong(view) {
       : { type: "all" };
     const modeMap = {
       "判断题": "by_type_tf", "单选题": "by_type_choice", "多选题": "by_type_choice",
-      "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_essay",
+      "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_proof",
+      "计算题": "by_type_calc",
     };
     openPracticeConfig({ scope, wrong: true, mode: modeMap[f.type] || "all" });
   });
@@ -2258,7 +2258,8 @@ async function renderFavorites(view) {
       : { type: "all" };
     const modeMap = {
       "判断题": "by_type_tf", "单选题": "by_type_choice", "多选题": "by_type_choice",
-      "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_essay",
+      "填空题": "by_type_fill", "简答题": "by_type_essay", "证明题": "by_type_proof",
+      "计算题": "by_type_calc",
     };
     openPracticeConfig({ scope, fav: curFolder ? curFolder.id : true, mode: modeMap[f.type] || "all" });
   });
@@ -3289,7 +3290,11 @@ async function openQuestionEditor(item, onSaved) {
   const itemAnswer = item && item.answer;
 
   const subjectOptions = allSubjects.map((s) => `<option value="${esc(s.name)}" ${isEdit && s.name === item.subject ? "selected" : ""}>${esc(s.name)}</option>`).join("");
-  const typeOptions = Q_TYPE_NAMES.map((t) =>
+  /* 简答/证明/计算三种结构相同，编辑时可以相互转换；其它题型编辑时仍锁定 */
+  const CONVERTIBLE_TYPES = ["简答题", "证明题", "计算题"];
+  const canEditType = !isEdit || CONVERTIBLE_TYPES.includes(initType);
+  const typeChoices = (isEdit && CONVERTIBLE_TYPES.includes(initType)) ? CONVERTIBLE_TYPES : Q_TYPE_NAMES;
+  const typeOptions = typeChoices.map((t) =>
     `<option value="${t}" ${t === initType ? "selected" : ""}>${t}</option>`).join("");
 
   const m = openModal(`
@@ -3302,7 +3307,7 @@ async function openQuestionEditor(item, onSaved) {
         </div>
         <div class="form-group">
           <label>题型</label>
-          <select class="answer-input" id="q-type" ${isEdit ? "disabled" : ""}>${typeOptions}</select>
+          <select class="answer-input" id="q-type" ${canEditType ? "" : "disabled"}>${typeOptions}</select>
         </div>
       </div>
       <div class="form-group">
@@ -3594,7 +3599,8 @@ async function openQuestionEditor(item, onSaved) {
     }
     if (t !== "填空题") textHint.textContent = t === "填空题" ? textHint.textContent : "";
   }
-  typeSel.addEventListener("change", refreshAnswerUI);
+  // 切换题型时保留已填答案（简答/证明/计算共用同一参考答案文本框，编辑时可互转）
+  typeSel.addEventListener("change", () => refreshAnswerUI(true));
   // 选项输入：自动长高 + 刷新「有效选项」提示（保留正在填的答案）
   optList.addEventListener("input", (e) => {
     if (!e.target || !e.target.closest || !e.target.closest(".q-opt-text")) return;
@@ -4618,7 +4624,7 @@ function renderHelp(view) {
         <h3>🎯 开始刷题</h3>
         <ul>
           <li>在<b>仪表盘</b>点击科目卡片的「开始刷题」，或点顶部「开始刷题」选择范围与模式。</li>
-          <li>支持：刷全部题目、按题型（判断/选择/填空/简答证明）、仅错题复习、全部科目混合刷题。</li>
+          <li>支持：刷全部题目、按题型（判断/选择/填空/简答/证明/计算）、仅错题复习、全部科目混合刷题。</li>
           <li><b>简答题 / 证明题 / 计算题</b>为「背诵模式」：只显示题目，点「查看答案」看参考答案，不作答、不计对错，看完直接下一题。</li>
           <li>每题即时判定对错；答错的自动记入错题本；错题复习中答对会自动移出错题本。</li>
           <li>中途随时点「退出练习」，之后通过「继续答题」接着刷（终端版也能继续同一份进度）；进度边做边存，直接关标签页、刷新页面也不会丢，刷新后还停在刷题界面。</li>
