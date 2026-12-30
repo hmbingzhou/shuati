@@ -547,12 +547,15 @@ class ProofQuestion(Question):
 # ---------------------------------------------------------------- 计算题 ----------------------------------------------------------------
 
 class CalculationQuestion(Question):
-    """计算题：严格判分；双方均可解析为数字时按容差比较，否则 trim 后逐字比较"""
+    """计算题：与简答题一样不自动判分（界面只提供「查看答案」），answer 存参考答案文本"""
 
-    NUM_TOLERANCE = 1e-9
+    NUM_TOLERANCE = 1e-9  # 历史常量（旧数值判分用），现在不自动判分
 
     def get_type_name(self) -> str:
         return "计算题"
+
+    def is_auto_graded(self) -> bool:
+        return False
 
     def display(self) -> str:
         return f"{yellow('[计算题]')} {mask_image_tokens(self.text)}"
@@ -561,15 +564,7 @@ class CalculationQuestion(Question):
         return str(self.answer or "")
 
     def check_answer(self, user_answer) -> bool:
-        u = normalize_user_text(user_answer)
-        a = normalize_user_text(self.answer)
-        if u == "" or a == "":
-            return u == a
-        try:
-            un, an = float(u), float(a)
-            return abs(un - an) <= self.NUM_TOLERANCE
-        except (TypeError, ValueError):
-            return u == a
+        return False  # 不自动判分；界面只提供「查看答案」
 
     @staticmethod
     def from_dict(data: dict) -> "CalculationQuestion":

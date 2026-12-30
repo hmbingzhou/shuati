@@ -77,13 +77,13 @@ ok, d1, _ = rt(e)
 check("简答 往返一致", ok)
 check("简答 非自动判分", not e.is_auto_graded() and e.check_answer("任意") is False)
 
-# ---- 计算：严格 + 数值容差 ----
+# ---- 计算：不自动判分（与简答一样查看参考答案） ----
 c = CalculationQuestion("计算", "42", subject="Java")
 ok, d1, _ = rt(c)
 check("计算 往返一致", ok)
-check("计算 数值/文本判分", c.check_answer("42.0") and c.check_answer("42") and not c.check_answer("43") and not c.check_answer("42.1"))
+check("计算题非自动判分（不判对错）", not c.is_auto_graded() and c.check_answer("42") is False)
 c2 = CalculationQuestion("计算文本", "public", subject="Java")
-check("计算 文本严格", c2.check_answer("public") and not c2.check_answer("Public"))
+check("计算题参考答案照常保存（文本/多行）", c2.answer_text() == "public" and not c2.is_auto_graded())
 
 # ---- 图片收集与 images(题后配图) 字段 ----
 img_q = SingleChoiceQuestion(

@@ -110,12 +110,16 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
     mixedCall.includes("【1】") && !mixedCall.includes("【2】") && mixedCall.includes("f()"), mixedCall);
   check("编号都包成 blank-tag 标签", (two.match(/class="blank-tag"/g) || []).length === 2, two);
 
-  /* ---------- 7) 作答框支持多行（整串填空 / 计算题） ---------- */
+  /* ---------- 7) 作答框支持多行（整串填空）；计算题改为查看答案模式 ---------- */
   const src = fs.readFileSync(path.join(__dirname, "webui", "app.js"), "utf8");
   check("整串填空作答框是 textarea",
     /<textarea[^>]*id="fill-input"[^>]*rows="2"[\s\S]{0,160}完整答案/.test(src), "整串填空还是 <input>");
-  check("计算题作答框是 textarea",
-    /<textarea[^>]*id="fill-input"[^>]*rows="2"[\s\S]{0,160}计算结果/.test(src), "计算题还是 <input>");
+  check("计算题不再走自动判分分支，与简答/证明一样查看答案",
+    /if \(q\.type === "简答题" \|\| q\.type === "证明题" \|\| q\.type === "计算题"\)/.test(src)
+    && !/if \(q\.type === "计算题"\) \{\s*\n\s*\/\/ 计算结果/.test(src), "计算题还是自动判分分支");
+  check("考试页计算题也走查看答案",
+    (src.match(/if \(q\.type === "简答题" \|\| q\.type === "证明题" \|\| q\.type === "计算题"\)/g) || []).length >= 2,
+    "考试页还没合并计算题");
   check("多行作答用 Ctrl+Enter 提交", /e\.key === "Enter" && \(e\.ctrlKey \|\| e\.metaKey\)/.test(src),
     "没找到 Ctrl+Enter 提交");
   const multiSeg = src.slice(src.indexOf("整串模式"), src.indexOf("// 兜底"));
@@ -144,22 +148,21 @@ ctx.api = async () => ({ items: apiItems, total: 1 });
   (inEl._h.keydown || []).forEach((f) => f(ctrlEv));
   check("Ctrl+Enter 才提交", submitted === "第一行\n第二行", submitted);
 
-  // 真实渲染一遍：计算题
+  // 真实渲染一遍：计算题改为「查看答案」模式（不自动判分）
   submitted = null;
-  const inEl2 = makeEl(), subEl2 = makeEl();
+  const calcReveal = makeEl();
   const areaCalc = {
     innerHTML: "",
-    querySelector: (sel) => (sel === "#fill-input" ? inEl2 : sel === "#text-submit" ? subEl2 : makeEl()),
+    querySelector: (sel) => (sel === "#reveal-answer" ? calcReveal : makeEl()),
     querySelectorAll: () => [],
   };
   const viewCalc = { querySelector: (sel) => (sel === "#answer-area" ? areaCalc : makeEl()) };
-  ctx.buildAnswerArea(viewCalc, { pos: 0 }, { type: "计算题", text: "算一下", blankCount: 1 });
-  check("计算题渲染出多行输入框", /<textarea/.test(areaCalc.innerHTML), areaCalc.innerHTML.slice(0, 120));
-  inEl2.value = "x=1\ny=2";
-  (inEl2._h.keydown || []).forEach((f) => f({ key: "Enter", ctrlKey: false, metaKey: false, preventDefault() {} }));
-  check("计算题按 Enter 不提交", submitted === null, submitted);
-  (inEl2._h.keydown || []).forEach((f) => f({ key: "Enter", ctrlKey: true, metaKey: false, preventDefault() {} }));
-  check("计算题 Ctrl+Enter 提交多行答案", submitted === "x=1\ny=2", submitted);
+  ctx.buildAnswerArea(viewCalc, { pos: 0 }, { type: "计算题", text: "算一下", answerText: "42", answer: "42" });
+  check("计算题渲染「查看答案」按钮",
+    areaCalc.innerHTML.includes('id="reveal-answer"') && areaCalc.innerHTML.includes("查看答案"),
+    areaCalc.innerHTML.slice(0, 200));
+  check("计算题不再渲染作答输入框", !areaCalc.innerHTML.includes("fill-input") && !areaCalc.innerHTML.includes("提交答案"),
+    areaCalc.innerHTML.slice(0, 200));
 
   // 答案展示处保留换行
   check("题目详情里答案保留换行",

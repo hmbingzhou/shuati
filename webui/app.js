@@ -1514,27 +1514,7 @@ function buildAnswerArea(view, p, q) {
     return;
   }
 
-  if (q.type === "计算题") {
-    // 计算结果 / 代码输出都可能不止一行
-    area.innerHTML = `<textarea class="answer-input" id="fill-input" rows="2"
-        placeholder="请输入计算结果（可换行，Ctrl+Enter 提交）" autocomplete="off"
-        style="width:100%;resize:vertical;min-height:60px"></textarea>
-      <button class="btn btn-primary" id="text-submit" style="margin-top:8px">提交答案</button>`;
-    const input = $("#fill-input", area);
-    const submit = $("#text-submit", area);
-    const doSubmit = () => {
-      const v = input.value.trim();
-      if (!v) { toast("请输入答案", "info"); return; }
-      submitAuto(v);
-    };
-    submit.addEventListener("click", doSubmit);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doSubmit(); }
-    });
-    return;
-  }
-
-  if (q.type === "简答题" || q.type === "证明题") {
+  if (q.type === "简答题" || q.type === "证明题" || q.type === "计算题") {
     // 背诵模式：只显示题目，点「查看答案」看参考答案；不作答、不计对错
     const ansTxt = String(q.answerText != null && q.answerText !== "" ? q.answerText
       : (q.answer == null ? "" : q.answer));
@@ -3557,7 +3537,7 @@ async function openQuestionEditor(item, onSaved) {
     wholeGroup.style.display = t === "填空题" && isEdit && item.wholeString ? "" : "none";
     blanksGroup.style.display = t === "填空题" ? "" : "none";
     $("#q-answer-group", m.mask).style.display = (t === "填空题") ? "none" : "";
-    ansLabel.textContent = (t === "简答题" || t === "证明题") ? "参考答案" : (t === "计算题" ? "参考答案（计算结果）" : "答案");
+    ansLabel.textContent = (t === "简答题" || t === "证明题" || t === "计算题") ? "参考答案" : "答案";
     const lines = isChoice ? currentOptionLines() : [];
     const letters = LETTERS.slice(0, lines.length);
     // 选项变动时保留用户已填的答案（重建答案框会清掉它）
@@ -4581,18 +4561,7 @@ function buildExamAnswerArea(view, ex, q) {
     return;
   }
 
-  if (q.type === "计算题") {
-    area.innerHTML = `<input class="answer-input" id="exam-fill" placeholder="请输入计算结果" autocomplete="off">
-      <button class="btn btn-primary" id="exam-text-submit">提交答案</button>`;
-    $("#exam-text-submit", area).addEventListener("click", () => {
-      const v = $("#exam-fill", area).value.trim();
-      if (v) submitAuto(v);
-    });
-    $("#exam-fill", area).addEventListener("keydown", (e) => { if (e.key === "Enter") { const v = e.target.value.trim(); if (v) submitAuto(v); } });
-    return;
-  }
-
-  if (q.type === "简答题" || q.type === "证明题") {
+  if (q.type === "简答题" || q.type === "证明题" || q.type === "计算题") {
     // 背诵模式：只看题 + 查看答案，不计分
     area.innerHTML = `
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -4649,8 +4618,8 @@ function renderHelp(view) {
         <h3>🎯 开始刷题</h3>
         <ul>
           <li>在<b>仪表盘</b>点击科目卡片的「开始刷题」，或点顶部「开始刷题」选择范围与模式。</li>
-          <li>支持：刷全部题目、按题型（判断/选择/填空/简答证明）、仅错题复习、全部科目混合刷题；计算题自动判分。</li>
-          <li><b>简答题 / 证明题</b>为「背诵模式」：只显示题目，点「查看答案」看参考答案，不作答、不计对错，看完直接下一题。</li>
+          <li>支持：刷全部题目、按题型（判断/选择/填空/简答证明）、仅错题复习、全部科目混合刷题。</li>
+          <li><b>简答题 / 证明题 / 计算题</b>为「背诵模式」：只显示题目，点「查看答案」看参考答案，不作答、不计对错，看完直接下一题。</li>
           <li>每题即时判定对错；答错的自动记入错题本；错题复习中答对会自动移出错题本。</li>
           <li>中途随时点「退出练习」，之后通过「继续答题」接着刷（终端版也能继续同一份进度）；进度边做边存，直接关标签页、刷新页面也不会丢，刷新后还停在刷题界面。</li>
         </ul>
