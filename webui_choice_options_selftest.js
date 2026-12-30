@@ -55,5 +55,17 @@ check("多行代码选项首行不被剥", strip("y = x + 1\nif x >= 0:\n    y =
 check("选项展示保留换行（opt-text pre-wrap）",
   fs.readFileSync(path.join(__dirname, "webui", "style.css"), "utf8").includes(".opt-text { white-space: pre-wrap"));
 
+/* ---------- 5) 录入题目弹窗：点界面外不关闭 ---------- */
+check("openModal 支持 maskClose 开关（默认仍可点遮罩关闭）",
+  /function openModal\(html, cls = "", opts = \{\}\)/.test(src)
+  && /if \(opts\.maskClose !== false\)/.test(src));
+check("录入题目弹窗禁用点遮罩关闭",
+  /`, "modal-lg", \{ maskClose: false \}\);/.test(src));
+check("只有录入题目弹窗禁用遮罩关闭（其它弹窗行为不变）",
+  (src.match(/maskClose: false/g) || []).length === 1);
+check("录入弹窗仍保留 ✕ 关闭按钮与取消按钮",
+  /<div class="modal-head"><h3>\$\{isEdit \? "编辑题目" : "录入题目（逐题导入）"\}<\/h3><button class="modal-close">✕<\/button><\/div>/.test(src)
+  && /data-act="cancel"/.test(src));
+
 console.log(fails ? `\n失败 ${fails} 项` : "\n选择题多行选项（前端）回归全部通过 ✔");
 process.exit(fails ? 1 : 0);

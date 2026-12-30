@@ -94,12 +94,15 @@ function toast(msg, kind = "info", ms = 2600) {
 
 /* ---------------- 弹窗 ---------------- */
 
-function openModal(html, cls = "") {
+function openModal(html, cls = "", opts = {}) {
   const root = $("#modal-root");
   root.innerHTML = `<div class="modal-mask"><div class="modal ${cls}">${html}</div></div>`;
   const mask = $(".modal-mask", root);
   const close = () => { root.innerHTML = ""; };
-  mask.addEventListener("click", (e) => { if (e.target === mask) close(); });
+  // opts.maskClose === false 时，点遮罩不关闭（只能点 ✕ / 取消 / 保存关闭）
+  if (opts.maskClose !== false) {
+    mask.addEventListener("click", (e) => { if (e.target === mask) close(); });
+  }
   return { root, mask, close };
 }
 
@@ -3366,7 +3369,7 @@ async function openQuestionEditor(item, onSaved) {
       ${isEdit ? "" : `<button class="btn btn-ghost" data-act="save-continue">保存并继续录入</button>`}
       <button class="btn btn-ghost" data-act="cancel">取消</button>
       <button class="btn btn-primary" data-act="save">${isEdit ? "保存修改" : "保存"}</button>
-    </div>`, "modal-lg");
+    </div>`, "modal-lg", { maskClose: false });
 
   const close = () => m.close();
   $(".modal-close", m.mask).addEventListener("click", close);
