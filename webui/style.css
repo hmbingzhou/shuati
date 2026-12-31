@@ -529,6 +529,7 @@ select.answer-input { width: auto; }
 .flag-btn.on { filter: none; opacity: 1; }
 .flag-btn.on:hover { background: #fff4e0; }
 .flag-cross.on:hover { background: #fdeaea; }
+.flag-exclaim.on:hover { background: #fff7cc; }
 
 /* ---------- 分页跳转 ---------- */
 .pg-jump { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }

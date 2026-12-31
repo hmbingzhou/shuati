@@ -105,6 +105,7 @@ def _q_to_item(q: Question, subject: str, index: int) -> dict:
     d["options"] = d.get("options")
     d["flag_star"] = bool(q.flag_star)
     d["flag_cross"] = bool(q.flag_cross)
+    d["flag_exclaim"] = bool(getattr(q, "flag_exclaim", False))
     # v2 附加信息
     d["answerText"] = q.answer_text()
     d["explain"] = q.explain or ""        # 题目解析：答完题后显示，空则不显示
@@ -229,14 +230,17 @@ def handle_questions(query):
                 continue
             if type_filter and not _match_label(q, type_filter):
                 continue
-            if flags_filter in ("star", "cross", "any"):
+            if flags_filter in ("star", "cross", "exclaim", "any"):
                 has_star = bool(q.flag_star)
                 has_cross = bool(q.flag_cross)
+                has_exclaim = bool(getattr(q, "flag_exclaim", False))
                 if flags_filter == "star" and not has_star:
                     continue
                 if flags_filter == "cross" and not has_cross:
                     continue
-                if flags_filter == "any" and not (has_star or has_cross):
+                if flags_filter == "exclaim" and not has_exclaim:
+                    continue
+                if flags_filter == "any" and not (has_star or has_cross or has_exclaim):
                     continue
             items.append(_q_to_item(q, s, i))
 
@@ -446,11 +450,11 @@ def handle_delete_question(query):
 
 
 def handle_question_flag(body):
-    """设置题目标记 body: {subject, index, flag:"star"|"cross", value:bool}"""
+    """设置题目标记 body: {subject, index, flag:"star"|"cross"|"exclaim", value:bool}"""
     subject = (body.get("subject") or "").strip()
     flag = (body.get("flag") or "").strip()
-    if flag not in ("star", "cross"):
-        raise ValueError("flag 必须是 star 或 cross")
+    if flag not in ("star", "cross", "exclaim"):
+        raise ValueError("flag 必须是 star、cross 或 exclaim")
     value = bool(body.get("value", False))
     try:
         index = int(body.get("index", -1))
@@ -460,7 +464,7 @@ def handle_question_flag(body):
     if index < 0 or index >= len(questions):
         raise ValueError("题目序号超出范围")
     q = questions[index]
-    attr = "flag_star" if flag == "star" else "flag_cross"
+    attr = {"star": "flag_star", "cross": "flag_cross", "exclaim": "flag_exclaim"}[flag]
     setattr(q, attr, value)
     save_questions(subject, questions)
     return {"ok": True, "item": _q_to_item(q, subject, index)}

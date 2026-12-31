@@ -192,12 +192,13 @@ async function api(method, path, body) {
   return data;
 }
 
-/* ---------------- 题目标记（⭐ 收藏夹 / ❌ 红叉） ---------------- */
+/* ---------------- 题目标记（⭐ 收藏夹 / ❌ 红叉 / ⚠️ 黄色感叹号） ---------------- */
 
 function flagHtml(it) {
   return `<span class="flag-group">
     <button class="flag-btn flag-star ${it.flag_star ? "on" : ""}" data-fav-pick="1" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="加入收藏夹（可多选）">⭐</button>
     <button class="flag-btn flag-cross ${it.flag_cross ? "on" : ""}" data-flag="cross" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="标记/取消 红叉">❌</button>
+    <button class="flag-btn flag-exclaim ${it.flag_exclaim ? "on" : ""}" data-flag="exclaim" data-subj="${esc(it.subject)}" data-idx="${it.index}" title="标记/取消 黄色感叹号">⚠️</button>
   </span>`;
 }
 
@@ -297,7 +298,8 @@ async function toggleQuestionFlag(btn) {
     const q = state.practice.pool.find((x) => x.subject === subject && x.index === index);
     if (q) {
       if (flag === "star") q.flag_star = next;
-      else q.flag_cross = next;
+      else if (flag === "cross") q.flag_cross = next;
+      else q.flag_exclaim = next;
     }
   }
 }
@@ -775,6 +777,7 @@ async function buildPool(cfg) {
       choice_type: r.question.choice_type,
       flag_star: !!r.question.flag_star,
       flag_cross: !!r.question.flag_cross,
+      flag_exclaim: !!r.question.flag_exclaim,
       images: Array.isArray(r.question.images) ? r.question.images.slice() : [],  // 题后配图：不带上刷题时图片就不显示
       blankCount: r.question.blankCount,      // 错题复习同样要带，否则填空只出 1 个空
       wholeString: !!r.question.wholeString,
@@ -826,6 +829,7 @@ async function buildPool(cfg) {
     choice_type: it.choice_type,
     flag_star: !!it.flag_star,
     flag_cross: !!it.flag_cross,
+    flag_exclaim: !!it.flag_exclaim,
     images: Array.isArray(it.images) ? it.images.slice() : [],  // 题后配图：不带上刷题时图片就不显示
     blankCount: it.blankCount,        // 填空题空位数：不带上就只渲染 1 个输入框
     wholeString: !!it.wholeString,    // 整串比对模式：单输入 + 整串提交
@@ -940,6 +944,7 @@ async function startPracticeSession(cfg, resumeInfo = null) {
     choice_type: r.question ? r.question.choice_type : null,
     flag_star: r.question ? !!r.question.flag_star : false,
     flag_cross: r.question ? !!r.question.flag_cross : false,
+    flag_exclaim: r.question ? !!r.question.flag_exclaim : false,
     images: r.question && Array.isArray(r.question.images) ? r.question.images.slice() : [],  // 题后配图
     blankCount: r.question ? r.question.blankCount : 0,
     wholeString: r.question ? !!r.question.wholeString : false,
@@ -2785,7 +2790,8 @@ async function openImportModal(ov, currentSubject) {
             <option value="">全部标记</option>
             <option value="star">⭐ 已收藏</option>
             <option value="cross">❌ 红叉标记</option>
-            <option value="any">星或叉标记</option>
+            <option value="exclaim">⚠️ 黄色感叹号</option>
+            <option value="any">任一标记</option>
           </select>
           <select class="answer-input" id="fav-sel" style="width:auto" title="按收藏夹筛选">
             <option value="">全部收藏夹</option>
@@ -3709,6 +3715,7 @@ async function openQuestionEditor(item, onSaved) {
     if (isEdit) {
       payload.question.flag_star = !!item.flag_star;
       payload.question.flag_cross = !!item.flag_cross;
+      payload.question.flag_exclaim = !!item.flag_exclaim;
       await api("PUT", "/api/questions", { subject: payload.subject, index: item.index, question: payload.question });
     } else {
       await api("POST", "/api/questions", payload);
