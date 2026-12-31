@@ -3296,10 +3296,14 @@ async function openQuestionEditor(item, onSaved) {
   const itemAnswer = item && item.answer;
 
   const subjectOptions = allSubjects.map((s) => `<option value="${esc(s.name)}" ${isEdit && s.name === item.subject ? "selected" : ""}>${esc(s.name)}</option>`).join("");
-  /* 简答/证明/计算三种结构相同，编辑时可以相互转换；其它题型编辑时仍锁定 */
-  const CONVERTIBLE_TYPES = ["简答题", "证明题", "计算题"];
-  const canEditType = !isEdit || CONVERTIBLE_TYPES.includes(initType);
-  const typeChoices = (isEdit && CONVERTIBLE_TYPES.includes(initType)) ? CONVERTIBLE_TYPES : Q_TYPE_NAMES;
+  /* 同结构题型在编辑时可以互转：简答/证明/计算一组；单选/多选一组；其它题型仍锁定 */
+  const CONVERT_GROUPS = [
+    ["简答题", "证明题", "计算题"],
+    ["单选题", "多选题"],
+  ];
+  const convertGroup = isEdit ? CONVERT_GROUPS.find((g) => g.includes(initType)) : null;
+  const canEditType = !isEdit || !!convertGroup;
+  const typeChoices = (isEdit && convertGroup) ? convertGroup : Q_TYPE_NAMES;
   const typeOptions = typeChoices.map((t) =>
     `<option value="${t}" ${t === initType ? "selected" : ""}>${t}</option>`).join("");
 
@@ -3575,7 +3579,15 @@ async function openQuestionEditor(item, onSaved) {
     /* 回填已有答案：选项变动时保留用户当前输入，其余情况用题目原答案 */
     if (keepVal !== null) {
       const el = $("#q-ans", m.mask);
-      if (el) el.value = keepVal;
+      if (el) {
+        if (t === "单选题") {
+          // 多选转单选：旧答案可能是多个字母，取第一个有效选项字母；找不到就用第一个选项
+          const pick = String(keepVal || "").toUpperCase().split("").find((c) => letters.includes(c));
+          el.value = pick || (letters[0] || "");
+        } else {
+          el.value = keepVal;
+        }
+      }
     } else if (isEdit && itemAnswer !== undefined && itemAnswer !== null) {
       if (t === "判断题") { const el = $("#q-ans", m.mask); if (el) el.value = itemAnswer === "错误" ? "错误" : "正确"; }
       else if (t === "单选题") { const el = $("#q-ans", m.mask); if (el && typeof itemAnswer === "string") el.value = itemAnswer.trim().toUpperCase(); }

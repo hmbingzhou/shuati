@@ -138,10 +138,15 @@ check("不再有「简答证明」合并模式", !/简答证明/.test(src));
 check("错题/收藏夹「复习全部」的题型映射带计算题",
   (src.match(/"计算题": "by_type_calc"/g) || []).length >= 2);
 
-/* ---------- 编辑题目：简答/证明/计算可相互转换 ---------- */
+/* ---------- 编辑题目：同结构题型可相互转换（简答/证明/计算、单选/多选） ---------- */
 check("编辑时简答/证明/计算题型可改",
-  /CONVERTIBLE_TYPES = \["简答题", "证明题", "计算题"\]/.test(src)
-  && /const typeChoices = \(isEdit && CONVERTIBLE_TYPES\.includes\(initType\)\) \? CONVERTIBLE_TYPES : Q_TYPE_NAMES;/.test(src));
+  /\["简答题", "证明题", "计算题"\]/.test(src)
+  && /CONVERT_GROUPS\.find\(\(g\) => g\.includes\(initType\)\)/.test(src));
+check("编辑时单选/多选也可互转",
+  /\[\s*"单选题", "多选题"\s*\]/.test(src));
+check("多选转单选：答案取第一个有效字母（否则第一个选项）",
+  /const pick = String\(keepVal \|\| ""\)\.toUpperCase\(\)\.split\(""\)\.find\(\(c\) => letters\.includes\(c\)\);/.test(src)
+  && /el\.value = pick \|\| \(letters\[0\] \|\| ""\);/.test(src));
 check("题型下拉编辑时按可转换条件决定是否禁用",
   /id="q-type" \$\{canEditType \? "" : "disabled"\}/.test(src));
 check("切换题型时保留已填答案", /typeSel\.addEventListener\("change", \(\) => refreshAnswerUI\(true\)\)/.test(src));
